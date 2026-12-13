@@ -23,7 +23,7 @@ Edita `PALETA` en `herramientas/generar_escena.py` junto con sus equivalentes en
 ## Añadir una parada
 
 - **Horizonte.** Añade la sección `.parada` y su enlace en `.paradas` de ambas portadas. Conserva los identificadores anteriores como anclas de compatibilidad cuando corresponda. Ajusta la posición del brote en `horizonte.css` con incrementos de `100cqi`. La cuarta parada usa `300cqi`.
-- **Cielo.** Añade la sección `.estrella`, su enlace en `.carta__estrellas` y las coordenadas del nudo sobre el `viewBox` de 760 × 490. Marca el tramo y sus nudos con el mismo `data-traza`.
+- **Cielo.** La constelación del puño es el índice de la hoja de ruta (`#camino`), no de la página: cada estrella enlaza a una etapa de `#etapas`. Para desbloquear la fase siguiente, cambia su `<span class="carta__enlace">` por `<a class="carta__enlace" href="#fase-N">`, quita `.carta__bloqueada` y `.astro--bloqueada`, añade su `<li>` en `#etapas`, mueve `data-actual` y «Estamos aquí», y pasa su tramo de `.tramo--bloqueado` a `.tramo--nuestro` (con `pathLength="1"` y `--n`). Las coordenadas `--x` y `--y` son las del `viewBox` de 760 × 490. Una sección nueva de la página es una `.estrella` con su rótulo `.estrella__marca`, que en escritorio va al margen.
 - **Tierra.** Añade la sección con `id`, `data-depth` y `data-title`, su enlace en `.depth-stops` y la entrada correspondiente del mapa del sitio.
 
 ## Recorrido de la feria

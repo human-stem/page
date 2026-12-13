@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Proyecto Superman — HUMAN STEM</title>
-  <meta name="description" content="Proyecto Superman busca brindar prótesis accesibles. Explora su constelación: propósito, funcionamiento de la prótesis mioeléctrica, entrevista y glosario.">
+  <meta name="description" content="Proyecto Superman busca brindar prótesis accesibles. Recorre su hoja de ruta en la constelación del puño, prueba el simulador de la prótesis mioeléctrica y lee la entrevista y el glosario.">
   <meta name="theme-color" content="#0a141d">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HUMAN STEM">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Proyecto Superman — HUMAN STEM">
-  <meta property="og:description" content="Prótesis accesibles: propósito, funcionamiento, entrevista y glosario del proyecto.">
+  <meta property="og:description" content="Prótesis accesibles: hoja de ruta, funcionamiento, entrevista y glosario del proyecto.">
   <meta property="og:url" content="https://human-stem.github.io/page/superman.html">
   <meta property="og:image" content="https://human-stem.github.io/page/assets/og/human-stem.png">
   <meta property="og:image:width" content="1200">
@@ -55,189 +55,151 @@
     </nav>
 
     <section class="estrella estrella--primera" id="proposito" aria-labelledby="titulo-proposito">
-      <img class="insignia" src="assets/marca/superman-logo.webp" alt="" width="360" height="356">
-      <p class="rotulo estrella__marca">Estrella 01 · Propósito</p>
+      <!-- La luna es un disco más grande que el logotipo: el puño y la estela
+           salen del círculo rojo del dibujo, así que el logotipo ocupa solo el
+           74 % del disco y nada se recorta. -->
+      <div class="luna"><img class="luna__logo" src="assets/marca/superman-logo.webp" alt="" width="360" height="356"></div>
+      <p class="rotulo estrella__marca">Propósito</p>
       <h1 id="titulo-proposito">Proyecto Superman</h1>
       <p class="estrella__entrada">Un proyecto social que busca brindar prótesis accesibles a personas que no poseen los recursos para mejorar su calidad de vida.</p>
     </section>
 
-    <!-- Camino al grado médico. Todo el texto de la sección vive aquí, agrupado,
-         para poder extraerlo después a archivos por idioma; js/superman.js no
-         añade palabras. Sin JavaScript, las fases se leen como una lista con
-         todo su contenido. Con él, cada encabezado .camino__estacion se vuelve
-         un botón que despliega su tarjeta; la fase con data-abierta empieza
-         abierta. La fase actual lleva aria-current="step". -->
+    <!-- Hoja de ruta. La constelación del puño es su índice: cada estrella
+         enlaza a una etapa (un <li> de #etapas). Las cinco de Open Bionics
+         están completas. De las nuestras solo la fase actual (data-actual)
+         tiene tarjeta; las siguientes son estrellas grises, sin enlace.
+         Para desbloquear una fase: cambia su <span class="carta__enlace"> por
+         <a class="carta__enlace" href="#fase-N">, quita .carta__bloqueada y
+         .astro--bloqueada, añade su <li> en #etapas, mueve data-actual y
+         «Estamos aquí», y pasa su tramo de .tramo--bloqueado a .tramo--nuestro.
+         Las coordenadas --x, --y son las del viewBox de 760 × 490.
+         Todo el texto vive aquí; js/superman.js no añade palabras. Sin
+         JavaScript, las tarjetas se leen en orden; con él, solo la elegida. -->
     <section class="estrella camino" id="camino" aria-labelledby="titulo-camino">
       <p class="rotulo estrella__marca">Hoja de ruta</p>
       <h2 id="titulo-camino">El camino hacia una prótesis de grado médico</h2>
-      <p class="estrella__entrada">El grado médico no es algo que ya seamos: es la meta al final de este camino. Estas son sus cinco fases y el punto en el que estamos hoy.</p>
+      <p class="estrella__entrada">El grado médico no es algo que ya seamos: es la meta al final de este camino. Open Bionics lo recorrió entre 2013 y 2018; nosotros partimos de su mano Ada y hoy estamos en la primera fase.</p>
 
-      <ol class="camino__riel camino__fases" id="camino-fases">
-        <li class="camino__fase" aria-current="step" data-abierta>
-          <h3 class="camino__estacion">
-            <span class="camino__rotulos">
-              <span class="camino__marca" aria-hidden="true"></span>
-              <span class="camino__num">Fase 1<span class="solo-lector">:</span></span>
-              <span class="camino__nombre">Exploración<span class="solo-lector">.</span></span>
-              <span class="camino__insignia">Estamos aquí</span>
-            </span>
-          </h3>
-          <div class="camino__tarjeta" id="camino-fase-1">
-            <p>Replicamos la mano Ada de Open Bionics para entender su mecánica y su electrónica. Hoy tenemos un prototipo impreso y estamos ensamblando sus componentes.</p>
-            <p class="camino__condicion"><strong>Para avanzar:</strong> la mano abre y cierra a partir de una señal muscular real (EMG), sobre la mesa y de forma repetible.</p>
-          </div>
+      <nav class="carta" id="carta" aria-labelledby="titulo-carta">
+        <div class="carta__lienzo">
+          <svg viewBox="0 0 760 490" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="halo-cielo">
+                <stop stop-color="#3b768b" stop-opacity=".33"/>
+                <stop offset="1" stop-color="#193749" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="368" cy="244" rx="319" ry="244" fill="url(#halo-cielo)"/>
+            <g class="carta__reticula">
+              <path d="M368 27v435M70 244h594" stroke-dasharray="2 8"/>
+              <ellipse cx="368" cy="244" rx="258" ry="186"/>
+              <ellipse cx="368" cy="244" rx="211" ry="152"/>
+              <ellipse cx="368" cy="244" rx="144" ry="103"/>
+              <ellipse cx="368" cy="244" rx="285" ry="100" transform="rotate(-17 368 244)" stroke-dasharray="3 7"/>
+            </g>
+            <path class="carta__campo" d="m311 416-1-55-36-29-43-42-27-51 4-41 19-31 8-39 15-26 22-6 22 14 17-26 23-8 21 10 13 12 16-22 23 2 22 18 25-5 22 18 13 29 15 30 9 39-7 61-21 49-34 39-2 60Z"/>
+            <!-- El puño completo, tenue: la meta. -->
+            <g class="carta__base">
+              <path d="M449 416H311l-1-55-36-29"/>
+              <path d="m274 332-43-42-27-51 4-41 19-31 27-7 30 12"/>
+              <path d="m227 167 8-39 15-26 22-6 22 14-8 29-2 33 30 20"/>
+              <path d="m294 110 17-26 23-8 21 10 13 12 16-22 23 2m-39 20-9 27-5 36-19 16-21-3m40-13 15 12 27 6 23-21"/>
+              <path d="m407 78 22 18 25-5 22 18 13 29 15 30 9 39-7 61-21 49-34 39-2 60m-20-320-5 27-5 35 10 31 23 5 24-23 13-33"/>
+              <path d="m314 192 51 26 9 22-15 22-35 5-32-11-24-24m-37 58 33-11 28-23m73-38 36-10 40 2 25 21m-54 51 26-17 17-26"/>
+            </g>
+            <!-- Tramos de estrella a estrella por el contorno del puño. -->
+            <g class="carta__tramos">
+              <path class="tramo tramo--ob" pathLength="1" style="--n:0" d="M311 416L310 361 274 332"/>
+              <path class="tramo tramo--ob" pathLength="1" style="--n:1" d="M274 332L231 290 204 239"/>
+              <path class="tramo tramo--ob" pathLength="1" style="--n:2" d="M204 239L208 198 227 167 235 128"/>
+              <path class="tramo tramo--ob" pathLength="1" style="--n:3" d="M235 128L250 102 272 96 294 110 311 84"/>
+              <path class="tramo tramo--nuestro" pathLength="1" style="--n:4" d="M311 84L334 76 355 86 368 98 384 76"/>
+              <path class="tramo tramo--bloqueado" d="M384 76L407 78 429 96 454 91 476 109"/>
+              <path class="tramo tramo--bloqueado" d="M476 109L489 138 504 168 513 207"/>
+              <path class="tramo tramo--bloqueado" d="M513 207L506 268 485 317"/>
+              <path class="tramo tramo--bloqueado" d="M485 317L451 356 449 416"/>
+            </g>
+            <g class="carta__nudos">
+              <g class="nudos--ob">
+                <circle cx="310" cy="361" r="2.2"/><circle cx="231" cy="290" r="2.2"/><circle cx="208" cy="198" r="2.2"/><circle cx="227" cy="167" r="2.2"/>
+                <circle cx="250" cy="102" r="2.2"/><circle cx="272" cy="96" r="2.2"/><circle cx="294" cy="110" r="2.2"/>
+              </g>
+              <g class="nudos--nuestro">
+                <circle cx="334" cy="76" r="2.2"/><circle cx="355" cy="86" r="2.2"/><circle cx="368" cy="98" r="2.2"/>
+              </g>
+              <g class="nudos--bloqueado">
+                <circle cx="407" cy="78" r="2.2"/><circle cx="429" cy="96" r="2.2"/><circle cx="454" cy="91" r="2.2"/><circle cx="489" cy="138" r="2.2"/>
+                <circle cx="504" cy="168" r="2.2"/><circle cx="506" cy="268" r="2.2"/><circle cx="451" cy="356" r="2.2"/>
+                <circle cx="284" cy="172" r="2.2"/><circle cx="314" cy="192" r="2.2"/><circle cx="354" cy="161" r="2.2"/><circle cx="396" cy="179" r="2.2"/>
+                <circle cx="365" cy="218" r="2.2"/><circle cx="359" cy="262" r="2.2"/><circle cx="324" cy="267" r="2.2"/><circle cx="292" cy="256" r="2.2"/>
+                <circle cx="441" cy="210" r="2.2"/><circle cx="466" cy="231" r="2.2"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <h3 class="rotulo carta__titulo" id="titulo-carta">Constelación del camino</h3>
+        <p class="carta__guia">Elige una estrella para ver su etapa. Las grises se desbloquean al cumplir la fase anterior.</p>
+        <div class="carta__rutas">
+          <h4 class="carta__ruta carta__ruta--ob" id="ruta-ob">Open Bionics <span>2013–2018</span></h4>
+          <ol class="carta__estrellas" aria-labelledby="ruta-ob">
+            <li><a class="carta__enlace" href="#hito-2013" style="--x:311;--y:416"><span class="astro astro--ob astro--izq" aria-hidden="true"><b>2013</b></span><span class="carta__num">2013</span> <span class="carta__nombre">Mano Dextrus</span></a></li>
+            <li><a class="carta__enlace" href="#hito-2014" style="--x:274;--y:332"><span class="astro astro--ob astro--izq" aria-hidden="true"><b>2014</b></span><span class="carta__num">2014</span> <span class="carta__nombre">Nace Open Bionics</span></a></li>
+            <li><a class="carta__enlace" href="#hito-2015" style="--x:204;--y:239"><span class="astro astro--ob astro--izq" aria-hidden="true"><b>2015</b></span><span class="carta__num">2015</span> <span class="carta__nombre">Mano Ada</span></a></li>
+            <li><a class="carta__enlace" href="#hito-2017" style="--x:235;--y:128"><span class="astro astro--ob astro--izq" aria-hidden="true"><b>2017</b></span><span class="carta__num">2017</span> <span class="carta__nombre">Estudio con el NHS</span></a></li>
+            <li><a class="carta__enlace" href="#hito-2018" style="--x:311;--y:84"><span class="astro astro--ob astro--arriba" aria-hidden="true"><b>2018</b></span><span class="carta__num">2018</span> <span class="carta__nombre">Hero Arm</span></a></li>
+          </ol>
+          <h4 class="carta__ruta carta__ruta--nuestra" id="ruta-nuestra">Proyecto Superman <span>hoy</span></h4>
+          <ol class="carta__estrellas" aria-labelledby="ruta-nuestra">
+            <li><a class="carta__enlace" href="#fase-1" style="--x:384;--y:76"><span class="astro astro--actual astro--arriba" aria-hidden="true"><b>F1</b></span><span class="carta__num" aria-hidden="true">F1</span><span class="solo-lector">Fase 1:</span> <span class="carta__nombre">Exploración <span class="carta__aqui">Estamos aquí</span></span></a></li>
+            <li class="carta__bloqueada"><span class="carta__enlace" style="--x:476;--y:109"><span class="astro astro--bloqueada" aria-hidden="true"><b>F2</b></span><span class="carta__num" aria-hidden="true">F2</span><span class="solo-lector">Fase 2:</span> <span class="carta__nombre">Prototipo funcional<span class="solo-lector"> (bloqueada)</span></span></span></li>
+            <li class="carta__bloqueada"><span class="carta__enlace" style="--x:513;--y:207"><span class="astro astro--bloqueada" aria-hidden="true"><b>F3</b></span><span class="carta__num" aria-hidden="true">F3</span><span class="solo-lector">Fase 3:</span> <span class="carta__nombre">Prototipo portable<span class="solo-lector"> (bloqueada)</span></span></span></li>
+            <li class="carta__bloqueada"><span class="carta__enlace" style="--x:485;--y:317"><span class="astro astro--bloqueada" aria-hidden="true"><b>F4</b></span><span class="carta__num" aria-hidden="true">F4</span><span class="solo-lector">Fase 4:</span> <span class="carta__nombre">Piloto clínico<span class="solo-lector"> (bloqueada)</span></span></span></li>
+            <li class="carta__bloqueada carta__meta"><span class="carta__enlace" style="--x:449;--y:416"><span class="astro astro--bloqueada astro--meta" aria-hidden="true"><b>F5</b></span><span class="carta__num" aria-hidden="true">F5</span><span class="solo-lector">Fase 5:</span> <span class="carta__nombre">Grado médico<span class="solo-lector"> (bloqueada; nuestra meta)</span></span></span></li>
+          </ol>
+        </div>
+      </nav>
+
+      <ol class="etapas" id="etapas">
+        <li class="etapa etapa--ob" id="hito-2013" tabindex="-1">
+          <p class="etapa__ruta">Open Bionics · <time datetime="2013">2013</time></p>
+          <h3 class="etapa__titulo">Mano Dextrus</h3>
+          <p>Joel Gibbard financia colectivamente la mano Dextrus (Open Hand Project), abierta y sin patentes.</p>
         </li>
-        <li class="camino__fase">
-          <h3 class="camino__estacion">
-            <span class="camino__rotulos">
-              <span class="camino__marca" aria-hidden="true"></span>
-              <span class="camino__num">Fase 2<span class="solo-lector">:</span></span>
-              <span class="camino__nombre">Prototipo funcional</span>
-            </span>
-          </h3>
-          <div class="camino__tarjeta" id="camino-fase-2">
-            <p>Medimos fuerza de agarre, tiempo de respuesta y cuántos ciclos resiste antes de fallar.</p>
-            <p class="camino__condicion"><strong>Para avanzar:</strong> resultados de prueba documentados, no solo un video.</p>
-          </div>
+        <li class="etapa etapa--ob" id="hito-2014" tabindex="-1">
+          <p class="etapa__ruta">Open Bionics · <time datetime="2014">2014</time></p>
+          <h3 class="etapa__titulo">Nace Open Bionics</h3>
+          <p>Funda Open Bionics para llevar esa investigación al mercado.</p>
         </li>
-        <li class="camino__fase">
-          <h3 class="camino__estacion">
-            <span class="camino__rotulos">
-              <span class="camino__marca" aria-hidden="true"></span>
-              <span class="camino__num">Fase 3<span class="solo-lector">:</span></span>
-              <span class="camino__nombre">Prototipo portable</span>
-            </span>
-          </h3>
-          <div class="camino__tarjeta" id="camino-fase-3">
-            <p>Diseñamos el socket y el ajuste junto con un protesista certificado, y lo probamos con voluntarios bajo supervisión, con aprobación ética y consentimiento informado.</p>
-            <p class="camino__condicion"><strong>Para avanzar:</strong> una persona lo usa de forma segura durante un periodo definido.</p>
-          </div>
+        <li class="etapa etapa--ob" id="hito-2015" tabindex="-1">
+          <p class="etapa__ruta">Open Bionics · <time datetime="2015">2015</time>–<time datetime="2016">2016</time></p>
+          <h3 class="etapa__titulo">Mano Ada</h3>
+          <p>Publica la mano Ada como plataforma abierta de investigación. No es un dispositivo médico.</p>
         </li>
-        <li class="camino__fase">
-          <h3 class="camino__estacion">
-            <span class="camino__rotulos">
-              <span class="camino__marca" aria-hidden="true"></span>
-              <span class="camino__num">Fase 4<span class="solo-lector">:</span></span>
-              <span class="camino__nombre">Piloto clínico</span>
-            </span>
-          </h3>
-          <div class="camino__tarjeta" id="camino-fase-4">
-            <p>Un grupo pequeño de usuarios lo usa en su vida diaria, con seguimiento y resultados medidos.</p>
-            <p class="camino__condicion"><strong>Para avanzar:</strong> evidencia de que realmente mejora su día a día.</p>
-          </div>
+        <li class="etapa etapa--ob" id="hito-2017" tabindex="-1">
+          <p class="etapa__ruta">Open Bionics · <time datetime="2017">2017</time></p>
+          <h3 class="etapa__titulo">Estudio con el NHS</h3>
+          <p>Realiza un estudio con el sistema de salud de Inglaterra (NHS) en el que entrega manos impresas en 3D a pacientes, financiado en parte con fondos públicos para ensayos clínicos.</p>
         </li>
-        <li class="camino__fase camino__fase--meta">
-          <h3 class="camino__estacion">
-            <span class="camino__rotulos">
-              <span class="camino__marca" aria-hidden="true"></span>
-              <span class="camino__num">Fase 5<span class="solo-lector">:</span></span>
-              <span class="camino__nombre">Grado médico<span class="solo-lector">.</span></span>
-              <span class="camino__insignia">Nuestra meta</span>
-            </span>
-          </h3>
-          <div class="camino__tarjeta" id="camino-fase-5">
-            <p>Un sistema de gestión de calidad (ISO 13485), gestión de riesgos (ISO 14971), pruebas de seguridad eléctrica y biocompatibilidad, manufactura controlada y registro sanitario ante COFEPRIS.</p>
-          </div>
+        <li class="etapa etapa--ob" id="hito-2018" tabindex="-1">
+          <p class="etapa__ruta">Open Bionics · <time datetime="2018">2018</time></p>
+          <h3 class="etapa__titulo">Hero Arm</h3>
+          <p>Lanza el Hero Arm, un producto nuevo diseñado bajo normas médicas y certificado como dispositivo médico.</p>
+          <p class="etapa__cierre">Les tomó unos cinco años pasar del primer prototipo abierto a un dispositivo certificado. Nosotros estamos en el primer paso.</p>
+        </li>
+        <li class="etapa etapa--nuestra" id="fase-1" tabindex="-1" data-actual>
+          <p class="etapa__ruta">Proyecto Superman · Fase 1 <span class="etapa__aqui">Estamos aquí</span></p>
+          <h3 class="etapa__titulo">Exploración</h3>
+          <p>Replicamos la mano Ada de Open Bionics para entender su mecánica y su electrónica. Hoy tenemos un prototipo impreso y estamos ensamblando sus componentes.</p>
+          <p class="etapa__condicion"><strong>Para desbloquear la fase 2:</strong> la mano abre y cierra a partir de una señal muscular real (EMG), sobre la mesa y de forma repetible.</p>
         </li>
       </ol>
-
-      <details class="camino__referencia">
-        <summary class="boton">Ver el camino de Open Bionics</summary>
-        <ol class="camino__riel camino__hitos">
-          <li class="camino__hito">
-            <span class="camino__marca" aria-hidden="true"></span>
-            <p class="camino__fecha"><time datetime="2013">2013</time></p>
-            <p>Joel Gibbard financia colectivamente la mano Dextrus (Open Hand Project), abierta y sin patentes.</p>
-          </li>
-          <li class="camino__hito">
-            <span class="camino__marca" aria-hidden="true"></span>
-            <p class="camino__fecha"><time datetime="2014">2014</time></p>
-            <p>Funda Open Bionics para llevar esa investigación al mercado.</p>
-          </li>
-          <li class="camino__hito">
-            <span class="camino__marca" aria-hidden="true"></span>
-            <p class="camino__fecha"><time datetime="2015">2015</time>–<time datetime="2016">2016</time></p>
-            <p>Publica la mano Ada como plataforma abierta de investigación. No es un dispositivo médico.</p>
-          </li>
-          <li class="camino__hito">
-            <span class="camino__marca" aria-hidden="true"></span>
-            <p class="camino__fecha"><time datetime="2017">2017</time></p>
-            <p>Estudio con el sistema de salud de Inglaterra (NHS) entregando manos impresas en 3D a pacientes, financiado en parte con fondos públicos para ensayos clínicos.</p>
-          </li>
-          <li class="camino__hito camino__hito--meta">
-            <span class="camino__marca" aria-hidden="true"></span>
-            <p class="camino__fecha"><time datetime="2018">2018</time></p>
-            <p>Lanza el Hero Arm, un producto nuevo diseñado bajo normas médicas y certificado como dispositivo médico.</p>
-          </li>
-        </ol>
-        <p class="camino__cierre">Les tomó unos cinco años pasar del primer prototipo abierto a un dispositivo certificado. Nosotros estamos en el primer paso.</p>
-      </details>
+      <p class="etapas__volver"><a href="#carta">Volver a la constelación</a></p>
 
       <p class="camino__atribucion">Nuestro prototipo se basa en la mano Ada de <a href="https://openbionics.com" rel="external noopener" hreflang="en">Open Bionics</a>, publicada bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="external noopener" hreflang="es">Creative Commons Atribución-CompartirIgual 4.0</a>. Open Bionics indica que la mano Ada no es un dispositivo médico.</p>
     </section>
 
-    <!-- La constelación es el índice de la página: cada estrella enlaza a una
-         sección u objetivo. Para añadir una, agrega un <li> con las
-         coordenadas de posición (x, y) de un nudo del puño y su <section> abajo. -->
-    <nav class="carta" id="carta" aria-labelledby="titulo-carta">
-      <div class="carta__lienzo">
-        <svg viewBox="0 0 760 490" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          <defs>
-            <radialGradient id="halo-cielo">
-              <stop stop-color="#3b768b" stop-opacity=".33"/>
-              <stop offset="1" stop-color="#193749" stop-opacity="0"/>
-            </radialGradient>
-            <path id="puno-1" pathLength="1" d="M449 416H311l-1-55-36-29"/>
-            <path id="puno-2" pathLength="1" d="m274 332-43-42-27-51 4-41 19-31 27-7 30 12"/>
-            <path id="puno-3" pathLength="1" d="m227 167 8-39 15-26 22-6 22 14-8 29-2 33 30 20"/>
-            <path id="puno-4" pathLength="1" d="m294 110 17-26 23-8 21 10 13 12 16-22 23 2m-39 20-9 27-5 36-19 16-21-3m40-13 15 12 27 6 23-21"/>
-            <path id="puno-5" pathLength="1" d="m407 78 22 18 25-5 22 18 13 29 15 30 9 39-7 61-21 49-34 39-2 60m-20-320-5 27-5 35 10 31 23 5 24-23 13-33"/>
-            <path id="puno-6" pathLength="1" d="m314 192 51 26 9 22-15 22-35 5-32-11-24-24m-37 58 33-11 28-23m73-38 36-10 40 2 25 21m-54 51 26-17 17-26"/>
-          </defs>
-          <ellipse cx="368" cy="244" rx="319" ry="244" fill="url(#halo-cielo)"/>
-          <g class="carta__reticula">
-            <path d="M368 27v435M70 244h594" stroke-dasharray="2 8"/>
-            <ellipse cx="368" cy="244" rx="258" ry="186"/>
-            <ellipse cx="368" cy="244" rx="211" ry="152"/>
-            <ellipse cx="368" cy="244" rx="144" ry="103"/>
-            <ellipse cx="368" cy="244" rx="285" ry="100" transform="rotate(-17 368 244)" stroke-dasharray="3 7"/>
-          </g>
-          <path class="carta__campo" d="m311 416-1-55-36-29-43-42-27-51 4-41 19-31 8-39 15-26 22-6 22 14 17-26 23-8 21 10 13 12 16-22 23 2 22 18 25-5 22 18 13 29 15 30 9 39-7 61-21 49-34 39-2 60Z"/>
-          <g class="carta__base">
-            <use href="#puno-1"/><use href="#puno-2"/><use href="#puno-3"/>
-            <use href="#puno-4"/><use href="#puno-5"/><use href="#puno-6"/>
-          </g>
-          <g class="carta__luz">
-            <use href="#puno-1" data-traza="1"/><use href="#puno-2" data-traza="2"/>
-            <use href="#puno-3" data-traza="3"/><use href="#puno-4" data-traza="4"/>
-            <use href="#puno-5" data-traza="5"/><use href="#puno-6" data-traza="fin"/>
-          </g>
-          <g class="carta__nudos">
-            <circle cx="310" cy="361" r="2.2" data-traza="1"/><circle cx="449" cy="416" r="2.2" data-traza="1"/><circle cx="274" cy="332" r="2.2" data-traza="1"/>
-            <circle cx="231" cy="290" r="2.2" data-traza="2"/><circle cx="208" cy="198" r="2.2" data-traza="2"/><circle cx="227" cy="167" r="2.2" data-traza="2"/><circle cx="254" cy="160" r="2.2" data-traza="2"/>
-            <circle cx="235" cy="128" r="2.2" data-traza="3"/><circle cx="294" cy="110" r="2.2" data-traza="3"/><circle cx="284" cy="172" r="2.2" data-traza="3"/><circle cx="314" cy="192" r="2.2" data-traza="3"/>
-            <circle cx="334" cy="76" r="2.2" data-traza="4"/><circle cx="368" cy="98" r="2.2" data-traza="4"/><circle cx="354" cy="161" r="2.2" data-traza="4"/><circle cx="396" cy="179" r="2.2" data-traza="4"/>
-            <circle cx="429" cy="96" r="2.2" data-traza="5"/><circle cx="476" cy="109" r="2.2" data-traza="5"/><circle cx="489" cy="138" r="2.2" data-traza="5"/><circle cx="506" cy="268" r="2.2" data-traza="5"/><circle cx="485" cy="317" r="2.2" data-traza="5"/><circle cx="451" cy="356" r="2.2" data-traza="5"/>
-            <circle cx="365" cy="218" r="2.2" data-traza="fin"/><circle cx="359" cy="262" r="2.2" data-traza="fin"/><circle cx="324" cy="267" r="2.2" data-traza="fin"/><circle cx="292" cy="256" r="2.2" data-traza="fin"/><circle cx="441" cy="210" r="2.2" data-traza="fin"/><circle cx="466" cy="231" r="2.2" data-traza="fin"/>
-          </g>
-        </svg>
-      </div>
-      <h2 class="rotulo carta__titulo" id="titulo-carta">Constelación del puño</h2>
-      <ol class="carta__estrellas">
-        <li><a href="#proposito" style="--x:311;--y:416" data-estrella="1"><span class="astro astro--izq" aria-hidden="true"><b>01</b></span><span class="carta__num" aria-hidden="true">01</span> Propósito</a></li>
-        <li><a href="#funcionamiento" style="--x:204;--y:239" data-estrella="2"><span class="astro astro--izq" aria-hidden="true"><b>02</b></span><span class="carta__num" aria-hidden="true">02</span> Funcionamiento</a></li>
-        <li><a href="#entrevista" style="--x:272;--y:96" data-estrella="3"><span class="astro astro--izq" aria-hidden="true"><b>03</b></span><span class="carta__num" aria-hidden="true">03</span> Entrevista</a></li>
-        <li><a href="#glosario" style="--x:407;--y:78" data-estrella="4"><span class="astro" aria-hidden="true"><b>04</b></span><span class="carta__num" aria-hidden="true">04</span> Glosario</a></li>
-        <li><a href="#sumate" style="--x:513;--y:207" data-estrella="5"><span class="astro" aria-hidden="true"><b>05</b></span><span class="carta__num" aria-hidden="true">05</span> Súmate</a></li>
-      </ol>
-      <p><a href="#camino">El camino hacia el grado médico</a></p>
-      <p><a href="#necesitas-protesis">¿Necesitas una prótesis?</a></p>
-      <p><a href="#evidencia-superman">Evidencias del proyecto</a></p>
-      <p class="carta__avance" id="carta-avance" hidden></p>
-    </nav>
-
     <section class="estrella" id="funcionamiento" aria-labelledby="titulo-funcionamiento">
-      <p class="rotulo estrella__marca">Estrella 02 · Funcionamiento</p>
+      <p class="rotulo estrella__marca">Funcionamiento</p>
       <h2 id="titulo-funcionamiento">Dos músculos, una intención</h2>
       <p class="estrella__entrada">Una mano real no se controla con una sola señal: la gobierna un par de músculos opuestos, los flexores que cierran y los extensores que abren.</p>
 
@@ -457,7 +419,7 @@
     </section>
 
     <section class="estrella" id="entrevista" aria-labelledby="titulo-entrevista">
-      <p class="rotulo estrella__marca">Estrella 03 · Entrevista</p>
+      <p class="rotulo estrella__marca">Entrevista</p>
       <h2 id="titulo-entrevista">¿Por qué Proyecto Superman?</h2>
       <!-- El reproductor de YouTube se carga solo al pulsar la portada (js/superman.js).
            Sin JavaScript, la portada es un enlace al video. -->
@@ -485,7 +447,7 @@
     </section>
 
     <section class="estrella" id="glosario" aria-labelledby="titulo-glosario">
-      <p class="rotulo estrella__marca">Estrella 04</p>
+      <p class="rotulo estrella__marca">Vocabulario</p>
       <h2 id="titulo-glosario">Glosario</h2>
       <dl class="glosario">
         <div>
@@ -511,18 +473,8 @@
       </dl>
     </section>
 
-    <section class="estrella" id="necesitas-protesis" aria-labelledby="titulo-necesitas-protesis">
-      <h2 id="titulo-necesitas-protesis">¿Necesitas una prótesis?</h2>
-      <h3>Criterios de solicitud</h3>
-      <p>[PENDIENTE: criterios para solicitar una prótesis de Proyecto Superman]</p>
-      <h3>Pasos para solicitarla</h3>
-      <p>[PENDIENTE: pasos y proceso de atención de solicitudes de prótesis]</p>
-      <h3>Contacto</h3>
-      <p>[PENDIENTE: primer paso de contacto y canal confirmado para solicitudes de prótesis]</p>
-      <p>Para consultar información sobre el proyecto, <a href="mailto:human.stem.org@gmail.com">escribe a HUMAN STEM</a>.</p>
-    </section>
-
-    <section class="estrella evidencia" id="evidencia-superman" aria-labelledby="titulo-evidencia-superman">
+    <section class="estrella estrella--ultima evidencia" id="evidencia-superman" aria-labelledby="titulo-evidencia-superman">
+      <p class="rotulo estrella__marca">Galería</p>
       <h2 id="titulo-evidencia-superman">Evidencias de Proyecto Superman</h2>
       <p><strong>Estado del proyecto:</strong> [PENDIENTE: estado actual de Proyecto Superman]</p>
       <p><strong>Fechas:</strong> [PENDIENTE: fechas de las actividades documentadas de Proyecto Superman]</p>
@@ -540,16 +492,6 @@
           <figcaption>Placas de circuito impreso de la mano, fotografiadas en junio de 2026.</figcaption>
         </figure>
       </div>
-    </section>
-
-    <section class="estrella estrella--ultima" id="sumate" aria-labelledby="titulo-sumate">
-      <p class="rotulo estrella__marca">Estrella 05</p>
-      <h2 id="titulo-sumate">Súmate</h2>
-      <p class="estrella__entrada">Dirige el proyecto Jair Álvarez.</p>
-      <a class="descenso" href="index.html#colabora">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
-        <span><span class="rotulo">Horizonte</span><strong>Colabora con HUMAN STEM</strong></span>
-      </a>
     </section>
   </main>
 

@@ -21,12 +21,9 @@ Las líneas corresponden a esta rama. Responsables indicados por función; el eq
 | `miltli.html` | 116 | significado y origen verificados del nombre Miltli | Equipo del Programa Miltli |
 | `miltli.html` | 136 | estado actual de Programa Miltli | Equipo del Programa Miltli |
 | `miltli.html` | 137 | fechas de las actividades documentadas de Programa Miltli | Equipo del Programa Miltli |
-| `superman.html` | 484 | resumen textual verificado de la entrevista de Proyecto Superman | Dirección del Proyecto Superman |
-| `superman.html` | 517 | criterios para solicitar una prótesis de Proyecto Superman | Dirección del Proyecto Superman |
-| `superman.html` | 519 | pasos y proceso de atención de solicitudes de prótesis | Dirección del Proyecto Superman |
-| `superman.html` | 521 | primer paso de contacto y canal confirmado para solicitudes de prótesis | Dirección del Proyecto Superman |
-| `superman.html` | 527 | estado actual de Proyecto Superman | Dirección del Proyecto Superman |
-| `superman.html` | 528 | fechas de las actividades documentadas de Proyecto Superman | Dirección del Proyecto Superman |
+| `superman.html` | 446 | resumen textual verificado de la entrevista de Proyecto Superman | Dirección del Proyecto Superman |
+| `superman.html` | 479 | estado actual de Proyecto Superman | Dirección del Proyecto Superman |
+| `superman.html` | 480 | fechas de las actividades documentadas de Proyecto Superman | Dirección del Proyecto Superman |
 
 ## Fotografías
 

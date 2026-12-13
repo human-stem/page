@@ -1,10 +1,10 @@
 /* HUMAN STEM — superman.js
-   1. Constelación: enciende cada estrella al llegar a su sección.
-   2. Camino: cada estación del riel despliega su tarjeta.
-   3. Simulador: dos músculos antagonistas gobiernan la mano.
+   1. Hoja de ruta: la constelación elige la etapa que se muestra.
+   2. Simulador: dos músculos antagonistas gobiernan la mano.
+   3. Video: el reproductor de YouTube se carga al pulsar la portada.
    Sin este archivo la página se lee completa: la constelación es una
-   lista de enlaces, el camino una lista con todas sus fases abiertas y
-   el esquema queda fijo con su explicación. */
+   lista de enlaces, las etapas una lista con todas sus tarjetas y el
+   esquema queda fijo con su explicación. */
 (function () {
   'use strict';
 
@@ -13,135 +13,95 @@
   function lista(nodos) { return Array.prototype.slice.call(nodos); }
 
   /* =================================================================
-     1. Constelación
-     ================================================================= */
-  (function constelacion() {
-    var carta = $('carta');
-    if (!carta) return;
-    var enlaces = lista(carta.querySelectorAll('[data-estrella]'));
-    var trazas = lista(carta.querySelectorAll('[data-traza]'));
-    var avance = $('carta-avance');
-    var secciones = enlaces.map(function (enlace) { return document.querySelector(enlace.hash); });
-    var vistas = {};
-    var actual = -1;
-    var pendiente = false;
-
-    function pintar() {
-      var total = enlaces.length;
-      var cuenta = Object.keys(vistas).length;
-      var completa = cuenta === total;
-      enlaces.forEach(function (enlace, i) {
-        enlace.dataset.vista = String(Boolean(vistas[i]));
-        if (i === actual) enlace.setAttribute('aria-current', 'true');
-        else enlace.removeAttribute('aria-current');
-      });
-      trazas.forEach(function (traza) {
-        var clave = traza.dataset.traza;
-        var encendida = clave === 'fin' ? completa : Boolean(vistas[Number(clave) - 1]);
-        traza.classList.toggle('encendida', encendida);
-      });
-      carta.dataset.completa = String(completa);
-      avance.hidden = false;
-      avance.textContent = completa ? 'Constelación completa' : cuenta + ' de ' + total + ' estrellas encendidas';
-    }
-
-    /* La sección «actual» es la última cuyo inicio ya cruzó el tercio
-       superior de la ventana. */
-    function ubicar() {
-      pendiente = false;
-      var marca = window.innerHeight * .38;
-      var indice = 0;
-      secciones.forEach(function (seccion, i) {
-        if (seccion.getBoundingClientRect().top <= marca) indice = i;
-      });
-      var alFinal = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (alFinal) indice = secciones.length - 1;
-      if (indice === actual && vistas[indice]) return;
-      actual = indice;
-      vistas[indice] = true;
-      pintar();
-    }
-    function pedir() {
-      if (pendiente) return;
-      pendiente = true;
-      requestAnimationFrame(ubicar);
-    }
-
-    window.addEventListener('scroll', pedir, { passive: true });
-    window.addEventListener('resize', pedir, { passive: true });
-    ubicar();
-  })();
-
-  /* =================================================================
-     2. Camino al grado médico
-     Cada encabezado de fase se vuelve un botón (aria-expanded,
-     aria-controls) que despliega su tarjeta; solo una queda abierta.
-     Las flechas, Inicio y Fin pasan de una estación a otra. Los textos
-     viven en el HTML: aquí solo se mueven, no se escriben.
+     1. Hoja de ruta
+     La constelación es el índice del camino: cada estrella es un enlace
+     a una etapa de #etapas. Al elegirla se muestra solo esa tarjeta, la
+     estrella queda marcada (aria-current) y el foco pasa a la tarjeta,
+     como en cualquier enlace interno. Las fases bloqueadas no son
+     enlaces. Sin este bloque, los enlaces saltan a las tarjetas, que se
+     leen todas. Los textos viven en el HTML: aquí no se escribe ninguno.
      ================================================================= */
   (function camino() {
-    var riel = $('camino-fases');
-    if (!riel) return;
-    var fases = lista(riel.children);
-    var botones = fases.map(function (fase) {
-      var titulo = fase.querySelector('.camino__estacion');
-      var tarjeta = fase.querySelector('.camino__tarjeta');
-      var boton = document.createElement('button');
-      boton.type = 'button';
-      boton.className = 'camino__boton';
-      boton.setAttribute('aria-controls', tarjeta.id);
-      while (titulo.firstChild) boton.appendChild(titulo.firstChild);
-      titulo.appendChild(boton);
-      return boton;
-    });
+    var carta = $('carta');
+    var contenedor = $('etapas');
+    if (!carta || !contenedor) return;
+    var etapas = lista(contenedor.children);
+    var enlaces = lista(carta.querySelectorAll('a.carta__enlace'));
+    var actual = contenedor.querySelector('[data-actual]') || etapas[0];
 
-    function abrir(indice) {
-      fases.forEach(function (fase, i) {
-        var abierta = i === indice;
-        if (abierta) fase.setAttribute('data-abierta', '');
-        else fase.removeAttribute('data-abierta');
-        botones[i].setAttribute('aria-expanded', String(abierta));
+    function etapaDe(hash) {
+      if (!hash || hash.length < 2) return null;
+      var etapa = document.getElementById(decodeURIComponent(hash.slice(1)));
+      return etapas.indexOf(etapa) >= 0 ? etapa : null;
+    }
+
+    function elegir(etapa) {
+      etapas.forEach(function (otra) { otra.hidden = otra !== etapa; });
+      enlaces.forEach(function (enlace) {
+        if (enlace.hash === '#' + etapa.id) enlace.setAttribute('aria-current', 'true');
+        else enlace.removeAttribute('aria-current');
       });
     }
 
-    botones.forEach(function (boton, i) {
-      boton.addEventListener('click', function () {
-        abrir(boton.getAttribute('aria-expanded') === 'true' ? -1 : i);
+    /* Solo desplaza si la tarjeta no se ve completa (en escritorio suele
+       estar junto a la constelación; en móvil, debajo). */
+    function mostrar(etapa) {
+      etapa.focus({ preventScroll: true });
+      var caja = etapa.getBoundingClientRect();
+      var arriba = parseFloat(getComputedStyle(etapa).scrollMarginTop) || 0;
+      if (caja.top < arriba || caja.bottom > window.innerHeight) {
+        etapa.scrollIntoView({ block: 'start', behavior: calma.matches ? 'auto' : 'smooth' });
+      }
+    }
+
+    enlaces.forEach(function (enlace) {
+      enlace.addEventListener('click', function (evento) {
+        if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey || evento.button > 0) return;
+        var etapa = etapaDe(enlace.hash);
+        if (!etapa) return;
+        evento.preventDefault();
+        elegir(etapa);
+        if (history.replaceState) history.replaceState(null, '', enlace.hash);
+        mostrar(etapa);
       });
     });
 
-    var PASO = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-    riel.addEventListener('keydown', function (evento) {
-      var i = botones.indexOf(evento.target);
-      if (i < 0 || evento.altKey || evento.ctrlKey || evento.metaKey) return;
-      var destino;
-      if (evento.key === 'Home') destino = 0;
-      else if (evento.key === 'End') destino = botones.length - 1;
-      else if (PASO.hasOwnProperty(evento.key)) destino = Math.min(botones.length - 1, Math.max(0, i + PASO[evento.key]));
-      else return;
-      evento.preventDefault();
-      botones[destino].focus();
+    window.addEventListener('hashchange', function () {
+      var etapa = etapaDe(location.hash);
+      if (etapa) { elegir(etapa); mostrar(etapa); }
     });
 
-    /* La fase marcada con data-abierta en el HTML empieza abierta. */
-    var inicial = 0;
-    fases.forEach(function (fase, i) { if (fase.hasAttribute('data-abierta')) inicial = i; });
-    abrir(inicial);
+    /* Un enlace directo (superman.html#hito-2017) abre esa etapa; si no,
+       la fase en la que estamos. */
+    var inicial = etapaDe(location.hash);
+    elegir(inicial || actual);
+    if (inicial) inicial.scrollIntoView({ block: 'start' });
 
-    /* Al imprimir se muestran todas las tarjetas (CSS) y la referencia. */
-    var referencia = document.querySelector('.camino__referencia');
-    var cerrada = false;
+    /* Los tramos encendidos se trazan la primera vez que la carta se ve. */
+    function trazar() { carta.setAttribute('data-trazada', ''); }
+    if ('IntersectionObserver' in window && !calma.matches) {
+      var vigia = new IntersectionObserver(function (entradas) {
+        if (!entradas[0].isIntersecting) return;
+        vigia.disconnect();
+        requestAnimationFrame(trazar);
+      }, { threshold: .35 });
+      vigia.observe(carta);
+    } else {
+      trazar();
+    }
+
+    /* Al imprimir se muestran todas las tarjetas. */
     window.addEventListener('beforeprint', function () {
-      cerrada = referencia && !referencia.open;
-      if (cerrada) referencia.open = true;
+      etapas.forEach(function (etapa) { etapa.hidden = false; });
     });
     window.addEventListener('afterprint', function () {
-      if (cerrada) referencia.open = false;
+      var marcado = carta.querySelector('a[aria-current]');
+      elegir(etapaDe(marcado && marcado.hash) || actual);
     });
   })();
 
   /* =================================================================
-     3. Simulador
+     2. Simulador
      Control proporcional de dos sitios, como en las prótesis
      mioeléctricas reales: por encima del umbral, los flexores cierran
      y los extensores abren a una velocidad proporcional a la señal;
