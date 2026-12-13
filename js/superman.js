@@ -1,8 +1,10 @@
 /* HUMAN STEM — superman.js
    1. Constelación: enciende cada estrella al llegar a su sección.
-   2. Simulador: dos músculos antagonistas gobiernan la mano.
+   2. Camino: cada estación del riel despliega su tarjeta.
+   3. Simulador: dos músculos antagonistas gobiernan la mano.
    Sin este archivo la página se lee completa: la constelación es una
-   lista de enlaces y el esquema queda fijo con su explicación. */
+   lista de enlaces, el camino una lista con todas sus fases abiertas y
+   el esquema queda fijo con su explicación. */
 (function () {
   'use strict';
 
@@ -71,7 +73,75 @@
   })();
 
   /* =================================================================
-     2. Simulador
+     2. Camino al grado médico
+     Cada encabezado de fase se vuelve un botón (aria-expanded,
+     aria-controls) que despliega su tarjeta; solo una queda abierta.
+     Las flechas, Inicio y Fin pasan de una estación a otra. Los textos
+     viven en el HTML: aquí solo se mueven, no se escriben.
+     ================================================================= */
+  (function camino() {
+    var riel = $('camino-fases');
+    if (!riel) return;
+    var fases = lista(riel.children);
+    var botones = fases.map(function (fase) {
+      var titulo = fase.querySelector('.camino__estacion');
+      var tarjeta = fase.querySelector('.camino__tarjeta');
+      var boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'camino__boton';
+      boton.setAttribute('aria-controls', tarjeta.id);
+      while (titulo.firstChild) boton.appendChild(titulo.firstChild);
+      titulo.appendChild(boton);
+      return boton;
+    });
+
+    function abrir(indice) {
+      fases.forEach(function (fase, i) {
+        var abierta = i === indice;
+        if (abierta) fase.setAttribute('data-abierta', '');
+        else fase.removeAttribute('data-abierta');
+        botones[i].setAttribute('aria-expanded', String(abierta));
+      });
+    }
+
+    botones.forEach(function (boton, i) {
+      boton.addEventListener('click', function () {
+        abrir(boton.getAttribute('aria-expanded') === 'true' ? -1 : i);
+      });
+    });
+
+    var PASO = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    riel.addEventListener('keydown', function (evento) {
+      var i = botones.indexOf(evento.target);
+      if (i < 0 || evento.altKey || evento.ctrlKey || evento.metaKey) return;
+      var destino;
+      if (evento.key === 'Home') destino = 0;
+      else if (evento.key === 'End') destino = botones.length - 1;
+      else if (PASO.hasOwnProperty(evento.key)) destino = Math.min(botones.length - 1, Math.max(0, i + PASO[evento.key]));
+      else return;
+      evento.preventDefault();
+      botones[destino].focus();
+    });
+
+    /* La fase marcada con data-abierta en el HTML empieza abierta. */
+    var inicial = 0;
+    fases.forEach(function (fase, i) { if (fase.hasAttribute('data-abierta')) inicial = i; });
+    abrir(inicial);
+
+    /* Al imprimir se muestran todas las tarjetas (CSS) y la referencia. */
+    var referencia = document.querySelector('.camino__referencia');
+    var cerrada = false;
+    window.addEventListener('beforeprint', function () {
+      cerrada = referencia && !referencia.open;
+      if (cerrada) referencia.open = true;
+    });
+    window.addEventListener('afterprint', function () {
+      if (cerrada) referencia.open = false;
+    });
+  })();
+
+  /* =================================================================
+     3. Simulador
      Control proporcional de dos sitios, como en las prótesis
      mioeléctricas reales: por encima del umbral, los flexores cierran
      y los extensores abren a una velocidad proporcional a la señal;

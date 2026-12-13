@@ -58,9 +58,122 @@
       <img class="insignia" src="assets/marca/superman-logo.webp" alt="" width="360" height="356">
       <p class="rotulo estrella__marca">Estrella 01 · Propósito</p>
       <h1 id="titulo-proposito">Proyecto Superman</h1>
-      <p>Alcanzar el grado médico es una aspiración del proyecto; actualmente no cuenta con un estándar que respalde esa denominación.</p>
-      <p>[PENDIENTE: estándar y evidencia que respalden la aspiración de grado médico del Proyecto Superman]</p>
       <p class="estrella__entrada">Un proyecto social que busca brindar prótesis accesibles a personas que no poseen los recursos para mejorar su calidad de vida.</p>
+    </section>
+
+    <!-- Camino al grado médico. Todo el texto de la sección vive aquí, agrupado,
+         para poder extraerlo después a archivos por idioma; js/superman.js no
+         añade palabras. Sin JavaScript, las fases se leen como una lista con
+         todo su contenido. Con él, cada encabezado .camino__estacion se vuelve
+         un botón que despliega su tarjeta; la fase con data-abierta empieza
+         abierta. La fase actual lleva aria-current="step". -->
+    <section class="estrella camino" id="camino" aria-labelledby="titulo-camino">
+      <p class="rotulo estrella__marca">Hoja de ruta</p>
+      <h2 id="titulo-camino">El camino hacia una prótesis de grado médico</h2>
+      <p class="estrella__entrada">El grado médico no es algo que ya seamos: es la meta al final de este camino. Estas son sus cinco fases y el punto en el que estamos hoy.</p>
+
+      <ol class="camino__riel camino__fases" id="camino-fases">
+        <li class="camino__fase" aria-current="step" data-abierta>
+          <h3 class="camino__estacion">
+            <span class="camino__rotulos">
+              <span class="camino__marca" aria-hidden="true"></span>
+              <span class="camino__num">Fase 1<span class="solo-lector">:</span></span>
+              <span class="camino__nombre">Exploración<span class="solo-lector">.</span></span>
+              <span class="camino__insignia">Estamos aquí</span>
+            </span>
+          </h3>
+          <div class="camino__tarjeta" id="camino-fase-1">
+            <p>Replicamos la mano Ada de Open Bionics para entender su mecánica y su electrónica. Hoy tenemos un prototipo impreso y estamos ensamblando sus componentes.</p>
+            <p class="camino__condicion"><strong>Para avanzar:</strong> la mano abre y cierra a partir de una señal muscular real (EMG), sobre la mesa y de forma repetible.</p>
+          </div>
+        </li>
+        <li class="camino__fase">
+          <h3 class="camino__estacion">
+            <span class="camino__rotulos">
+              <span class="camino__marca" aria-hidden="true"></span>
+              <span class="camino__num">Fase 2<span class="solo-lector">:</span></span>
+              <span class="camino__nombre">Prototipo funcional</span>
+            </span>
+          </h3>
+          <div class="camino__tarjeta" id="camino-fase-2">
+            <p>Medimos fuerza de agarre, tiempo de respuesta y cuántos ciclos resiste antes de fallar.</p>
+            <p class="camino__condicion"><strong>Para avanzar:</strong> resultados de prueba documentados, no solo un video.</p>
+          </div>
+        </li>
+        <li class="camino__fase">
+          <h3 class="camino__estacion">
+            <span class="camino__rotulos">
+              <span class="camino__marca" aria-hidden="true"></span>
+              <span class="camino__num">Fase 3<span class="solo-lector">:</span></span>
+              <span class="camino__nombre">Prototipo portable</span>
+            </span>
+          </h3>
+          <div class="camino__tarjeta" id="camino-fase-3">
+            <p>Diseñamos el socket y el ajuste junto con un protesista certificado, y lo probamos con voluntarios bajo supervisión, con aprobación ética y consentimiento informado.</p>
+            <p class="camino__condicion"><strong>Para avanzar:</strong> una persona lo usa de forma segura durante un periodo definido.</p>
+          </div>
+        </li>
+        <li class="camino__fase">
+          <h3 class="camino__estacion">
+            <span class="camino__rotulos">
+              <span class="camino__marca" aria-hidden="true"></span>
+              <span class="camino__num">Fase 4<span class="solo-lector">:</span></span>
+              <span class="camino__nombre">Piloto clínico</span>
+            </span>
+          </h3>
+          <div class="camino__tarjeta" id="camino-fase-4">
+            <p>Un grupo pequeño de usuarios lo usa en su vida diaria, con seguimiento y resultados medidos.</p>
+            <p class="camino__condicion"><strong>Para avanzar:</strong> evidencia de que realmente mejora su día a día.</p>
+          </div>
+        </li>
+        <li class="camino__fase camino__fase--meta">
+          <h3 class="camino__estacion">
+            <span class="camino__rotulos">
+              <span class="camino__marca" aria-hidden="true"></span>
+              <span class="camino__num">Fase 5<span class="solo-lector">:</span></span>
+              <span class="camino__nombre">Grado médico<span class="solo-lector">.</span></span>
+              <span class="camino__insignia">Nuestra meta</span>
+            </span>
+          </h3>
+          <div class="camino__tarjeta" id="camino-fase-5">
+            <p>Un sistema de gestión de calidad (ISO 13485), gestión de riesgos (ISO 14971), pruebas de seguridad eléctrica y biocompatibilidad, manufactura controlada y registro sanitario ante COFEPRIS.</p>
+          </div>
+        </li>
+      </ol>
+
+      <details class="camino__referencia">
+        <summary class="boton">Ver el camino de Open Bionics</summary>
+        <ol class="camino__riel camino__hitos">
+          <li class="camino__hito">
+            <span class="camino__marca" aria-hidden="true"></span>
+            <p class="camino__fecha"><time datetime="2013">2013</time></p>
+            <p>Joel Gibbard financia colectivamente la mano Dextrus (Open Hand Project), abierta y sin patentes.</p>
+          </li>
+          <li class="camino__hito">
+            <span class="camino__marca" aria-hidden="true"></span>
+            <p class="camino__fecha"><time datetime="2014">2014</time></p>
+            <p>Funda Open Bionics para llevar esa investigación al mercado.</p>
+          </li>
+          <li class="camino__hito">
+            <span class="camino__marca" aria-hidden="true"></span>
+            <p class="camino__fecha"><time datetime="2015">2015</time>–<time datetime="2016">2016</time></p>
+            <p>Publica la mano Ada como plataforma abierta de investigación. No es un dispositivo médico.</p>
+          </li>
+          <li class="camino__hito">
+            <span class="camino__marca" aria-hidden="true"></span>
+            <p class="camino__fecha"><time datetime="2017">2017</time></p>
+            <p>Estudio con el sistema de salud de Inglaterra (NHS) entregando manos impresas en 3D a pacientes, financiado en parte con fondos públicos para ensayos clínicos.</p>
+          </li>
+          <li class="camino__hito camino__hito--meta">
+            <span class="camino__marca" aria-hidden="true"></span>
+            <p class="camino__fecha"><time datetime="2018">2018</time></p>
+            <p>Lanza el Hero Arm, un producto nuevo diseñado bajo normas médicas y certificado como dispositivo médico.</p>
+          </li>
+        </ol>
+        <p class="camino__cierre">Les tomó unos cinco años pasar del primer prototipo abierto a un dispositivo certificado. Nosotros estamos en el primer paso.</p>
+      </details>
+
+      <p class="camino__atribucion">Nuestro prototipo se basa en la mano Ada de <a href="https://openbionics.com" rel="external noopener" hreflang="en">Open Bionics</a>, publicada bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="external noopener" hreflang="es">Creative Commons Atribución-CompartirIgual 4.0</a>. Open Bionics indica que la mano Ada no es un dispositivo médico.</p>
     </section>
 
     <!-- La constelación es el índice de la página: cada estrella enlaza a una
@@ -117,6 +230,7 @@
         <li><a href="#glosario" style="--x:407;--y:78" data-estrella="4"><span class="astro" aria-hidden="true"><b>04</b></span><span class="carta__num" aria-hidden="true">04</span> Glosario</a></li>
         <li><a href="#sumate" style="--x:513;--y:207" data-estrella="5"><span class="astro" aria-hidden="true"><b>05</b></span><span class="carta__num" aria-hidden="true">05</span> Súmate</a></li>
       </ol>
+      <p><a href="#camino">El camino hacia el grado médico</a></p>
       <p><a href="#necesitas-protesis">¿Necesitas una prótesis?</a></p>
       <p><a href="#evidencia-superman">Evidencias del proyecto</a></p>
       <p class="carta__avance" id="carta-avance" hidden></p>

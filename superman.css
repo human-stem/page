@@ -3,9 +3,10 @@
    Plano superior: el cielo. La constelación del puño es el índice de la
    página; cada estrella lleva a una sección u objetivo del proyecto.
 
-   1. Firmamento (retícula de la página)   4. Simulador
-   2. Constelación                          5. Facetas, glosario y cierre
-   3. Secciones                             6. Impresión
+   1. Firmamento (retícula de la página)   5. Facetas, glosario y cierre
+   2. Constelación                          6. Impresión
+   3. Secciones                             7. Camino al grado médico
+   4. Simulador
    ===================================================================== */
 
 :root {
@@ -548,4 +549,346 @@ a[aria-current] .astro::after { background: #fff1c8; scale: 1.25; }
     content-visibility: auto;
     contain-intrinsic-block-size: auto 410px;
   }
+}
+
+/* ---------- 7. Camino al grado médico ----------
+   Riel de cinco estaciones con el lenguaje de la constelación: la fase
+   actual es una estrella encendida; las siguientes, estrellas tenues
+   unidas por un tramo punteado (camino por recorrer); la meta lleva un
+   anillo punteado más amplio. El riel de referencia de Open Bionics
+   está completo: estrellas encendidas y tramo continuo.
+
+   Sin JavaScript, y en pantallas de hasta 640 px, el riel es vertical y
+   cada tarjeta queda bajo su estación. Con JavaScript y más espacio es
+   horizontal: la tarjeta abierta ocupa el ancho de todo el riel
+   (width: 500 % y un margen negativo de --i columnas) sin salir de su
+   <li>, así el orden de lectura sigue siendo estación → tarjeta. */
+.camino {
+  --marca: 36px;                 /* caja del astro de cada estación */
+  --marca-y: calc(var(--marca) / 2);
+  --tenue: var(--trazo-suave);
+  --meta: color-mix(in srgb, var(--oro) 72%, var(--trazo-suave));
+}
+.estrella > .camino__riel,
+.estrella > .camino__referencia { max-width: 44rem; }
+
+.camino__riel { margin: 24px 0 0; padding: 0; list-style: none; }
+.camino__fases { container: camino-riel / inline-size; }
+.camino__riel > li { position: relative; }
+
+/* Tramo hacia la estación siguiente. */
+.camino__riel > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: var(--marca-y);
+  left: calc(var(--marca) / 2 - 1px);
+  width: 2px;
+  height: 100%;
+  background: repeating-linear-gradient(180deg, var(--tenue) 0 3px, transparent 3px 9px);
+}
+.camino__hitos > li:not(:last-child)::before {
+  background: color-mix(in srgb, var(--oro) 70%, transparent);
+  box-shadow: 0 0 8px rgb(245 206 123 / .35);
+}
+
+/* Estación: el encabezado (y, con JavaScript, su botón) envuelve los
+   rótulos; la disposición vive en .camino__rotulos para que no cambie
+   al convertirse en botón. */
+.camino .camino__estacion { margin: 0; font: inherit; letter-spacing: normal; }
+.camino__boton {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-chico);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.camino__boton:focus-visible { outline-offset: 2px; border-radius: var(--radio-chico); }
+.camino__rotulos > .camino__marca { grid-area: marca; }
+.camino__rotulos {
+  display: grid;
+  grid-template-columns: var(--marca) minmax(0, 1fr);
+  grid-template-areas: "marca num" "marca nombre" ". insignia";
+  column-gap: 12px;
+  align-items: start;
+  min-height: 44px;
+  padding-bottom: 16px;
+}
+
+.camino__marca {
+  position: relative;
+  z-index: 1;
+  width: var(--marca);
+  height: var(--marca);
+}
+.camino__marca::before,
+.camino__marca::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.camino__marca::before {         /* anillo */
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--tenue);
+  border-radius: 50%;
+  background: rgb(18 36 48 / .94);
+}
+.camino__marca::after {          /* estrella, como en la constelación */
+  width: 10px;
+  height: 10px;
+  background: color-mix(in srgb, var(--tenue) 70%, transparent);
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+}
+/* Encendidas: la fase actual y cada hito de Open Bionics. */
+.camino__fase[aria-current="step"] .camino__marca::before,
+.camino__hito .camino__marca::before {
+  width: 22px;
+  height: 22px;
+  border-color: var(--oro);
+  box-shadow: 0 0 0 4px rgb(255 231 173 / .08), 0 0 16px rgb(245 206 123 / .42);
+}
+.camino__fase[aria-current="step"] .camino__marca::after,
+.camino__hito .camino__marca::after { width: 12px; height: 12px; background: var(--oro); }
+/* Meta por alcanzar: anillo punteado y más amplio. */
+.camino__fase--meta .camino__marca::before {
+  width: 32px;
+  height: 32px;
+  border: 1px dashed var(--oro);
+  box-shadow: 0 0 0 5px rgb(255 231 173 / .05);
+}
+.camino__fase--meta .camino__marca::after { width: 14px; height: 14px; background: var(--meta); }
+/* Meta alcanzada (Open Bionics): anillo amplio y sólido. */
+.camino__hito--meta .camino__marca::before {
+  width: 32px;
+  height: 32px;
+  box-shadow: 0 0 0 5px rgb(255 231 173 / .1), 0 0 22px rgb(245 206 123 / .5);
+}
+.camino__hito--meta .camino__marca::after { width: 14px; height: 14px; }
+
+.camino__num {
+  grid-area: num;
+  font: 400 .75rem/1.4 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+.camino__nombre { grid-area: nombre; font: 400 1rem/1.25 var(--sans); color: var(--tenue); }
+.camino__fase[aria-current="step"] .camino__num { color: var(--oro); }
+.camino__fase[aria-current="step"] .camino__nombre { color: var(--texto); }
+.camino__fase--meta .camino__num { color: var(--meta); }
+.camino__fase--meta .camino__nombre { font: 600 1.0625rem/1.2 var(--serif); color: var(--meta); }
+.camino__insignia {
+  grid-area: insignia;
+  justify-self: start;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--oro);
+  border-radius: var(--radio-control);
+  background: var(--oro);
+  color: var(--noche);
+  font: 600 .75rem/1.4 var(--sans);
+  white-space: nowrap;
+}
+.camino__fase--meta .camino__insignia { background: rgb(18 36 48 / .94); color: var(--oro); }
+
+/* Estación abierta y puntero encima. */
+.camino__boton:hover .camino__nombre,
+.js .camino__fase[data-abierta] .camino__nombre { color: var(--texto); }
+.js .camino__fase--meta[data-abierta] .camino__nombre,
+.camino__fase--meta .camino__boton:hover .camino__nombre { color: var(--oro); }
+.js .camino__fase[data-abierta] .camino__nombre {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+}
+.camino__boton:hover .camino__marca::before,
+.js .camino__fase[data-abierta] .camino__marca::before { border-color: #fff3ce; scale: 1.12; }
+
+/* Tarjeta: qué implica la fase y qué hace falta para pasar a la siguiente. */
+.camino__tarjeta {
+  position: relative;
+  margin: 0 0 20px calc(var(--marca) + 12px);
+  padding: 14px 16px 16px;
+  border: 1px solid var(--filete);
+  border-radius: var(--radio-panel);
+  background: var(--placa);
+  color: var(--texto-suave);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.camino__tarjeta p { margin: 0; max-width: 62ch; }
+.camino__condicion { margin-top: 12px !important; padding-top: 12px; border-top: 1px dashed var(--filete); color: var(--texto); }
+.camino__condicion strong {
+  display: block;
+  margin-bottom: 2px;
+  font: 400 .75rem/1.4 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--cielo);
+}
+.camino__fase[aria-current="step"] > .camino__tarjeta { border-color: color-mix(in srgb, var(--oro) 60%, transparent); }
+.camino__fase--meta > .camino__tarjeta { border-style: dashed; border-color: color-mix(in srgb, var(--oro) 60%, transparent); }
+@media screen {
+  .js .camino__fase:not([data-abierta]) > .camino__tarjeta { display: none; }
+}
+
+/* Referencia: el camino que ya recorrió Open Bionics. */
+.camino__referencia { margin-top: 28px; }
+.camino__referencia > summary { width: fit-content; list-style: none; }
+.camino__referencia > summary::-webkit-details-marker { display: none; }
+.camino__referencia > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: -3px 2px 0 4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+.camino__referencia[open] > summary::after { margin-top: 4px; rotate: -135deg; }
+.camino__hito {
+  display: grid;
+  grid-template-columns: var(--marca) minmax(0, 1fr);
+  column-gap: 12px;
+  padding-bottom: 18px;
+}
+.camino__hito > .camino__marca { grid-row: 1 / span 2; grid-column: 1; }
+.camino__hito > p { grid-column: 2; margin: 0; }
+.camino__fecha {
+  padding-top: 9px;
+  font: 400 .75rem/1.4 var(--mono);
+  letter-spacing: .1em;
+  color: var(--oro);
+}
+.camino__hito > p:last-child { color: var(--texto-suave); font: 400 .9375rem/1.5 var(--sans); hyphens: auto; }
+.camino__cierre {
+  margin: 6px 0 0;
+  max-width: 40rem;
+  color: var(--texto);
+  font: italic 400 clamp(1.0625rem, 1rem + .4vw, 1.25rem)/1.45 var(--serif);
+}
+
+.camino__atribucion {
+  margin: 32px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--filete);
+  color: var(--texto-mudo);
+  font: 400 .875rem/1.55 var(--sans);
+}
+
+/* Riel horizontal. */
+@media screen and (min-width: 641px) {
+  .js .camino__fases,
+  .camino__hitos {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  /* Dos filas compartidas (subgrid): estaciones y tarjeta. Así la tarjeta
+     empieza bajo la estación más alta aunque un nombre ocupe dos líneas. */
+  .js .camino__fases {
+    --marca-y: calc(30px + var(--marca) / 2);
+    grid-template-rows: auto auto;
+  }
+  .js .camino__fase {
+    display: grid;
+    grid-row: span 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    align-content: start;
+  }
+  .js .camino__fases > li:not(:last-child)::before,
+  .camino__hitos > li:not(:last-child)::before {
+    top: calc(var(--marca-y) - 1px);
+    left: calc(var(--marca) / 2);
+    width: 100%;
+    height: 2px;
+  }
+  .js .camino__fases > li:not(:last-child)::before {
+    background: repeating-linear-gradient(90deg, var(--tenue) 0 3px, transparent 3px 9px);
+  }
+  .js .camino__fases .camino__rotulos {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "marca" "num" "nombre";
+    row-gap: 2px;
+    padding: 30px 10px 4px 0;
+  }
+  .js .camino__fases .camino__marca { margin-bottom: 6px; }
+  /* Insignias sobre su estrella: «Estamos aquí» parte de la primera hacia
+     la derecha; «Nuestra meta» termina en la última, hacia la izquierda,
+     para no salirse del riel. */
+  .js .camino__fases .camino__insignia { position: absolute; top: 0; left: 0; margin: 0; }
+  .js .camino__fases .camino__fase--meta .camino__insignia { left: auto; right: calc(100% - var(--marca)); }
+  @container camino-riel (max-width: 32rem) {
+    .js .camino__fases .camino__nombre { font-size: .875rem; }
+    .js .camino__fases .camino__fase--meta .camino__nombre { font-size: .9375rem; }
+  }
+  .js .camino__fase:nth-child(2) { --i: 1; }
+  .js .camino__fase:nth-child(3) { --i: 2; }
+  .js .camino__fase:nth-child(4) { --i: 3; }
+  .js .camino__fase:nth-child(5) { --i: 4; }
+  .js .camino__fases .camino__tarjeta {
+    z-index: 1;
+    width: 500%;
+    margin: 14px 0 4px calc(var(--i, 0) * -100%);
+  }
+  /* Pico que señala la estación abierta. */
+  .js .camino__fases .camino__tarjeta::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: calc(var(--i, 0) * 20% + var(--marca) / 2 - 7px);
+    width: 12px;
+    height: 12px;
+    border: inherit;
+    border-width: 1px 0 0 1px;
+    background: var(--placa);
+    rotate: 45deg;
+  }
+
+  .camino__hitos { margin-top: 22px; }
+  .camino__hito { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 0 10px 20px 0; }
+  .camino__hito > .camino__marca { grid-row: auto; margin-bottom: 6px; }
+  .camino__hito > p { grid-column: 1; }
+  .camino__fecha { padding-top: 0; }
+  .camino__hito > p:last-child { margin-top: 2px; font-size: .875rem; line-height: 1.45; }
+}
+
+/* Movimiento solo si la persona no pidió reducirlo. El latido de la
+   fase actual se repite dos veces (menos de 5 s) y se detiene. */
+@media (prefers-reduced-motion: no-preference) {
+  .camino__marca::before { transition: scale .2s, border-color .2s; }
+  .camino__nombre { transition: color .2s; }
+  .js .camino__fase[data-abierta] > .camino__tarjeta,
+  .camino__referencia[open] > summary ~ * { animation: camino-abre .3s cubic-bezier(.2, .7, .3, 1) both; }
+  .camino__fase[aria-current="step"] .camino__marca::before { animation: camino-latido 2.4s ease-in-out 2; }
+  @keyframes camino-abre { from { opacity: 0; translate: 0 -6px; } }
+  @keyframes camino-latido {
+    50% { box-shadow: 0 0 0 8px rgb(255 231 173 / .05), 0 0 26px rgb(245 206 123 / .62); }
+  }
+}
+
+@media screen {
+  /* La sección está cerca del inicio: sin content-visibility, que
+     recortaría los halos y el indicador de foco en el borde. */
+  .estrella.camino { content-visibility: visible; }
+}
+
+@media print {
+  .camino__marca, .camino__riel > li::before, .camino__tarjeta::before, .camino__referencia > summary::after { display: none !important; }
+  .camino__referencia > summary { min-height: 0; padding: 0; border: 0; color: #000; font-weight: 600; }
+  .camino__tarjeta { margin-left: 0; border-color: #000 !important; background: none; }
+  .camino__rotulos { display: block; padding-bottom: 6px; }
+  .camino__num, .camino__nombre, .camino__insignia, .camino__tarjeta p, .camino__condicion strong,
+  .camino__fecha, .camino__hito > p, .camino__cierre, .camino__atribucion { color: #000 !important; }
+  .camino .camino__insignia { display: inline-block; margin-left: 8px; background: none; border-color: #000; }
+  .camino__hito { display: block; }
 }
