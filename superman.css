@@ -6,8 +6,8 @@
 
    1. Firmamento (retícula de la página)   5. Simulador
    2. Luna                                  6. Facetas y glosario
-   3. Constelación del camino               7. Transcripción
-   4. Etapas y video                        8. Impresión
+   3. Constelación del camino               7. Impresión
+   4. Etapas y video
    ===================================================================== */
 
 :root {
@@ -661,42 +661,6 @@ a:focus-visible .astro::before { box-shadow: 0 0 0 3px var(--noche), 0 0 0 5px #
   .estrella > .facetas { max-width: 44rem; }
 }
 
-/* ---------- 7. Entrevista: resumen y transcripción ----------
-   La transcripción va plegada: cada párrafo empieza con su minuto
-   (<time datetime="PT…">) para buscarlo en el video. */
-.resumen { margin: 0; padding-left: 1.2em; color: var(--texto-suave); }
-.resumen li + li { margin-top: 6px; }
-.resumen li::marker { color: var(--oro); }
-.transcripcion { margin-top: 22px; }
-.transcripcion > summary { width: fit-content; list-style: none; }
-.transcripcion > summary::-webkit-details-marker { display: none; }
-.transcripcion > summary::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin: -3px 2px 0 4px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  rotate: 45deg;
-}
-.transcripcion[open] > summary::after { margin-top: 4px; rotate: -135deg; }
-.transcripcion__nota { margin: 14px 0 0; color: var(--texto-mudo); font: 400 .875rem/1.5 var(--sans); }
-.transcripcion__texto {
-  display: grid;
-  gap: 12px;
-  margin: 14px 0 0;
-  padding: 16px 18px;
-  border: 1px solid var(--filete);
-  border-radius: var(--radio-panel);
-  background: rgb(13 26 35 / .7);
-  list-style: none;
-}
-.transcripcion__texto li { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); column-gap: 10px; color: var(--texto-suave); line-height: 1.55; }
-.transcripcion__texto time { padding-top: .25em; color: var(--cielo); font: 400 .75rem/1.4 var(--mono); }
-@media (prefers-reduced-motion: no-preference) {
-  .transcripcion[open] > summary ~ * { animation: etapa-entra .3s cubic-bezier(.2, .7, .3, 1) both; }
-}
-
 @media screen {
   .estrella:not(.estrella--primera, .camino) {
     content-visibility: auto;
@@ -704,10 +668,10 @@ a:focus-visible .astro::before { box-shadow: 0 0 0 3px var(--noche), 0 0 0 5px #
   }
 }
 
-/* ---------- 8. Impresión ---------- */
+/* ---------- 7. Impresión ---------- */
 @media print {
   body::before, .carta__lienzo, .astro, .carta__bloqueada .carta__nombre::after, .etapas__volver,
-  .consola, .tablero, .transcripcion > summary::after { display: none !important; }
+  .consola, .tablero { display: none !important; }
   body { background: #fff; }
   .firmamento > .estrella { display: block; }
   .carta { border: 0; background: none; }
@@ -716,8 +680,7 @@ a:focus-visible .astro::before { box-shadow: 0 0 0 3px var(--noche), 0 0 0 5px #
   .carta__guia { margin-inline: 0; }
   .carta__enlace, .carta__num, .carta__ruta, .carta__ruta span, .carta__guia, .estrella__marca,
   .etapa__ruta, .etapa > p, .etapa__condicion strong, .camino__atribucion,
-  .glosario dt, .glosario dd, .facetas summary, .facetas p,
-  .transcripcion__texto li, .transcripcion__texto time, .transcripcion__nota, .resumen { color: #000 !important; }
+  .glosario dt, .glosario dd, .facetas summary, .facetas p { color: #000 !important; }
   .carta__aqui, .etapa__aqui { background: none; border: 1px solid #000; color: #000; }
   .etapa { border-color: #000; background: none; break-inside: avoid; }
   .luna { box-shadow: none; border: 1px solid #000; }
@@ -725,8 +688,6 @@ a:focus-visible .astro::before { box-shadow: 0 0 0 3px var(--noche), 0 0 0 5px #
   .sim__lienzo { max-width: 110mm; }
   .facetas details { border-color: #000; background: none; }
   .facetas details > p { display: block; }
-  .transcripcion > summary { min-height: 0; padding: 0; border: 0; color: #000; font-weight: 600; }
-  .transcripcion__texto { border-color: #000; background: none; }
   .video__marco { display: none; }
   .video figcaption { color: #000; }
 }
