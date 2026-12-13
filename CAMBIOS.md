@@ -1,5 +1,14 @@
 # HUMAN STEM · Cambios para la feria
 
+## 13 de diciembre de 2026 · Superman: hoja de ruta en la constelación
+
+| Archivo | Cambio |
+|---|---|
+| `superman.html`, `superman.css` | La luna del logotipo es más grande y el logotipo ocupa el 74 % del disco, sin recorte. En escritorio va en la columna izquierda, junto al título. |
+| `superman.html`, `superman.css`, `js/superman.js` | La constelación del puño navega la hoja de ruta, no la página. Diez estrellas: los cinco hitos de Open Bionics (2013–2018), todos accesibles, y nuestras cinco fases; la fase 1 está encendida («Estamos aquí») y las fases 2 a 5 son estrellas grises con candado, sin enlace. Cada estrella muestra su tarjeta; sin JavaScript se leen todas. |
+| `superman.html`, `js/tour.js`, `mapa-del-sitio.html` | Se quitan «¿Necesitas una prótesis?» y «Súmate». La parada «Súmate» del recorrido pasa a «Hoja de ruta». Los rótulos «Estrella 0N» pasan a nombres y, en escritorio, van al margen. |
+| `LEEME.md`, `PENDIENTES.md` | Cómo desbloquear una fase y líneas de pendientes actualizadas. |
+
 ## 24 de noviembre de 2026 · Fotos, logotipos, video y perfil de Miltli
 
 | Archivo | Cambio |
