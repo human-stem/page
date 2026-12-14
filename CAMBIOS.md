@@ -1,5 +1,16 @@
 # HUMAN STEM · Cambios para la feria
 
+## 14 de diciembre de 2026 · Superman: mano 3D en el simulador
+
+| Archivo | Cambio |
+|---|---|
+| `superman.html`, `superman.css`, `js/superman.js` | Selector «Esquema / Mano 3D» sobre el simulador. La vista 3D ocupa la misma caja que el esquema y la mueve el mismo controlador (pulsadores, teclas F y J, co-contracción y recorrido de la feria). Botones 3/4, Perfil y Palma, y pista del gesto que se retira al primer giro. Avisos de carga, de error con reintento y de navegador sin WebGL. Sin JavaScript y al imprimir solo queda el esquema. |
+| `js/mano3d.js`, `assets/mano/` | Visor WebGL sin bibliotecas tomado del prototipo 3D: piezas de la Brunel Hand 2.0 (Open Bionics, CC BY-SA 4.0), cinemática por falanges, pinza resuelta de antemano y dibujo solo cuando algo cambia. Se descarga al elegir «Mano 3D» (0,5 MB); la primera carga de la página no cambia. Recupera el contexto WebGL si el teléfono lo libera. |
+| `superman.css` | Móvil: objetivos de 44 px, el lienzo deja pasar el desplazamiento vertical (deslizar de lado gira) y el estado del simulador va en su propia línea por debajo de 416 px, para que los pulsadores no salten bajo el dedo al cambiar el texto. |
+| `creditos.html`, `mapa-del-sitio.html`, `LEEME.md` | Créditos y licencia del modelo 3D, búsqueda por «3D» y «Brunel», y mantenimiento de la vista 3D. |
+
+Verificación: `node herramientas/auditar.js` con axe-core revisó las 8 páginas sin problemas; axe-core también sin problemas en el simulador con la vista 3D activa (iPhone 13 y escritorio). Con Playwright en Pixel 7, iPhone 13 e iPhone SE (320 × 568): sin desborde a 320 y 360 px, la mano y los pulsadores caben juntos en pantalla, deslizar de lado gira sin desplazar la página y deslizar en vertical la desplaza, mantener Flexores cierra la mano, volver al esquema a mitad de la carga, error de red con reintento y Chromium sin WebGL (no descarga las mallas).
+
 ## 13 de diciembre de 2026 · Superman: hoja de ruta en la constelación
 
 | Archivo | Cambio |

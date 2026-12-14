@@ -469,6 +469,125 @@ a:focus-visible .astro::before { box-shadow: 0 0 0 3px var(--noche), 0 0 0 5px #
 .sim { margin: 0; border: 1px solid var(--filete); background: #0d1a23; }
 .sim__lienzo { display: block; width: 100%; height: auto; }
 
+/* Vista: esquema o mano 3D. Sin JavaScript solo existe el esquema; el
+   escenario 3D ocupa la misma caja (372 × 300) para que la consola no
+   salte al cambiar de vista. */
+.sim__modos { display: none; }
+.js .sim__modos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.sim__modos p { margin: 0; }
+.sim__selector {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--filete);
+  border-radius: var(--radio-control);
+  background: var(--placa);
+}
+.sim__modo {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radio-control);
+  background: transparent;
+  color: var(--texto-suave);
+  font: 500 .9375rem/1.2 var(--sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--respuesta), color var(--respuesta);
+}
+.sim__modo:hover { color: var(--texto); }
+.sim__modo[aria-pressed="true"] { background: var(--cielo); color: var(--noche); font-weight: 600; }
+.sim__modo:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.sim__peso { color: var(--texto-mudo); font: 400 .8125rem/1.3 var(--sans); }
+
+.sim3d, .sim3d__pie { display: none; }
+.sim[data-modo="3d"] .sim__lienzo { display: none; }
+.sim[data-modo="3d"] .sim3d { display: block; }
+.sim[data-modo="3d"] .sim3d__pie { display: block; }
+.sim3d {
+  position: relative;
+  aspect-ratio: 372 / 300;
+  background: radial-gradient(90% 75% at 50% 42%, #183247 0%, #0d1a23 78%);
+}
+/* El dedo que se desliza de lado gira la mano; hacia arriba o abajo,
+   desplaza la página. El ratón gira en los dos ejes. */
+.sim3d__lienzo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sim3d__lienzo:active { cursor: grabbing; }
+.sim3d__lienzo:focus-visible { outline: 2px solid var(--foco); outline-offset: -4px; }
+.sim3d__vistas { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; }
+.sim3d:not([data-estado="lista"]) .sim3d__vistas { display: none; }
+.sim3d__vistas button {
+  min-width: 44px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--filete);
+  border-radius: var(--radio-control);
+  background: rgb(12 25 34 / .82);
+  color: var(--texto);
+  font: 400 .8125rem/1 var(--mono);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.sim3d__vistas button:hover { border-color: var(--trazo-suave); }
+.sim3d__vistas button:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .sim3d__vistas button { min-height: 44px; }
+}
+.sim3d__aviso {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  color: var(--texto-suave);
+  font: 400 .9375rem/1.45 var(--sans);
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.sim3d[data-estado="cargando"] .sim3d__aviso { color: var(--cielo); }
+.sim3d__pie {
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--filete);
+  color: var(--texto-mudo);
+  font: 400 .8125rem/1.45 var(--sans);
+}
+.sim3d__pie a { color: var(--texto-suave); }
+/* Pista del gesto: abajo a la izquierda, se retira al primer giro. */
+.sim3d__gesto {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: var(--radio-control);
+  background: rgb(12 25 34 / .72);
+  color: var(--texto-suave);
+  font: 400 .75rem/1.2 var(--mono);
+  pointer-events: none;
+  transition: opacity .4s;
+}
+.sim3d__gesto::before { content: "↔ "; color: var(--cielo); }
+.sim3d:not([data-estado="lista"]) .sim3d__gesto,
+.sim3d[data-girada] .sim3d__gesto { opacity: 0; }
+.sim3d__gesto--tactil { display: none; }
+@media (pointer: coarse) {
+  .sim3d__gesto--tactil { display: inline; }
+  .sim3d__gesto--raton { display: none; }
+}
+
 .sim__lienzo [data-capa] { transition: opacity .25s; }
 .sim__lienzo[data-foco] [data-capa] { opacity: .16; }
 .sim__lienzo[data-foco="1"] [data-capa="1"],
@@ -523,6 +642,12 @@ a:focus-visible .astro::before { box-shadow: 0 0 0 3px var(--noche), 0 0 0 5px #
 .agarres li[aria-current] { border-color: var(--oro); background: var(--oro); color: var(--noche); font-weight: 600; }
 .tablero__estado { color: var(--texto-suave); font: 400 .875rem/1.3 var(--sans); }
 .tablero__estado.activo { color: var(--oro); }
+/* En un teléfono, «Señal bajo el umbral» no cabe junto a los agarres: si el
+   estado saltara de línea al cambiar, los pulsadores se moverían bajo el
+   dedo que los mantiene. Ahí el estado va siempre en su propia línea. */
+@media (max-width: 26rem) {
+  .tablero__estado { flex-basis: 100%; }
+}
 
 /* Sin JavaScript no hay simulación: se ocultan los controles y queda el
    esquema con su explicación. */
@@ -671,7 +796,8 @@ a:focus-visible .astro::before { box-shadow: 0 0 0 3px var(--noche), 0 0 0 5px #
 /* ---------- 7. Impresión ---------- */
 @media print {
   body::before, .carta__lienzo, .astro, .carta__bloqueada .carta__nombre::after, .etapas__volver,
-  .consola, .tablero { display: none !important; }
+  .consola, .tablero, .sim__modos, .sim3d, .sim3d__pie { display: none !important; }
+  .sim .sim__lienzo { display: block !important; }
   body { background: #fff; }
   .firmamento > .estrella { display: block; }
   .carta { border: 0; background: none; }

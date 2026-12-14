@@ -2,7 +2,7 @@
 
 | Plano | Página | Estilos y scripts propios |
 |---|---|---|
-| Cielo | `superman.html` | `superman.css`, `js/superman.js` |
+| Cielo | `superman.html` | `superman.css`, `js/superman.js` y, bajo demanda, `js/mano3d.js` |
 | Horizonte | `index.html`, `en/index.html` | `horizonte.css`, `js/horizonte.js` |
 | Tierra | `miltli.html` | `miltli.css`, `js/miltli.js` |
 
@@ -35,5 +35,6 @@ Edita `PALETA` en `herramientas/generar_escena.py` junto con sus equivalentes en
 - `node herramientas/auditar.js` comprueba las ocho páginas principales con Playwright. Si está disponible, añade axe-core.
 - `node herramientas/pesar.js` mide una primera carga con Chromium y CPU 4×. Su salida distingue los recursos especulativos.
 - `herramientas/generar_mano.py` imprime el SVG articulado del simulador.
+- **Mano 3D.** El botón «Mano 3D» del simulador cambia el esquema por la Brunel Hand 2.0 de Open Bionics en WebGL. `js/superman.js` descarga `js/mano3d.js`, `assets/mano/brunel.json` (piezas, marcos y pernos) y `assets/mano/brunel.bin` (posiciones Int16, normales Int8 e índices Uint16) solo al elegirlo, así que la primera carga no cambia. El controlador es el mismo del esquema: le pasa la posición, el agarre y el nivel de señal en cada cuadro. La postura de pinza viaja resuelta en `brunel.json`; si cambian las mallas, borra `pinza` y la página la recalcula y la deja en `window.humanStemPinza` para copiarla. En pantallas táctiles, deslizar de lado gira la mano y deslizar en vertical desplaza la página.
 - Las fotos de evidencia viven en `assets/fotos/` (WebP 4:5, compartidas entre la portada y cada proyecto) y los logotipos de los proyectos en `assets/marca/`. El video de Superman se declara con `data-video` en la portada `.video__portada`.
 - Actualiza la fecha del pie en las ocho páginas y `lastmod` en `sitemap.xml` al publicar. Conserva los alias `quienes-somos.html`, `colabora.html` y `uso_responsable_ia.html`.

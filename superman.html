@@ -204,7 +204,26 @@
       <p class="estrella__entrada">Una mano real no se controla con una sola señal: la gobierna un par de músculos opuestos, los flexores que cierran y los extensores que abren.</p>
 
       <div class="simulador" id="simulador">
-        <figure class="sim">
+        <!-- Vista del simulador. Sin JavaScript solo existe el esquema. La
+             mano 3D (js/mano3d.js y assets/mano/) se descarga al pedirla. -->
+        <div class="sim__modos">
+          <div class="sim__selector" role="group" aria-label="Vista de la mano">
+            <button class="sim__modo" type="button" data-modo="esquema" aria-pressed="true">Esquema</button>
+            <button class="sim__modo" type="button" data-modo="3d" aria-pressed="false" aria-describedby="sim-peso">Mano 3D</button>
+          </div>
+          <p class="sim__peso" id="sim-peso">Descarga 0,5 MB</p>
+        </div>
+        <figure class="sim" id="sim-figura" data-modo="esquema">
+          <div class="sim3d" id="sim3d">
+            <canvas class="sim3d__lienzo" tabindex="0" role="img" aria-label="Mano robótica Brunel en 3D. Desliza de lado o arrastra para girarla; con el foco aquí, las flechas también la giran."></canvas>
+            <div class="sim3d__vistas" role="group" aria-label="Orientar la mano">
+              <button type="button" data-vista="tres">3/4</button>
+              <button type="button" data-vista="perfil">Perfil</button>
+              <button type="button" data-vista="palma">Palma</button>
+            </div>
+            <p class="sim3d__gesto" aria-hidden="true"><span class="sim3d__gesto--tactil">Desliza de lado para girarla</span><span class="sim3d__gesto--raton">Arrastra para girarla</span></p>
+            <p class="sim3d__aviso" id="sim3d-aviso" role="status" data-cargando="Cargando la mano 3D…" data-error="No se pudo cargar la mano 3D. Revisa la conexión y vuelve a pulsar «Mano 3D», o sigue con el esquema." data-sin-webgl="Este navegador no puede dibujar en 3D. El esquema muestra la misma mano."></p>
+          </div>
           <svg class="sim__lienzo" id="sim" viewBox="0 0 372 300" role="img" aria-labelledby="sim-titulo sim-desc">
             <title id="sim-titulo">Esquema de la prótesis mioeléctrica</title>
             <desc id="sim-desc">Sobre el antebrazo, dos electrodos captan la señal de los flexores y la de los extensores. El controlador las compara como una balanza: la diferencia cierra o abre la mano, vista de perfil, y la contracción simultánea cambia el agarre entre puño, pinza y señalar con el índice.</desc>
@@ -356,6 +375,7 @@
               </g>
             </g>
           </svg>
+          <figcaption class="sim3d__pie"><a href="https://github.com/open-bionics/Brunel" rel="external noopener" hreflang="en">Brunel Hand 2.0</a> de Open Bionics, heredera de la mano Ada. Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="external noopener">CC BY-SA 4.0</a>.</figcaption>
         </figure>
 
         <div class="tablero">

@@ -283,6 +283,76 @@
 
   $('consola').addEventListener('submit', function (evento) { evento.preventDefault(); });
 
+  /* ---------- Vista: esquema o mano 3D ----------
+     js/mano3d.js y sus mallas (assets/mano/, 0,5 MB) se descargan solo
+     la primera vez que alguien elige «Mano 3D». Si la descarga falla, el
+     siguiente toque lo reintenta. El controlador es este mismo: la vista
+     3D recibe en cada cuadro la posición, el agarre y el nivel de señal. */
+  var figura = $('sim-figura');
+  var escena3d = $('sim3d');
+  var aviso3d = $('sim3d-aviso');
+  var peso3d = $('sim-peso');
+  var botonesModo = lista(document.querySelectorAll('.sim__modo[data-modo]'));
+  var modo = 'esquema';
+  var mano3d = null;
+  var carga3d = null;
+
+  function avisar3d(clave) {
+    escena3d.dataset.estado = clave;
+    texto(aviso3d, (clave && aviso3d.dataset[clave]) || '');
+  }
+
+  function cargar3d() {
+    if (carga3d) return carga3d;
+    carga3d = new Promise(function (resolver, rechazar) {
+      if (window.HumanStemMano3D) { resolver(); return; }
+      var guion = document.createElement('script');
+      guion.src = 'js/mano3d.js';
+      guion.onload = resolver;
+      guion.onerror = function () { guion.remove(); rechazar(new Error('js/mano3d.js')); };
+      document.head.appendChild(guion);
+    }).then(function () {
+      return window.HumanStemMano3D.crear(escena3d);
+    }).then(function (api) {
+      mano3d = api;
+      /* Ya descargada, la nota del peso sobra. */
+      if (peso3d) peso3d.hidden = true;
+      botonesModo.forEach(function (boton) { boton.removeAttribute('aria-describedby'); });
+      return api;
+    });
+    carga3d.catch(function () { carga3d = null; });
+    return carga3d;
+  }
+
+  function enviar3d(inmediato) {
+    mano3d.actualizar(posicion, agarre, Math.max(canales.f.nivel, canales.e.nivel), inmediato);
+  }
+
+  function usarModo(nuevo) {
+    if (nuevo === modo && (nuevo !== '3d' || mano3d || carga3d)) return;
+    modo = nuevo;
+    figura.dataset.modo = nuevo;
+    botonesModo.forEach(function (boton) {
+      boton.setAttribute('aria-pressed', String(boton.dataset.modo === nuevo));
+    });
+    if (mano3d) mano3d.activar(nuevo === '3d');
+    if (nuevo !== '3d') return;
+    if (mano3d) { enviar3d(true); return; }
+    avisar3d('cargando');
+    cargar3d().then(function () {
+      avisar3d('lista');
+      if (modo !== '3d') return;
+      mano3d.activar(true);
+      enviar3d(true);
+    }, function (error) {
+      avisar3d(error && error.codigo === 'sin-webgl' ? 'sinWebgl' : 'error');
+    });
+  }
+
+  botonesModo.forEach(function (boton) {
+    boton.addEventListener('click', function () { usarModo(boton.dataset.modo); });
+  });
+
   /* ---------- Facetas: abrir una la aísla en el esquema ---------- */
   facetas.forEach(function (faceta) {
     faceta.addEventListener('toggle', function () {
@@ -411,6 +481,7 @@
       orden.style.strokeDashoffset = guion.toFixed(1);
     }
     blanco.style.opacity = nombre === 'Señalar' ? posicion.toFixed(2) : '0';
+    if (mano3d && modo === '3d') enviar3d(false);
 
     /* Estado en palabras. */
     var mensaje;
