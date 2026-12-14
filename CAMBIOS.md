@@ -1,5 +1,38 @@
 # HUMAN STEM · Cambios para la feria
 
+## 14 de diciembre de 2026 · Superman: resumen y transcripción de la entrevista
+
+| Archivo | Cambio |
+|---|---|
+| `superman.html` | Bajo el video de Blitz, un resumen breve de la entrevista y la transcripción completa, plegada en un `<details>` y dividida por los nueve capítulos del video. Cada párrafo lleva su minuto en `<time>`. |
+| `superman.css` | Vuelven los estilos de resumen y transcripción. En pantallas de menos de 480 px el minuto va sobre el párrafo para dejar más ancho al texto. |
+| `PENDIENTES.md` | Sale el resumen de la entrevista; líneas actualizadas. |
+
+La transcripción parte de la automática de YouTube: se quitaron las marcas de tiempo duplicadas, las muletillas «eh» y las palabras repetidas, y se corrigieron nombres mal reconocidos (HUMAN STEM, Jair, Open Bionics, Henry Cavill y Zack Snyder, «organización no gubernamental»). Dos pasajes que no se entienden quedan como [inaudible].
+
+## 13 de diciembre de 2026 · Superman: hoja de ruta en la constelación
+
+| Archivo | Cambio |
+|---|---|
+| `superman.html`, `superman.css` | La luna del logotipo es más grande y el logotipo ocupa el 74 % del disco, sin recorte. En escritorio va en la columna izquierda, junto al título. |
+| `superman.html`, `superman.css`, `js/superman.js` | La constelación del puño navega la hoja de ruta, no la página. Diez estrellas: los cinco hitos de Open Bionics (2013–2018), todos accesibles, y nuestras cinco fases; la fase 1 está encendida («Estamos aquí») y las fases 2 a 5 son estrellas grises con candado, sin enlace. Cada estrella muestra su tarjeta; sin JavaScript se leen todas. |
+| `superman.html`, `js/tour.js`, `mapa-del-sitio.html` | Se quitan «¿Necesitas una prótesis?» y «Súmate». La parada «Súmate» del recorrido pasa a «Hoja de ruta». Los rótulos «Estrella 0N» pasan a nombres y, en escritorio, van al margen. |
+| `LEEME.md`, `PENDIENTES.md` | Cómo desbloquear una fase y líneas de pendientes actualizadas. |
+
+## 24 de noviembre de 2026 · Fotos, logotipos, video y perfil de Miltli
+
+| Archivo | Cambio |
+|---|---|
+| `assets/fotos/*.webp` | Seis fotos de evidencia (tres de Superman, tres de Miltli) en lugar de los SVG de reserva. Recorte 4:5 desde el original y ninguna foto con personas. |
+| `assets/marca/` | Logotipo de Proyecto Superman y el isotipo de Miltli, este último sin el fondo negro del original. |
+| `superman.html`, `superman.css`, `js/superman.js` | Insignia del proyecto junto al título, en un disco claro como el sticker del stand. El video de YouTube, en la sección Entrevista, usa una portada propia con la retícula y el astro de la constelación. El reproductor (youtube-nocookie.com) solo se carga al pulsarla. Sin JavaScript, la portada enlaza a YouTube. |
+| `miltli.html`, `miltli.css` | El isotipo aparece bajo la línea del suelo en la portada y en la firma final. Tarjeta del perfil de Areli Barajas Sánchez. La ficha queda por encima del suelo ilustrado (antes lo tapaba) y deja libre el control de profundidad en móvil. El enlace «Conoce el programa y su equipo» ahora es legible sobre la tierra. |
+| `index.html`, `en/index.html`, `horizonte.css` | Galerías con fotos y logotipos en los títulos. Tercer perfil en Equipo: el de Jair ocupa su columna y Areli se coloca bajo Iñaki. |
+| `comun.css` | La galería pasa a 4:5, con borde y leyenda en sans. |
+| `mapa-del-sitio.html`, `creditos.html`, `PENDIENTES.md`, `sitemap.xml` y los pies de página | Búsqueda, créditos de fotos, logotipos y video, pendientes actualizados y fecha 2026-11-24. |
+
+Verificación: `node herramientas/auditar.js` con axe-core revisó las 8 páginas sin problemas (consola, recursos, desborde de 320 a 1440 px, encabezados, enlaces y WCAG 2.2 AA). En la carga inicial de `superman.html` no hay solicitudes a otros orígenes.
+
 10 de noviembre de 2026 · Base del 9 de noviembre · P1–P9
 
 ## Cambié
