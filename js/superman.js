@@ -12,15 +12,6 @@
   function $(id) { return document.getElementById(id); }
   function lista(nodos) { return Array.prototype.slice.call(nodos); }
 
-  /* =================================================================
-     1. Hoja de ruta
-     La constelación es el índice del camino: cada estrella es un enlace
-     a una etapa de #etapas. Al elegirla se muestra solo esa tarjeta, la
-     estrella queda marcada (aria-current) y el foco pasa a la tarjeta,
-     como en cualquier enlace interno. Las fases bloqueadas no son
-     enlaces. Sin este bloque, los enlaces saltan a las tarjetas, que se
-     leen todas. Los textos viven en el HTML: aquí no se escribe ninguno.
-     ================================================================= */
   (function camino() {
     var carta = $('carta');
     var contenedor = $('etapas');
@@ -31,18 +22,35 @@
 
     function etapaDe(hash) {
       if (!hash || hash.length < 2) return null;
-      var etapa = document.getElementById(decodeURIComponent(hash.slice(1)));
+      var etapa = document.getElementById(hash.slice(1));
       return etapas.indexOf(etapa) >= 0 ? etapa : null;
     }
 
     function elegir(etapa) {
       etapas.forEach(function (otra) { otra.hidden = otra !== etapa; });
+      const indice = etapas.indexOf(etapa);
+      $('anterior').disabled = indice === 0;
+      $('siguiente').hidden = indice === etapas.length - 1;
+      $('explorar').hidden = !$('siguiente').hidden;
+      $('siguiente').textContent = indice === 4 ? 'Ir a Superman' : 'Siguiente';
+      $('anterior').textContent = indice === 5 ? 'Ver antecedentes' : 'Anterior';
+      lista(carta.querySelectorAll('.tramo')).forEach((tramo, i) => {
+        tramo.classList.toggle('seleccionado', i === indice - 1);
+      });
       enlaces.forEach(function (enlace) {
         if (enlace.hash === '#' + etapa.id) enlace.setAttribute('aria-current', 'true');
         else enlace.removeAttribute('aria-current');
       });
     }
 
+
+    $('pasos').hidden = false;
+    function avanzar(sentido) {
+      const siguiente = etapas.findIndex(item => !item.hidden) + sentido;
+      enlaces[siguiente].click();
+    }
+    $('anterior').onclick = () => avanzar(-1);
+    $('siguiente').onclick = () => avanzar(1);
     /* Solo desplaza si la tarjeta no se ve completa (en escritorio suele
        estar junto a la constelación; en móvil, debajo). */
     function mostrar(etapa) {
@@ -100,27 +108,12 @@
     });
   })();
 
-  /* =================================================================
-     2. Simulador
-     Control proporcional de dos sitios, como en las prótesis
-     mioeléctricas reales: por encima del umbral, los flexores cierran
-     y los extensores abren a una velocidad proporcional a la señal;
-     sin señal, los motores se detienen y la mano conserva su posición.
-     La co-contracción cambia el agarre.
-     ================================================================= */
   var lienzo = $('sim');
   if (!lienzo) return;
-
-  var UMBRAL = .30;
-  var MAX_UV = 480;
-  var V_MAX = 1.6;       // fracción del recorrido por segundo con la señal al máximo
-  var CO = .45;          // nivel que ambos canales deben superar para co-contraer
-  var AGARRES = ['Puño', 'Pinza', 'Señalar'];
 
   /* Posturas en grados. Cada dedo: [nudillo, falange media, punta];
      pulgar: [base, punta]. Positivo = flexión (giro horario en pantalla).
      La mano interpola entre ABIERTA y la postura del agarre activo. */
-  var DEDOS = ['indice', 'medio', 'anular', 'menique'];
   var ABIERTA = {
     indice: [-6, 5, 4], medio: [-1, 6, 5], anular: [4, 6, 5], menique: [9, 6, 5], pulgar: [30, 8]
   };
@@ -133,328 +126,180 @@
     'Señalar': { indice: [-4, 2, 2], medio: CERRADO, anular: CERRADO, menique: CERRADO, pulgar: [13, 36] }
   };
 
-  var canales = {
-    f: crearCanal('f', 30),
-    e: crearCanal('e', 82)
-  };
-  var balanza = $('balanza');
-  var decision = $('decision');
-  var orden = $('orden');
-  var aguja = $('servo-aguja');
-  var blanco = $('blanco');
-  var estado = $('estado');
-  var voz = $('agarre-voz');
-  var chips = lista($('agarres').children);
-  var facetas = lista(document.querySelectorAll('#facetas details'));
-  var ambos = $('btn-co');
+  // Un único estado para ambas vistas. Cada orden queda visible hasta la siguiente.
+  const pasos = lista($('facetas').children);
+  const canvas = $('lienzo');
+  const agarres = Object.keys(POSTURAS);
+  let paso = 0, agarre = 0, cierre = 0;
+  let modelo, carga, cuadro, temporizador;
+  const angulos = Object.fromEntries(Object.entries(ABIERTA).map(([d, a]) => [d, a.slice()]));
 
-  var articulaciones = {};
-  DEDOS.concat('pulgar').forEach(function (dedo) {
-    articulaciones[dedo] = ABIERTA[dedo].map(function (angulo, i) {
-      return { nodo: $(dedo + '-' + (i + 1)), angulo: angulo };
-    });
-  });
+  function explicar(indice) {
+    paso = indice;
+    pasos.forEach((item, i) => { item.hidden = i !== paso; });
+    $('atras').disabled = paso === 0;
+    $('avanzar').textContent = paso === pasos.length - 1 ? 'Volver al inicio' : 'Siguiente paso';
+    lienzo.dataset.foco = paso + 1;
+    $('progreso').textContent = 'Paso ' + (paso + 1) + ' de ' + pasos.length;
+    $('volver-controles').textContent = paso === 3 ? 'Probar los agarres' : 'Probar en el esquema';
+  }
+  function cambiarPaso(indice) {
+    explicar(indice);
+    pasos[paso].focus({ preventScroll: true });
+    pasos[paso].scrollIntoView({ block: 'nearest' });
+  }
+  pasos.forEach(item => { item.tabIndex = -1; });
+  $('atras').onclick = () => cambiarPaso(paso - 1);
+  $('avanzar').onclick = () => cambiarPaso((paso + 1) % pasos.length);
+  explicar(0);
 
-  var posicion = 0;        // 0 = mano abierta, 1 = agarre completo
-  var agarre = 0;
-  var cerrojoCo = false;   // un cambio de agarre por cada co-contracción
-  var ultimo = 0;
-  var corriendo = false;
-  var visible = false;
-  var guion = 0;
+  function trazar(canal, base, nivel) {
+    const puntos = [];
+    for (let i = 0; i <= 76; i++) {
+      const onda = Math.sin(i * 1.7) * Math.sin(i * .23) * nivel;
+      puntos.push((24 + i * 2) + ',' + (base + onda * 13).toFixed(1));
+    }
+    $('emg-' + canal).setAttribute('d', 'M' + puntos.join(' '));
+    $('fibra-' + canal).style.strokeWidth = 2 + nivel * 5;
+    $('aro-' + canal).setAttribute('r', 6 + nivel * 4);
+    $('pesa-' + canal).setAttribute('r', 5 + nivel * 4);
+  }
 
-  function crearCanal(clave, base) {
-    var canal = {
-      boton: $('btn-' + clave),
-      tono: $('tono-' + clave),
-      lectura: $('uv-' + clave),
-      barra: $('nivel-' + clave),
-      traza: $('emg-' + clave),
-      aro: $('aro-' + clave),
-      fibra: $('fibra-' + clave),
-      pesa: $('pesa-' + clave),
-      sonda: $('sonda-' + clave),
-      cable: $('cable-' + clave),
-      base: base,
-      nivel: 0,
-      meta: 0,
-      punteros: {},      // dedos o ratón que mantienen presionado el pulsador
-      tecla: false,
-      pulsoHasta: 0,
-      muestras: [],
-      uv: -1
+  function mover(meta) {
+    cancelAnimationFrame(cuadro);
+    const inicio = performance.now();
+    const desde = cierre;
+    const inicial = { ...mezcla };
+    const origen = Object.fromEntries(Object.entries(angulos).map(([d, a]) => [d, a.slice()]));
+    const destino = meta ? POSTURAS[agarres[agarre]] : ABIERTA;
+    function pintar(t) {
+      const avance = calma.matches ? 1 : Math.min(1, Math.max(0, (t - inicio) / 490));
+      const k = avance * avance * (3 - 2 * avance);
+      cierre = desde + (meta - desde) * k;
+      agarres.forEach((nombre, i) => {
+        mezcla[nombre] = inicial[nombre] * (1 - k) + (i === agarre ? meta * k : 0);
+      });
+      for (const [dedo, valores] of Object.entries(destino)) {
+        valores.forEach((fin, i) => {
+          const a = origen[dedo][i] + (fin - origen[dedo][i]) * k;
+          angulos[dedo][i] = a;
+          $(dedo + '-' + (i + 1)).setAttribute('transform', 'rotate(' + a + ')');
+        });
+      }
+      $('servo-aguja').setAttribute('transform', 'rotate(' + cierre * 250 + ')');
+      if (!canvas.hidden) modelo.actualizar(mezcla);
+      if (avance < 1) cuadro = requestAnimationFrame(pintar);
+    }
+    pintar(inicio);
+  }
+
+  let objetivo = 0;
+  const mezcla = Object.fromEntries(agarres.map(nombre => [nombre, 0]));
+  function ordenar(accion) {
+    const f = accion === 'debil' ? .2 : Number(accion !== 'e');
+    const e = Number(accion === 'e' || accion === 'co');
+    const diferencia = f - e;
+    if (f && e) agarre = (agarre + 1) % agarres.length;
+    else if (Math.abs(diferencia) > .3) objetivo = Number(diferencia > 0);
+    trazar('f', 30, f);
+    trazar('e', 82, e);
+    $('balanza').setAttribute('transform', 'rotate(' + (-14 * diferencia) + ' 278 48)');
+    $('decision').style.opacity = accion === 'debil' ? 0 : 1;
+    const resultado = objetivo ? ['Dedos en puño', 'Índice y pulgar en pinza', 'Índice extendido'][agarre]
+      : 'Mano abierta · ' + agarres[agarre] + ' seleccionado';
+    const causa = { f: 'Flexores', e: 'Extensores', co: 'Co-contracción', debil: 'Bajo el umbral, sin cambio' };
+    $('estado').textContent = causa[accion] + ' · ' + resultado;
+    mover(objetivo);
+  }
+  ['f', 'e', 'co', 'debil'].forEach(accion => {
+    $(accion === 'debil' ? accion : 'btn-' + accion).onclick = () => {
+      clearInterval(temporizador);
+      ordenar(accion);
     };
-    for (var i = 0; i < 64; i++) canal.muestras.push(0);
-    return canal;
-  }
-
-  function sostenido(canal, ahora) {
-    return canal.tecla || ahora < canal.pulsoHasta || Object.keys(canal.punteros).length > 0;
-  }
-
-  /* ---------- Entradas ---------- */
-  Object.keys(canales).forEach(function (clave) {
-    var canal = canales[clave];
-    var boton = canal.boton;
-
-    boton.addEventListener('pointerdown', function (evento) {
-      if (evento.button > 0) return;
-      canal.punteros[evento.pointerId] = true;
-      /* La captura mantiene el pulsador activo aunque el dedo se deslice,
-         y permite un dedo en cada pulsador a la vez. */
-      try { boton.setPointerCapture(evento.pointerId); } catch (error) { /* puntero ya liberado */ }
-      despertar();
-    });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (tipo) {
-      boton.addEventListener(tipo, function (evento) { delete canal.punteros[evento.pointerId]; });
-    });
-    boton.addEventListener('contextmenu', function (evento) { evento.preventDefault(); });
-    boton.addEventListener('keydown', function (evento) {
-      if (evento.key !== ' ' && evento.key !== 'Enter') return;
-      evento.preventDefault();
-      canal.tecla = true;
-      despertar();
-    });
-    boton.addEventListener('keyup', function (evento) {
-      if (evento.key === ' ' || evento.key === 'Enter') canal.tecla = false;
-    });
-    boton.addEventListener('blur', function () { canal.tecla = false; });
-    canal.tono.addEventListener('input', despertar);
   });
-
-  /* Teclas F y J desde cualquier parte de la página, salvo al escribir. */
-  var TECLAS = { KeyF: 'f', KeyJ: 'e' };
-  document.addEventListener('keydown', function (evento) {
-    var clave = TECLAS[evento.code];
-    if (!clave || evento.repeat || evento.ctrlKey || evento.metaKey || evento.altKey || !visible) return;
-    if (evento.target.closest && evento.target.closest('input, textarea, select, [contenteditable]')) return;
-    canales[clave].tecla = true;
-    despertar();
-  });
-  document.addEventListener('keyup', function (evento) {
-    var clave = TECLAS[evento.code];
-    if (clave) canales[clave].tecla = false;
-  });
-  /* Si la ventana pierde el foco no queda ningún canal «pegado». */
-  window.addEventListener('blur', soltarTodo);
-  document.addEventListener('visibilitychange', function () { if (document.hidden) soltarTodo(); });
-  function soltarTodo() {
-    Object.keys(canales).forEach(function (clave) {
-      canales[clave].tecla = false;
-      canales[clave].punteros = {};
-      canales[clave].pulsoHasta = 0;
-    });
-  }
-
-  /* Alternativa de un solo toque a presionar los dos pulsadores. */
-  function pulsar(claves, milisegundos) {
-    var hasta = performance.now() + milisegundos;
-    claves.forEach(function (clave) { canales[clave].pulsoHasta = hasta; });
-    despertar();
-  }
-  ambos.addEventListener('click', function () { pulsar(['f', 'e'], 650); });
-
-  var demoTemporizador = 0;
-  var demoActivo = false;
-  var demoPasos = [
-    { canales: ['f'], tiempo: 2500 }, { canales: [], tiempo: 1000 },
-    { canales: ['e'], tiempo: 2500 }, { canales: [], tiempo: 1000 },
-    { canales: ['f', 'e'], tiempo: 650 }, { canales: [], tiempo: 900 }
-  ];
   window.humanStemDemo = {
-    simulador: function (activo) {
-      window.clearTimeout(demoTemporizador);
-      if (demoActivo) {
-        canales.f.pulsoHasta = 0;
-        canales.e.pulsoHasta = 0;
-      }
-      demoActivo = activo;
+    simulador(activo) {
+      clearInterval(temporizador);
       if (!activo) return;
-      function ejecutar(indice) {
-        var paso = demoPasos[indice];
-        pulsar(paso.canales, paso.tiempo);
-        demoTemporizador = window.setTimeout(function () {
-          ejecutar((indice + 1) % demoPasos.length);
-        }, paso.tiempo);
-      }
-      ejecutar(0);
+      let i = 0;
+      const siguiente = () => ordenar(['f', 'co', 'e'][i++ % 3]);
+      siguiente();
+      temporizador = setInterval(siguiente, 3500);
     }
   };
 
-  $('consola').addEventListener('submit', function (evento) { evento.preventDefault(); });
-
-  /* ---------- Facetas: abrir una la aísla en el esquema ---------- */
-  facetas.forEach(function (faceta) {
-    faceta.addEventListener('toggle', function () {
-      var abierta = facetas.filter(function (f) { return f.open; }).pop();
-      if (abierta) lienzo.dataset.foco = abierta.dataset.capa;
-      else delete lienzo.dataset.foco;
-    });
+  function vista(tres) {
+    canvas.hidden = $('camara').hidden = !tres;
+    lienzo.toggleAttribute("hidden", tres);
+    $('volumen').setAttribute('aria-pressed', tres);
+    $('plano').setAttribute('aria-pressed', !tres);
+    if (tres) modelo.actualizar(mezcla);
+  }
+  function cancelar() {
+    if (carga) carga.abort();
+    carga = null;
+    $('aviso').textContent = '';
+    vista(false);
+  }
+  $('plano').onclick = cancelar;
+  $('volver-controles').hidden = false;
+  $('volver-controles').onclick = () => {
+    if (paso !== 3) cancelar();
+    $('btn-f').focus({ preventScroll: true });
+    $('simulador').scrollIntoView({ block: 'start' });
+  };
+  $('volumen').onclick = async () => {
+    if (modelo) return vista(true);
+    if (carga) return;
+    const peticion = carga = new AbortController();
+    $('aviso').textContent = 'Cargando Brunel… Elige 2D para cancelar.';
+    try {
+      const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
+      if (!gl || gl.isContextLost()) throw new Error('WebGL');
+      const [modulo, respuesta] = await Promise.all([
+        import('./brunel.js'), fetch('assets/brunel.bin', { signal: peticion.signal })
+      ]);
+      if (!respuesta.ok) throw new Error('Brunel');
+      const datos = await respuesta.arrayBuffer();
+      if (peticion.signal.aborted) return;
+      if (datos.byteLength !== 468788) throw new Error('Malla incompleta');
+      modelo = modulo.crearMano(canvas, gl, datos);
+      $('aviso').textContent = '';
+      $('volumen').textContent = 'Mano 3D';
+      vista(true);
+    } catch (error) {
+      if (peticion.signal.aborted) return;
+      cancelar();
+      $('aviso').textContent = error.message === 'WebGL'
+        ? 'WebGL no está disponible. Puedes explorar todos los agarres en 2D.'
+        : 'No se pudo cargar la mano. Sigue en 2D o vuelve a intentar 3D.';
+    } finally {
+      if (carga === peticion) carga = null;
+    }
+  };
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    cancelar();
+    if (modelo) modelo.desconectar();
+    modelo = null;
+    $('cubierta').setAttribute('aria-pressed', 'false');
+    $('aviso').textContent = 'Se interrumpió la vista 3D. Puedes continuar en 2D.';
   });
-  /* Al imprimir se muestran las cuatro explicaciones. */
-  window.addEventListener('beforeprint', function () {
-    facetas.forEach(function (f) { f.removeAttribute('name'); f.open = true; });
+  document.querySelectorAll('[data-vista]').forEach(b => {
+    b.onclick = () => modelo.vista(b.dataset.vista);
+  });
+  $('girar').onclick = () => modelo.girar();
+  $('cubierta').onclick = () => {
+    const quitar = $('cubierta').getAttribute('aria-pressed') !== 'true';
+    modelo.cubierta(quitar);
+    $('cubierta').setAttribute('aria-pressed', quitar);
+  };
+  ['vistas', 'consola', 'guia', 'debil'].forEach(id => { $(id).hidden = false; });
+  window.addEventListener('beforeprint', () => {
+    pasos.forEach(item => { item.hidden = false; });
     delete lienzo.dataset.foco;
   });
-  window.addEventListener('afterprint', function () {
-    facetas.forEach(function (f) { f.open = false; f.setAttribute('name', 'faceta'); });
-  });
-
-  /* ---------- Dibujo ---------- */
-  function trazaEMG(canal) {
-    var x0 = 24, x1 = 176, n = canal.muestras.length, amplitud = 12;
-    var d = '';
-    for (var i = 0; i < n; i++) {
-      var x = x0 + (x1 - x0) * i / (n - 1);
-      var y = canal.base - canal.muestras[i] * amplitud;
-      d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
-    }
-    return d;
-  }
-
-  function texto(nodo, valor) { if (nodo.textContent !== valor) nodo.textContent = valor; }
-
-  function cuadro(ahora) {
-    var dt = ultimo ? Math.min(.05, (ahora - ultimo) / 1000) : 0;
-    ultimo = ahora;
-    var f = canales.f, e = canales.e;
-
-    Object.keys(canales).forEach(function (clave) {
-      var canal = canales[clave];
-      var presionado = sostenido(canal, ahora);
-      canal.meta = presionado ? 1 : canal.tono.value / 100;
-      /* Sube rápido y baja más lento, como una contracción real. */
-      var ritmo = canal.meta > canal.nivel ? 14 : 6;
-      canal.nivel += (canal.meta - canal.nivel) * Math.min(1, ritmo * dt);
-      if (canal.nivel < .002) canal.nivel = 0;
-
-      if (canal.boton.getAttribute('aria-pressed') !== String(presionado)) {
-        canal.boton.setAttribute('aria-pressed', String(presionado));
-      }
-      var uv = Math.round(canal.nivel * MAX_UV);
-      if (uv !== canal.uv) {
-        canal.uv = uv;
-        canal.lectura.textContent = uv;
-        canal.barra.style.width = (canal.nivel * 100).toFixed(1) + '%';
-      }
-
-      /* Electromiograma: cada cuadro entra una muestra y sale la más vieja.
-         Con movimiento reducido se dibuja una ráfaga fija a escala. */
-      if (calma.matches) {
-        for (var i = 0; i < canal.muestras.length; i++) {
-          canal.muestras[i] = canal.nivel * Math.sin(i * 1.4) * (.45 + .55 * Math.sin(i * .37 + 1));
-        }
-      } else if (dt) {
-        canal.muestras.shift();
-        canal.muestras.push((Math.random() * 2 - 1) * canal.nivel);
-      }
-      canal.traza.setAttribute('d', trazaEMG(canal));
-
-      canal.aro.setAttribute('r', (6 + canal.nivel * 5).toFixed(1));
-      canal.fibra.style.strokeWidth = (2 + canal.nivel * 4).toFixed(1);
-      canal.pesa.setAttribute('r', (4.5 + canal.nivel * 4.5).toFixed(1));
-      var brillo = (.4 + canal.nivel * .6).toFixed(2);
-      canal.sonda.style.opacity = brillo;
-      canal.cable.style.opacity = brillo;
-    });
-
-    /* Co-contracción: cuenta solo si ambos se están contrayendo a la vez;
-       pasar de cerrar a abrir (una señal baja mientras la otra sube) no
-       cambia el agarre. */
-    var minimo = Math.min(f.nivel, e.nivel);
-    var co = minimo > CO && Math.min(f.meta, e.meta) > CO;
-    if (co && !cerrojoCo) {
-      agarre = (agarre + 1) % AGARRES.length;
-      cerrojoCo = true;
-      chips.forEach(function (chip, i) {
-        if (i === agarre) chip.setAttribute('aria-current', 'true');
-        else chip.removeAttribute('aria-current');
-      });
-      voz.textContent = 'Agarre: ' + AGARRES[agarre];
-      if (navigator.vibrate) navigator.vibrate(18);
-    }
-    if (minimo < .18) cerrojoCo = false;
-    var nombre = AGARRES[agarre];
-
-    /* La diferencia gobierna el movimiento. */
-    var diferencia = f.nivel - .9 * e.nivel;
-    var cierre = Math.max(0, Math.min(1, diferencia));
-    var apertura = Math.max(0, Math.min(1, -diferencia));
-    var cerrando = cierre > UMBRAL && !co;
-    var abriendo = apertura > UMBRAL && !co;
-    if (cerrando) posicion = Math.min(1, posicion + V_MAX * (cierre - UMBRAL) / (1 - UMBRAL) * dt);
-    if (abriendo) posicion = Math.max(0, posicion - V_MAX * (apertura - UMBRAL) / (1 - UMBRAL) * dt);
-    var moviendo = (cerrando && posicion < 1) || (abriendo && posicion > 0);
-
-    /* Balanza: baja del lado de la señal más fuerte. */
-    var inclinacion = Math.max(-14, Math.min(14, (e.nivel - f.nivel) * 20));
-    balanza.setAttribute('transform', 'rotate(' + inclinacion.toFixed(1) + ' 278 48)');
-    decision.style.fill = co ? 'var(--oro)' : (cerrando ? 'var(--flex)' : (abriendo ? 'var(--ext)' : ''));
-    decision.style.opacity = (co || cerrando || abriendo) ? '1' : '';
-
-    /* Mano: cada articulación persigue su ángulo meta. */
-    var postura = POSTURAS[nombre];
-    var extra = (abriendo && posicion === 0) ? -5 * apertura : 0;   // extensión activa
-    var suavizado = dt ? Math.min(1, 16 * dt) : 1;
-    Object.keys(articulaciones).forEach(function (dedo) {
-      articulaciones[dedo].forEach(function (articulacion, i) {
-        var meta = ABIERTA[dedo][i] + (postura[dedo][i] - ABIERTA[dedo][i]) * posicion;
-        if (i === 0 && dedo !== 'pulgar') meta += extra;
-        articulacion.angulo += (meta - articulacion.angulo) * suavizado;
-        articulacion.nodo.setAttribute('transform', 'rotate(' + articulacion.angulo.toFixed(2) + ')');
-      });
-    });
-    aguja.setAttribute('transform', 'rotate(' + (posicion * 250).toFixed(1) + ')');
-    orden.style.opacity = moviendo ? '1' : '';
-    if (moviendo && !calma.matches) {
-      guion -= 40 * dt;
-      orden.style.strokeDashoffset = guion.toFixed(1);
-    }
-    blanco.style.opacity = nombre === 'Señalar' ? posicion.toFixed(2) : '0';
-
-    /* Estado en palabras. */
-    var mensaje;
-    var activo = false;
-    if (co) { mensaje = 'Cambio de agarre'; activo = true; }
-    else if (cerrando) { mensaje = posicion < .99 ? 'Cerrando' : 'Agarre completo'; activo = true; }
-    else if (abriendo) { mensaje = posicion > .01 ? 'Abriendo' : 'Mano abierta'; activo = true; }
-    else if (f.nivel < .02 && e.nivel < .02) { mensaje = posicion > .01 ? 'Sosteniendo' : 'En reposo'; }
-    else { mensaje = 'Señal bajo el umbral'; }
-    texto(estado, mensaje);
-    estado.classList.toggle('activo', activo);
-
-    /* La señal recorre las cuatro facetas. */
-    var etapas = [
-      f.nivel > .02 || e.nivel > .02,
-      f.nivel > .08 || e.nivel > .08,
-      cerrando || abriendo || co,
-      moviendo
-    ];
-    facetas.forEach(function (faceta, i) { faceta.classList.toggle('activa', etapas[i]); });
-
-    /* El bucle se detiene cuando todo está en reposo o fuera de pantalla. */
-    var quieto = !moviendo && f.nivel === 0 && e.nivel === 0 && f.meta === 0 && e.meta === 0 &&
-      f.muestras.every(function (m) { return m === 0; }) && e.muestras.every(function (m) { return m === 0; });
-    if (visible && !quieto) requestAnimationFrame(cuadro);
-    else { corriendo = false; ultimo = 0; }
-  }
-
-  function despertar() {
-    if (corriendo || !visible) return;
-    corriendo = true;
-    requestAnimationFrame(cuadro);
-  }
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entradas) {
-      visible = entradas[0].isIntersecting;
-      if (visible) despertar();
-      else soltarTodo();
-    }).observe($('simulador'));
-  } else {
-    visible = true;
-  }
-  calma.addEventListener('change', despertar);
+  window.addEventListener('afterprint', () => explicar(paso));
 })();
 
 /* 3. Video: la portada se sustituye por el reproductor de YouTube solo al

@@ -21,11 +21,6 @@
   <link rel="preload" href="assets/fonts/spectral/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="comun.css">
   <link rel="stylesheet" href="superman.css">
-  <link rel="prefetch" href="index.html">
-  <link rel="prefetch" href="miltli.html">
-  <script type="speculationrules">
-    {"prerender": [{"source": "list", "urls": ["index.html", "miltli.html"], "eagerness": "moderate"}]}
-  </script>
   <script src="js/planos.js"></script>
   <link rel="canonical" href="https://human-stem.github.io/page/superman.html">
 </head>
@@ -64,21 +59,15 @@
       <p class="estrella__entrada">Un proyecto social que busca brindar prótesis accesibles a personas que no poseen los recursos para mejorar su calidad de vida.</p>
     </section>
 
-    <!-- Hoja de ruta. La constelación del puño es su índice: cada estrella
-         enlaza a una etapa (un <li> de #etapas). Las cinco de Open Bionics
-         están completas. De las nuestras solo la fase actual (data-actual)
-         tiene tarjeta; las siguientes son estrellas grises, sin enlace.
-         Para desbloquear una fase: cambia su <span class="carta__enlace"> por
-         <a class="carta__enlace" href="#fase-N">, quita .carta__bloqueada y
-         .astro--bloqueada, añade su <li> en #etapas, mueve data-actual y
-         «Estamos aquí», y pasa su tramo de .tramo--bloqueado a .tramo--nuestro.
-         Las coordenadas --x, --y son las del viewBox de 760 × 490.
-         Todo el texto vive aquí; js/superman.js no añade palabras. Sin
-         JavaScript, las tarjetas se leen en orden; con él, solo la elegida. -->
+    <nav class="atajos" aria-label="En este proyecto">
+      <a href="#camino">Trayectoria</a><a href="#funcionamiento">Explorador 2D y 3D</a>
+      <a href="#entrevista">Entrevista</a><a href="#evidencia-superman">Galería</a><a href="#glosario">Glosario</a>
+    </nav>
+
     <section class="estrella camino" id="camino" aria-labelledby="titulo-camino">
       <p class="rotulo estrella__marca">Hoja de ruta</p>
       <h2 id="titulo-camino">El camino hacia una prótesis de grado médico</h2>
-      <p class="estrella__entrada">El grado médico no es algo que ya seamos: es la meta al final de este camino. Open Bionics lo recorrió entre 2013 y 2018; nosotros partimos de su mano Ada y hoy estamos en la primera fase.</p>
+      <p class="estrella__entrada">Hoy ensamblamos una mano impresa en 3D. Sigue las cinco fases de Superman o vuelve a las estrellas de Open Bionics para conocer los diseños que nos inspiraron.</p>
 
       <nav class="carta" id="carta" aria-labelledby="titulo-carta">
         <div class="carta__lienzo">
@@ -89,6 +78,19 @@
                 <stop offset="1" stop-color="#193749" stop-opacity="0"/>
               </radialGradient>
             </defs>
+            <defs>
+              <linearGradient id="aurora" x2="1" y2="1">
+                <stop stop-color="#95fbff" stop-opacity=".5"/>
+                <stop offset=".55" stop-color="#449bce" stop-opacity=".04"/>
+                <stop offset="1" stop-color="#ffca79" stop-opacity=".48"/>
+              </linearGradient>
+              <pattern id="polvo" width="159" height="107" patternUnits="userSpaceOnUse" fill="#d8f7ff">
+                <circle cx="37" cy="23" r="1.6"/><circle cx="91" cy="63" r=".9"/>
+                <circle cx="144" cy="8" r="1"/><circle cx="65" cy="95" r="1.2"/>
+                <path d="M12 71l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+              </pattern>
+            </defs>
+            <rect width="760" height="490" fill="url(#polvo)" opacity=".68"/>
             <ellipse cx="368" cy="244" rx="319" ry="244" fill="url(#halo-cielo)"/>
             <g class="carta__reticula">
               <path d="M368 27v435M70 244h594" stroke-dasharray="2 8"/>
@@ -98,6 +100,18 @@
               <ellipse cx="368" cy="244" rx="285" ry="100" transform="rotate(-17 368 244)" stroke-dasharray="3 7"/>
             </g>
             <path class="carta__campo" d="m311 416-1-55-36-29-43-42-27-51 4-41 19-31 8-39 15-26 22-6 22 14 17-26 23-8 21 10 13 12 16-22 23 2 22 18 25-5 22 18 13 29 15 30 9 39-7 61-21 49-34 39-2 60Z"/>
+            <g fill="url(#aurora)" stroke="#9adaea" stroke-opacity=".25">
+              <path d="M204 239L227 167 284 172 365 218 292 256Z"/>
+              <path d="M235 128L272 96 294 110 284 172 227 167Z"/>
+              <path d="M294 110L311 84 355 86 368 98 354 161 314 192 284 172Z"/>
+              <path d="M368 98L384 76 429 96 419 158 396 179 354 161Z"/>
+              <path d="M429 96L476 109 489 138 452 194 419 158Z"/>
+              <path d="M513 207L452 194 365 218 359 262 451 356 485 317Z"/>
+              <path d="M231 290L292 256 359 262 310 361Z"/>
+              <path d="M310 361L359 262 451 356 449 416 311 416Z"/>
+            </g>
+            <ellipse cx="367" cy="252" rx="290" ry="82" transform="rotate(-23 367 252)" fill="none" stroke="url(#aurora)" stroke-width="3"/>
+            <circle cx="108" cy="367" r="6" fill="#ffda98"/>
             <!-- El puño completo, tenue: la meta. -->
             <g class="carta__base">
               <path d="M449 416H311l-1-55-36-29"/>
@@ -138,7 +152,7 @@
           </svg>
         </div>
         <h3 class="rotulo carta__titulo" id="titulo-carta">Constelación del camino</h3>
-        <p class="carta__guia">Elige una estrella para ver su etapa. Las grises se desbloquean al cumplir la fase anterior.</p>
+        <p class="carta__guia">Elige una estrella o su nombre. La línea punteada indica el camino por recorrer.</p>
         <div class="carta__rutas">
           <h4 class="carta__ruta carta__ruta--ob" id="ruta-ob">Open Bionics <span>2013–2018</span></h4>
           <ol class="carta__estrellas" aria-labelledby="ruta-ob">
@@ -148,13 +162,13 @@
             <li><a class="carta__enlace" href="#hito-2017" style="--x:235;--y:128"><span class="astro astro--ob astro--izq" aria-hidden="true"><b>2017</b></span><span class="carta__num">2017</span> <span class="carta__nombre">Estudio con el NHS</span></a></li>
             <li><a class="carta__enlace" href="#hito-2018" style="--x:311;--y:84"><span class="astro astro--ob astro--arriba" aria-hidden="true"><b>2018</b></span><span class="carta__num">2018</span> <span class="carta__nombre">Hero Arm</span></a></li>
           </ol>
-          <h4 class="carta__ruta carta__ruta--nuestra" id="ruta-nuestra">Proyecto Superman <span>hoy</span></h4>
+          <h4 class="carta__ruta carta__ruta--nuestra" id="ruta-nuestra">Superman <span>Fases 1 a 5</span></h4>
           <ol class="carta__estrellas" aria-labelledby="ruta-nuestra">
             <li><a class="carta__enlace" href="#fase-1" style="--x:384;--y:76"><span class="astro astro--actual astro--arriba" aria-hidden="true"><b>F1</b></span><span class="carta__num" aria-hidden="true">F1</span><span class="solo-lector">Fase 1:</span> <span class="carta__nombre">Exploración <span class="carta__aqui">Estamos aquí</span></span></a></li>
-            <li class="carta__bloqueada"><span class="carta__enlace" style="--x:476;--y:109"><span class="astro astro--bloqueada" aria-hidden="true"><b>F2</b></span><span class="carta__num" aria-hidden="true">F2</span><span class="solo-lector">Fase 2:</span> <span class="carta__nombre">Prototipo funcional<span class="solo-lector"> (bloqueada)</span></span></span></li>
-            <li class="carta__bloqueada"><span class="carta__enlace" style="--x:513;--y:207"><span class="astro astro--bloqueada" aria-hidden="true"><b>F3</b></span><span class="carta__num" aria-hidden="true">F3</span><span class="solo-lector">Fase 3:</span> <span class="carta__nombre">Prototipo portable<span class="solo-lector"> (bloqueada)</span></span></span></li>
-            <li class="carta__bloqueada"><span class="carta__enlace" style="--x:485;--y:317"><span class="astro astro--bloqueada" aria-hidden="true"><b>F4</b></span><span class="carta__num" aria-hidden="true">F4</span><span class="solo-lector">Fase 4:</span> <span class="carta__nombre">Piloto clínico<span class="solo-lector"> (bloqueada)</span></span></span></li>
-            <li class="carta__bloqueada carta__meta"><span class="carta__enlace" style="--x:449;--y:416"><span class="astro astro--bloqueada astro--meta" aria-hidden="true"><b>F5</b></span><span class="carta__num" aria-hidden="true">F5</span><span class="solo-lector">Fase 5:</span> <span class="carta__nombre">Grado médico<span class="solo-lector"> (bloqueada; nuestra meta)</span></span></span></li>
+            <li><a class="carta__enlace" href="#fase-2" style="--x:476;--y:109"><span class="astro astro--bloqueada" aria-hidden="true"><b>F2</b></span><span class="carta__num" aria-hidden="true">F2</span><span class="solo-lector">Fase 2:</span> <span class="carta__nombre">Prototipo funcional<span class="solo-lector"> (prevista)</span></span></a></li>
+            <li><a class="carta__enlace" href="#fase-3" style="--x:513;--y:207"><span class="astro astro--bloqueada" aria-hidden="true"><b>F3</b></span><span class="carta__num" aria-hidden="true">F3</span><span class="solo-lector">Fase 3:</span> <span class="carta__nombre">Prototipo portable<span class="solo-lector"> (prevista)</span></span></a></li>
+            <li><a class="carta__enlace" href="#fase-4" style="--x:485;--y:317"><span class="astro astro--bloqueada" aria-hidden="true"><b>F4</b></span><span class="carta__num" aria-hidden="true">F4</span><span class="solo-lector">Fase 4:</span> <span class="carta__nombre">Piloto clínico<span class="solo-lector"> (prevista)</span></span></a></li>
+            <li><a class="carta__enlace" href="#fase-5" style="--x:449;--y:416"><span class="astro astro--bloqueada astro--meta" aria-hidden="true"><b>F5</b></span><span class="carta__num" aria-hidden="true">F5</span><span class="solo-lector">Fase 5:</span> <span class="carta__nombre">Grado médico<span class="solo-lector"> (prevista)</span></span></a></li>
           </ol>
         </div>
       </nav>
@@ -164,21 +178,25 @@
           <p class="etapa__ruta">Open Bionics · <time datetime="2013">2013</time></p>
           <h3 class="etapa__titulo">Mano Dextrus</h3>
           <p>Joel Gibbard financia colectivamente la mano Dextrus (Open Hand Project), abierta y sin patentes.</p>
+          <p class="etapa__condicion">Compartir los planos permite que otros equipos estudien cómo se mueve cada pieza y ensayen cambios.</p>
         </li>
         <li class="etapa etapa--ob" id="hito-2014" tabindex="-1">
           <p class="etapa__ruta">Open Bionics · <time datetime="2014">2014</time></p>
           <h3 class="etapa__titulo">Nace Open Bionics</h3>
           <p>Funda Open Bionics para llevar esa investigación al mercado.</p>
+          <p class="etapa__condicion">El desafío pasa de construir una mano a poder fabricar muchas con resultados consistentes.</p>
         </li>
         <li class="etapa etapa--ob" id="hito-2015" tabindex="-1">
           <p class="etapa__ruta">Open Bionics · <time datetime="2015">2015</time>–<time datetime="2016">2016</time></p>
           <h3 class="etapa__titulo">Mano Ada</h3>
           <p>Publica la mano Ada como plataforma abierta de investigación. No es un dispositivo médico.</p>
+          <p class="etapa__condicion">Aquí se cruzan las dos rutas. Nuestro equipo usa Ada para estudiar cómo una orden eléctrica se convierte en movimiento.</p>
         </li>
         <li class="etapa etapa--ob" id="hito-2017" tabindex="-1">
           <p class="etapa__ruta">Open Bionics · <time datetime="2017">2017</time></p>
           <h3 class="etapa__titulo">Estudio con el NHS</h3>
           <p>Realiza un estudio con el sistema de salud de Inglaterra (NHS) en el que entrega manos impresas en 3D a pacientes, financiado en parte con fondos públicos para ensayos clínicos.</p>
+          <p class="etapa__condicion">Probar una mano con personas permite plantear preguntas que el banco de trabajo deja abiertas, como la comodidad del encaje.</p>
         </li>
         <li class="etapa etapa--ob" id="hito-2018" tabindex="-1">
           <p class="etapa__ruta">Open Bionics · <time datetime="2018">2018</time></p>
@@ -187,12 +205,45 @@
           <p class="etapa__cierre">Les tomó unos cinco años pasar del primer prototipo abierto a un dispositivo certificado. Nosotros estamos en el primer paso.</p>
         </li>
         <li class="etapa etapa--nuestra" id="fase-1" tabindex="-1" data-actual>
-          <p class="etapa__ruta">Proyecto Superman · Fase 1 <span class="etapa__aqui">Estamos aquí</span></p>
+          <p class="etapa__ruta">Superman · Fase 1 de 5 <span class="etapa__aqui">Estamos aquí</span></p>
           <h3 class="etapa__titulo">Exploración</h3>
           <p>Replicamos la mano Ada de Open Bionics para entender su mecánica y su electrónica. Hoy tenemos un prototipo impreso y estamos ensamblando sus componentes.</p>
-          <p class="etapa__condicion"><strong>Para desbloquear la fase 2:</strong> la mano abre y cierra a partir de una señal muscular real (EMG), sobre la mesa y de forma repetible.</p>
+          <p class="etapa__condicion"><strong>¿Qué falta comprobar?</strong> Que la mano abra y cierre a partir de una señal muscular real (EMG), sobre la mesa y de forma repetible.</p>
+        </li>
+        <li class="etapa etapa--nuestra" id="fase-2" tabindex="-1">
+          <p class="etapa__ruta">Superman · Fase 2 de 5 · Prevista</p>
+          <h3 class="etapa__titulo">Prototipo funcional</h3>
+          <p><strong>¿Puede responder a la misma señal varias veces?</strong></p>
+          <p>En la mesa, la meta es que los electrodos detecten una contracción y que la mano abra o cierre de forma repetible. Una sola demostración deja dudas sobre la siguiente.</p>
+          <p class="etapa__condicion">El reto siguiente sería integrar las piezas para llevarlas en el brazo.</p>
+        </li>
+        <li class="etapa etapa--nuestra" id="fase-3" tabindex="-1">
+          <p class="etapa__ruta">Superman · Fase 3 de 5 · Prevista</p>
+          <h3 class="etapa__titulo">Prototipo portable</h3>
+          <p><strong>¿Qué cambia al dejar la mesa?</strong></p>
+          <p>El encaje tendría que sostener la mano y mantener los electrodos en contacto con la piel. También habría que distribuir el peso de la batería y proteger los cables.</p>
+          <p class="etapa__condicion">Quedaría por estudiar cómo funciona el conjunto en tareas cotidianas.</p>
+        </li>
+        <li class="etapa etapa--nuestra" id="fase-4" tabindex="-1">
+          <p class="etapa__ruta">Superman · Fase 4 de 5 · Prevista</p>
+          <h3 class="etapa__titulo">Piloto clínico</h3>
+          <p><strong>¿Cómo sabríamos si la mano resulta útil?</strong></p>
+          <p>Un posible piloto requeriría las autorizaciones y la supervisión correspondientes. Además del movimiento, importaría escuchar a quienes la usaran.</p>
+          <p class="etapa__condicion">Por ejemplo, ¿qué tan fácil sería sujetar y soltar un vaso? ¿Qué ajustes pediría cada persona?</p>
+        </li>
+        <li class="etapa etapa--nuestra" id="fase-5" tabindex="-1">
+          <p class="etapa__ruta">Superman · Fase 5 de 5 · Meta</p>
+          <h3 class="etapa__titulo">Grado médico</h3>
+          <p><strong>¿Qué faltaría para llegar a la meta?</strong></p>
+          <p>Habría que documentar la seguridad y el desempeño del dispositivo y cumplir los requisitos aplicables para su uso previsto.</p>
+          <p class="etapa__condicion">Esta es una aspiración. El prototipo actual sigue en exploración y carece de certificación médica.</p>
         </li>
       </ol>
+      <nav class="acciones" id="pasos" hidden aria-label="Recorrer etapas">
+        <button id="anterior" aria-controls="etapas">Anterior</button>
+        <button id="siguiente" aria-controls="etapas">Siguiente</button>
+        <a class="boton" id="explorar" href="#funcionamiento" hidden>Probar la mano</a>
+      </nav>
       <p class="etapas__volver"><a href="#carta">Volver a la constelación</a></p>
 
       <p class="camino__atribucion">Nuestro prototipo se basa en la mano Ada de <a href="https://openbionics.com" rel="external noopener" hreflang="en">Open Bionics</a>, publicada bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="external noopener" hreflang="es">Creative Commons Atribución-CompartirIgual 4.0</a>. Open Bionics indica que la mano Ada no es un dispositivo médico.</p>
@@ -200,11 +251,17 @@
 
     <section class="estrella" id="funcionamiento" aria-labelledby="titulo-funcionamiento">
       <p class="rotulo estrella__marca">Funcionamiento</p>
-      <h2 id="titulo-funcionamiento">Dos músculos, una intención</h2>
-      <p class="estrella__entrada">Una mano real no se controla con una sola señal: la gobierna un par de músculos opuestos, los flexores que cierran y los extensores que abren.</p>
+      <h2 id="titulo-funcionamiento">Dos grupos musculares, una intención</h2>
+      <p class="estrella__entrada">¿Cómo llega una orden del antebrazo a los dedos? Prueba el cierre y sigue la señal paso a paso. Las señales y los movimientos son simulados.</p>
 
       <div class="simulador" id="simulador">
-        <figure class="sim">
+        <div class="instrumento">
+          <div class="acciones" id="vistas" hidden>
+            <button id="plano" aria-pressed="true">Esquema 2D</button>
+            <button id="volumen" aria-pressed="false">Mano 3D · 0.5 MB</button>
+          </div>
+          <p id="aviso" role="status"></p>
+          <figure class="sim">
           <svg class="sim__lienzo" id="sim" viewBox="0 0 372 300" role="img" aria-labelledby="sim-titulo sim-desc">
             <title id="sim-titulo">Esquema de la prótesis mioeléctrica</title>
             <desc id="sim-desc">Sobre el antebrazo, dos electrodos captan la señal de los flexores y la de los extensores. El controlador las compara como una balanza: la diferencia cierra o abre la mano, vista de perfil, y la contracción simultánea cambia el agarre entre puño, pinza y señalar con el índice.</desc>
@@ -356,65 +413,61 @@
               </g>
             </g>
           </svg>
-        </figure>
-
-        <div class="tablero">
-          <ol class="agarres" id="agarres" aria-label="Agarres disponibles">
-            <li aria-current="true">Puño</li>
-            <li>Pinza</li>
-            <li>Señalar</li>
-          </ol>
-          <output class="tablero__estado" id="estado">En reposo</output>
-        </div>
-
-        <form class="consola" id="consola" aria-label="Controles del simulador">
-          <p class="consola__ayuda" id="consola-ayuda">Mantén presionado un músculo para mover la mano. Los dos a la vez cambian el agarre.</p>
-          <div class="consola__canales">
-            <fieldset class="canal canal--flex">
-              <legend class="solo-lector">Flexores</legend>
-              <button class="pulsador" id="btn-f" type="button" aria-pressed="false" aria-describedby="consola-ayuda">
-                <span class="pulsador__nombre">Flexores</span>
-                <span class="pulsador__accion">cierran<kbd>F</kbd></span>
-              </button>
-              <p class="canal__lectura"><output id="uv-f">0</output> μV</p>
-              <div class="nivel" aria-hidden="true"><span class="nivel__barra" id="nivel-f"></span></div>
-              <label class="tono">Tono basal <input id="tono-f" type="range" min="0" max="100" value="0"></label>
-            </fieldset>
-            <fieldset class="canal canal--ext">
-              <legend class="solo-lector">Extensores</legend>
-              <button class="pulsador" id="btn-e" type="button" aria-pressed="false" aria-describedby="consola-ayuda">
-                <span class="pulsador__nombre">Extensores</span>
-                <span class="pulsador__accion">abren<kbd>J</kbd></span>
-              </button>
-              <p class="canal__lectura"><output id="uv-e">0</output> μV</p>
-              <div class="nivel" aria-hidden="true"><span class="nivel__barra" id="nivel-e"></span></div>
-              <label class="tono">Tono basal <input id="tono-e" type="range" min="0" max="100" value="0"></label>
-            </fieldset>
+            <canvas id="lienzo" hidden tabindex="0" aria-label="Mano Brunel. Gira con las flechas o usa los botones de vista." aria-describedby="estado"></canvas>
+          </figure>
+          <div id="camara" hidden>
+            <div class="acciones">
+              <button data-vista="tres">Oblicua</button>
+              <button data-vista="perfil">Perfil</button>
+              <button data-vista="palma">Palma</button>
+              <button id="girar">Girar 45°</button>
+              <button id="cubierta" aria-pressed="false">Quitar cubierta</button>
+            </div>
+            <p>Gira con las flechas sobre la mano o arrastra de lado. Quita la cubierta para observar la estructura de la palma.</p>
           </div>
-          <p class="consola__umbral">La marca de cada barra es el umbral: por debajo, el controlador no actúa.</p>
-          <button class="boton consola__ambos" id="btn-co" type="button">Contraer ambos: cambiar de agarre</button>
-        </form>
-        <output class="solo-lector" id="agarre-voz"></output>
-      </div>
-
-      <h3 id="titulo-recorrido">El recorrido de la señal</h3>
-      <div class="facetas" id="facetas">
-        <details name="faceta" data-capa="1">
-          <summary><span class="facetas__n" aria-hidden="true">1</span>Antebrazo</summary>
-          <p>Dos músculos opuestos en el muñón: los flexores tiran para cerrar, los extensores para abrir. Ambos siguen respondiendo a la intención aunque la mano no esté.</p>
-        </details>
-        <details name="faceta" data-capa="2">
-          <summary><span class="facetas__n" aria-hidden="true">2</span>Electrodos y EMG</summary>
-          <p>Un electrodo sobre cada músculo capta su voltaje. Dos canales de electromiografía, leídos en paralelo sobre la misma piel.</p>
-        </details>
-        <details name="faceta" data-capa="3">
-          <summary><span class="facetas__n" aria-hidden="true">3</span>Controlador</summary>
-          <p>Pesa una señal contra la otra como una balanza. Por encima del umbral, la diferencia abre o cierra la mano, más rápido cuanto más fuerte es la señal; sin señal, la mano conserva su posición. La co-contracción, un gesto aparte, cambia el tipo de agarre.</p>
-        </details>
-        <details name="faceta" data-capa="4">
-          <summary><span class="facetas__n" aria-hidden="true">4</span>Mano y motores</summary>
-          <p>Los servos ejecutan el agarre elegido —puño, pinza o señalar— tensando los dedos.</p>
-        </details>
+          <div id="consola" hidden>
+            <div class="acciones">
+              <button id="btn-f">Cerrar</button>
+              <button id="btn-e">Abrir</button>
+              <button id="btn-co">Cambiar agarre</button>
+            </div>
+            <output id="estado" aria-live="polite" aria-atomic="true">Mano abierta · Puño seleccionado</output>
+          </div>
+        </div>
+        <div class="guia-senal">
+          <h3 id="titulo-recorrido">El recorrido de la señal</h3>
+          <p id="progreso" class="rotulo"></p>
+          <ol id="facetas">
+            <li>
+              <h4>1 · Del músculo a la piel</h4>
+              <p>Al intentar cerrar la mano, los músculos flexores del antebrazo producen actividad eléctrica. Los extensores corresponden al movimiento contrario.</p>
+              <p><strong>Prueba «Cerrar» y luego «Abrir».</strong> En 2D, observa qué línea del antebrazo se hace más gruesa en cada caso.</p>
+            </li>
+            <li>
+              <h4>2 · Dos canales de lectura</h4>
+              <p>Los electrodos sobre la piel captan esa actividad. El registro se llama electromiografía (EMG). Cada gráfica muestra un grupo muscular.</p>
+              <p><strong>Prueba «Cerrar» en 2D.</strong> La onda de los flexores crece. Los electrodos solo leen la señal. La energía para mover la mano viene de una batería.</p>
+            </li>
+            <li>
+              <h4>3 · ¿Cuándo se mueve?</h4>
+              <p>El controlador compara ambos canales. Si la diferencia supera un mínimo llamado umbral, gana el canal más intenso. La balanza del esquema representa esa decisión.</p>
+              <p><strong>Prueba una señal débil.</strong> Aunque los electrodos la detectan, la mano mantiene su postura. Compara el resultado con «Cerrar».</p>
+              <button id="debil" hidden>Enviar señal débil</button>
+            </li>
+            <li>
+              <h4>4 · Del motor a los dedos</h4>
+              <p>El servomotor gira y transmite el movimiento a los dedos. Al doblarse la primera falange, también cambia de lugar la articulación siguiente.</p>
+              <p><strong>Compara los tres agarres.</strong> Cierra la mano y cambia de agarre. El botón simula la contracción de ambos grupos a la vez. En pinza se acercan índice y pulgar. Al señalar, el índice permanece extendido.</p>
+              <p>En 3D, elige «Perfil» para seguir la punta del índice al abrir y cerrar.</p>
+            </li>
+          </ol>
+          <button class="boton" id="volver-controles" hidden>Probar en el esquema</button>
+          <div class="acciones" id="guia" hidden>
+            <button id="atras" aria-controls="facetas">Anterior</button>
+            <button id="avanzar" aria-controls="facetas">Siguiente paso</button>
+          </div>
+          <p class="camino__atribucion">El proyecto estudia Ada. La vista 3D usa otro kit educativo, <a href="https://github.com/open-bionics/Brunel" hreflang="en">Brunel Hand de Open Bionics</a>. Mallas reducidas y cubierta suavizada, compartidas bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -445,13 +498,9 @@
       <h3>Resumen de la entrevista</h3>
       <p>En el programa Blitz, Iñaki Moreno, presidente de HUMAN STEM, y Jair Álvarez, líder de Proyecto Superman, cuentan de qué trata el proyecto (12 min).</p>
       <ul class="resumen">
-        <li>HUMAN STEM es una organización sin fines de lucro que desarrolla proyectos sociales, culturales y ambientales con una perspectiva científica y tecnológica.</li>
-        <li>Proyecto Superman busca ofrecer prótesis de miembro superior gratuitas, impresas en 3D, a quien tiene dificultades para conseguir una. El nombre viene de Superman como símbolo de esperanza.</li>
-        <li>Las prótesis son mioeléctricas: además de la impresión 3D, que apoya un profesor de forma voluntaria, el equipo firmó un convenio con Catronics Lab, una startup de Mérida, para los circuitos y la programación.</li>
-        <li>Se imprimen en material flexible y se ajustan a cada persona; no son permanentes, sino que acompañan el tiempo de adaptación.</li>
-        <li>Por ahora atienden a pacientes que se acercan como voluntarios; más adelante quieren que los hospitales ofrezcan el programa. Todo el proceso es gratuito.</li>
-        <li>El equipo incluye psicólogos y tanatólogos para acompañar la pérdida y la adaptación a la prótesis.</li>
-        <li>Una prótesis avanzada, como las de fibra de carbono, puede costar entre medio millón y un millón de pesos. El proyecto se inspira en Open Bionics, que fabrica prótesis con impresión 3D.</li>
+        <li>Proyecto Superman busca ofrecer prótesis de miembro superior gratuitas a personas con dificultades para conseguirlas.</li>
+        <li>El equipo combina impresión 3D, circuitos y programación para que la mano responda a señales musculares.</li>
+        <li>La propuesta incluye adaptar la prótesis a cada persona y acompañar el proceso con apoyo psicológico y tanatológico.</li>
       </ul>
 
       <h3 id="titulo-transcripcion">Transcripción</h3>
@@ -514,7 +563,27 @@
       </details>
     </section>
 
-    <section class="estrella" id="glosario" aria-labelledby="titulo-glosario">
+    <section class="estrella evidencia" id="evidencia-superman" aria-labelledby="titulo-evidencia-superman">
+      <p class="rotulo estrella__marca">Galería</p>
+      <h2 id="titulo-evidencia-superman">Evidencias de Proyecto Superman</h2>
+      <p>En la fase de exploración, las piezas impresas y las placas se estudian antes de integrar el conjunto.</p>
+      <div class="galeria-evidencia">
+        <figure>
+          <img src="assets/fotos/superman-01.webp" alt="" width="739" height="924" loading="lazy" decoding="async">
+          <figcaption>Prototipo de la mano impresa en 3D, junto a dos placas de circuito, en el stand de HUMAN STEM durante la 2.ª Feria de la Red de Responsabilidad Social (noviembre de 2026).</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fotos/superman-02.webp" alt="" width="739" height="924" loading="lazy" decoding="async">
+          <figcaption>Dos prototipos de la mano, uno negro y uno gris, con sus placas de circuito sobre la mesa del stand.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/fotos/superman-03.webp" alt="" width="591" height="739" loading="lazy" decoding="async">
+          <figcaption>Placas de circuito impreso de la mano, fotografiadas en junio de 2026.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="estrella estrella--ultima" id="glosario" aria-labelledby="titulo-glosario">
       <p class="rotulo estrella__marca">Vocabulario</p>
       <h2 id="titulo-glosario">Glosario</h2>
       <dl class="glosario">
@@ -538,29 +607,41 @@
           <dt>Umbral</dt>
           <dd>Nivel mínimo de señal a partir del cual el controlador ejecuta una acción.</dd>
         </div>
+        <div>
+          <dt>Electrodo</dt>
+          <dd>Contacto que recoge señales eléctricas en la superficie de la piel.</dd>
+        </div>
+        <div>
+          <dt>Controlador</dt>
+          <dd>Circuito que interpreta las señales y envía órdenes a los motores.</dd>
+        </div>
+        <div>
+          <dt>Servomotor</dt>
+          <dd>Motor con control de posición. En el esquema, una aguja muestra el giro que mueve los dedos.</dd>
+        </div>
+        <div>
+          <dt>Falange y articulación</dt>
+          <dd>Cada tramo de un dedo representa una falange. La unión que le permite girar respecto al tramo anterior es la articulación.</dd>
+        </div>
+        <div>
+          <dt>Pinza</dt>
+          <dd>Gesto que acerca las puntas del índice y del pulgar para sujetar algo pequeño.</dd>
+        </div>
+        <div>
+          <dt>Encaje</dt>
+          <dd>Parte que une la prótesis al brazo de la persona.</dd>
+        </div>
+        <div>
+          <dt>Piloto clínico</dt>
+          <dd>Estudio inicial a pequeña escala con participantes para evaluar una propuesta en condiciones definidas.</dd>
+        </div>
+        <div>
+          <dt>Ada y Brunel</dt>
+          <dd>Dos diseños de mano de Open Bionics. Ada es la base del proyecto y Brunel es el modelo que puedes girar en el explorador.</dd>
+        </div>
       </dl>
     </section>
 
-    <section class="estrella estrella--ultima evidencia" id="evidencia-superman" aria-labelledby="titulo-evidencia-superman">
-      <p class="rotulo estrella__marca">Galería</p>
-      <h2 id="titulo-evidencia-superman">Evidencias de Proyecto Superman</h2>
-      <p><strong>Estado del proyecto:</strong> [PENDIENTE: estado actual de Proyecto Superman]</p>
-      <p><strong>Fechas:</strong> [PENDIENTE: fechas de las actividades documentadas de Proyecto Superman]</p>
-      <div class="galeria-evidencia">
-        <figure>
-          <img src="assets/fotos/superman-01.webp" alt="" width="739" height="924" loading="lazy" decoding="async">
-          <figcaption>Prototipo de la mano impresa en 3D, junto a dos placas de circuito, en el stand de HUMAN STEM durante la 2.ª Feria de la Red de Responsabilidad Social (noviembre de 2026).</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/fotos/superman-02.webp" alt="" width="739" height="924" loading="lazy" decoding="async">
-          <figcaption>Dos prototipos de la mano, uno negro y uno gris, con sus placas de circuito sobre la mesa del stand.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/fotos/superman-03.webp" alt="" width="591" height="739" loading="lazy" decoding="async">
-          <figcaption>Placas de circuito impreso de la mano, fotografiadas en junio de 2026.</figcaption>
-        </figure>
-      </div>
-    </section>
   </main>
 
   <footer class="pie">
