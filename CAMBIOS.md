@@ -1,5 +1,15 @@
 # HUMAN STEM · Cambios para la feria
 
+## 14 de diciembre de 2026 · Superman: resumen y transcripción de la entrevista
+
+| Archivo | Cambio |
+|---|---|
+| `superman.html` | Bajo el video de Blitz, un resumen breve de la entrevista y la transcripción completa, plegada en un `<details>` y dividida por los nueve capítulos del video. Cada párrafo lleva su minuto en `<time>`. |
+| `superman.css` | Vuelven los estilos de resumen y transcripción. En pantallas de menos de 480 px el minuto va sobre el párrafo para dejar más ancho al texto. |
+| `PENDIENTES.md` | Sale el resumen de la entrevista; líneas actualizadas. |
+
+La transcripción parte de la automática de YouTube: se quitaron las marcas de tiempo duplicadas, las muletillas «eh» y las palabras repetidas, y se corrigieron nombres mal reconocidos (HUMAN STEM, Jair, Open Bionics, Henry Cavill y Zack Snyder, «organización no gubernamental»). Dos pasajes que no se entienden quedan como [inaudible].
+
 ## 13 de diciembre de 2026 · Superman: hoja de ruta en la constelación
 
 | Archivo | Cambio |
