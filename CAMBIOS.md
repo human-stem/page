@@ -1,5 +1,12 @@
 # HUMAN STEM · Cambios para la feria
 
+## 15 de diciembre de 2026 · Programa Miltli y guía doméstica
+
+- La portada presenta el programa y enlaza a su ficha y a la guía de tres paradas. «Participa» se identifica con el programa.
+- El encabezado oscuro y la firma final muestran los logotipos originales sobre placas claras donde se necesita contraste.
+- La guía para imprimir ocupa tres páginas carta con Spectral, ilustraciones y datos de contacto. Se añadió un generador con Playwright.
+- Se actualizaron los metadatos, el mapa del sitio y los pendientes editoriales.
+
 ## 14 de diciembre de 2026 · Portada simplificada
 
 | Archivo | Cambio |
