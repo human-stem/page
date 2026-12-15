@@ -3,8 +3,7 @@
   'use strict';
 
   const PASOS = [
-    { pagina: 'index.html', ancla: '#inicio', segundos: 12, nombre: 'Inicio', en: ['#home', 'Home'] },
-    { pagina: 'index.html', ancla: '#quienes-somos', segundos: 20, nombre: 'Quiénes somos', en: ['#about-us', 'About us'] },
+    { pagina: 'index.html', ancla: '#inicio', segundos: 25, nombre: 'Inicio', en: ['#home', 'Home'] },
     { pagina: 'superman.html', ancla: '#proposito', segundos: 20, nombre: 'Proyecto Superman' },
     { pagina: 'superman.html', ancla: '#camino', segundos: 20, nombre: 'Hoja de ruta' },
     { pagina: 'superman.html', ancla: '#funcionamiento', segundos: 45, nombre: 'Simulador de la prótesis', demo: 'simulador' },
@@ -63,6 +62,7 @@
     return control;
   }
 
+  const inicio = document.querySelector('[data-tour-inicio]');
   const entrada = crearBoton(palabras.tour, palabras.tour);
   entrada.className = 'tour-entrada';
   entrada.setAttribute('aria-controls', 'tour');
@@ -140,6 +140,7 @@
   function mostrar() {
     barra.hidden = !estado;
     entrada.setAttribute('aria-expanded', String(Boolean(estado)));
+    if (inicio) inicio.setAttribute('aria-expanded', String(Boolean(estado)));
     document.body.classList.toggle('tour-activado', Boolean(estado));
     if (!estado) return;
     const { paso, nombre } = destino();
@@ -234,10 +235,16 @@
     if (objetivo) objetivo.focus({ preventScroll: true });
   }
 
-  entrada.addEventListener('click', function () {
+  function iniciarRecorrido() {
     if (estado) reproducir.focus({ preventScroll: true });
     else comenzar(true);
-  });
+  }
+  entrada.addEventListener('click', iniciarRecorrido);
+  if (inicio) {
+    inicio.setAttribute('aria-controls', 'tour');
+    inicio.hidden = false;
+    inicio.addEventListener('click', iniciarRecorrido);
+  }
   anterior.addEventListener('click', () => avanzar(-1, 'anterior'));
   siguiente.addEventListener('click', () => avanzar(1, 'siguiente'));
   reproducir.addEventListener('click', alternar);
@@ -251,6 +258,7 @@
       cerrar();
       return;
     }
+    if ((evento.target === inicio || evento.target === entrada) && (evento.key === ' ' || evento.key === 'Enter')) return;
     const escribiendo = evento.target.closest && evento.target.closest('input, textarea, select, [contenteditable]');
     const enBarra = barra.contains(evento.target);
     const accion = !escribiendo && (evento.key === 'ArrowRight' || evento.key === 'ArrowLeft' ||
@@ -265,7 +273,8 @@
   }, true);
 
   function interaccion(evento) {
-    if (estado && !barra.contains(evento.target) && !entrada.contains(evento.target)) pausar(true);
+    if (estado && !barra.contains(evento.target) && !entrada.contains(evento.target) &&
+        !(inicio && inicio.contains(evento.target))) pausar(true);
   }
   document.addEventListener('pointerdown', interaccion, { capture: true, passive: true });
   document.addEventListener('wheel', interaccion, { capture: true, passive: true });

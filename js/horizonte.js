@@ -1,6 +1,6 @@
 /* HUMAN STEM — horizonte.js
    Mejora la portada: la camioneta rueda al recorrer las secciones,
-   la sierra se mueve en paralaje y la navegación de paradas marca dónde
+   la sierra se mueve en paralaje y el menú superior marca dónde
    estás. Sin este archivo el recorrido sigue funcionando: es un
    contenedor con desplazamiento horizontal y enlaces de ancla. */
 (function () {
@@ -11,10 +11,6 @@
   if (!escena || !pista) return;
 
   var paradas = Array.prototype.slice.call(pista.querySelectorAll('.parada'));
-  var puntos = Array.prototype.slice.call(escena.querySelectorAll('.paradas ol a'));
-  var anterior = escena.querySelector('.paradas__paso[data-paso="-1"]');
-  var siguiente = escena.querySelector('.paradas__paso[data-paso="1"]');
-  var destino = escena.querySelector('.paradas__destino');
   var camioneta = escena.querySelector('.camioneta');
   var ruedas = Array.prototype.slice.call(escena.querySelectorAll('.camioneta__rueda'));
   var sierra = escena.querySelector('.escena__sierra');
@@ -30,16 +26,17 @@
 
   /* Anclas de versiones anteriores del sitio. */
   var ingles = document.documentElement.lang === 'en';
-  var about = ingles ? '#about-us' : '#quienes-somos';
+  var inicio = ingles ? '#home' : '#inicio';
   var ALIAS = {
     '#colaboraciones': ingles ? '#collaborate' : '#colabora',
-    '#mision-vision': about, '#mission-vision': about, '#mision': about, '#mission': about, '#vision': about
+    '#quienes-somos': inicio, '#mision-vision': inicio, '#mision': inicio, '#vision': inicio,
+    '#about-us': inicio, '#mission-vision': inicio, '#mission': inicio
   };
-  if (Object.prototype.hasOwnProperty.call(ALIAS, location.hash)) location.replace(ALIAS[location.hash]);
-
-  function nombre(indice) {
-    return puntos[indice] ? puntos[indice].textContent.trim() : '';
+  function resolverAlias() {
+    if (Object.prototype.hasOwnProperty.call(ALIAS, location.hash)) location.replace(ALIAS[location.hash]);
   }
+  window.addEventListener('hashchange', resolverAlias);
+  resolverAlias();
 
   function ir(indice) {
     var total = paradas.length;
@@ -57,20 +54,10 @@
     actual = indice;
     escena.classList.toggle('escena--inicio', indice === 0);
     var id = paradas[indice].id;
-    var ultima = indice === paradas.length - 1;
-
-    puntos.forEach(function (punto, i) {
-      if (i === indice) punto.setAttribute('aria-current', 'true');
-      else punto.removeAttribute('aria-current');
-    });
     menu.forEach(function (enlace) {
       if (enlace.hash === '#' + id) enlace.setAttribute('aria-current', 'true');
       else if (enlace.hash) enlace.removeAttribute('aria-current');
     });
-
-    anterior.disabled = indice === 0;
-    destino.textContent = nombre(ultima ? 0 : indice + 1);
-    siguiente.setAttribute('aria-label', (ultima ? siguiente.dataset.vuelve : siguiente.dataset.sigue) + destino.textContent);
 
     /* La dirección refleja la sección sin llenar el historial. La primera
        vez no se toca: el navegador aún puede estar yendo al ancla pedida. */
@@ -116,11 +103,6 @@
     reposo = setTimeout(function () { camioneta.classList.remove('en-marcha'); }, 160);
   }, { passive: true });
 
-  [anterior, siguiente].forEach(function (boton) {
-    boton.hidden = false;
-    boton.addEventListener('click', function () { ir(actual + Number(boton.dataset.paso)); });
-  });
-
   /* Flechas izquierda y derecha, salvo al escribir o dentro de un control. */
   document.addEventListener('keydown', function (evento) {
     if (evento.defaultPrevented || evento.altKey || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
@@ -144,16 +126,6 @@
     ultimoPasoConRueda = ahora;
     ir(meta);
   }, { passive: true });
-
-  /* Al imprimir, la trayectoria del equipo sale desplegada. */
-  var detallesImpresion = [];
-  window.addEventListener('beforeprint', function () {
-    detallesImpresion = Array.from(pista.querySelectorAll('details:not([open])'));
-    detallesImpresion.forEach(function (detalle) { detalle.open = true; });
-  });
-  window.addEventListener('afterprint', function () {
-    detallesImpresion.forEach(function (detalle) { detalle.open = false; });
-  });
 
   if ('ResizeObserver' in window) new ResizeObserver(medir).observe(escena);
   window.addEventListener('resize', medir, { passive: true });

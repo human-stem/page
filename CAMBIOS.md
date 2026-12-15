@@ -1,5 +1,14 @@
 # HUMAN STEM · Cambios para la feria
 
+## 14 de diciembre de 2026 · Portada simplificada
+
+| Archivo | Cambio |
+|---|---|
+| `index.html`, `en/index.html`, `horizonte.css` | Tres paradas con carteles. Inicio reúne logotipo, presentación, misión, visión y botón de recorrido. Equipo presenta a Iñaki y Colabora ofrece contacto por correo. Se retiran el árbol y los controles inferiores. Las evidencias quedan en cada proyecto. |
+| `js/horizonte.js`, `js/tour.js`, `quienes-somos.html` | Alias a Inicio, menú activo y recorrido de 12 pasos con 25 segundos en Inicio. |
+| Ocho páginas principales, `sitemap.xml` | Enlace a Equipo y fechas actualizadas. Se ajustan los destinos de portada en el mapa del sitio. |
+| `LEEME.md`, `LISTA-STAND.md`, `PENDIENTES.md` | Instrucciones de navegación, duración del recorrido y tres carteles pendientes. |
+
 ## 14 de diciembre de 2026 · Superman: resumen y transcripción de la entrevista
 
 | Archivo | Cambio |

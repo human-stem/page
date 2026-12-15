@@ -4,16 +4,9 @@ Las líneas corresponden a esta rama. Responsables indicados por función; el eq
 
 | Archivo | Línea | Dato faltante | Quién debe suministrarlo |
 |---|---:|---|---|
-| `en/index.html` | 115 | biografía de Jair Álvarez | Jair Álvarez |
-| `en/index.html` | 117 | aprendizaje central compartido por Jair Álvarez | Jair Álvarez |
-| `en/index.html` | 138 | roles de voluntariado para futuras convocatorias | Coordinación de HUMAN STEM |
-| `index.html` | 131 | biografía de Jair Álvarez | Jair Álvarez |
-| `index.html` | 133 | aprendizaje central compartido por Jair Álvarez | Jair Álvarez |
-| `index.html` | 154 | roles de voluntariado para futuras convocatorias | Coordinación de HUMAN STEM |
-| `index.html` | 198 | estado actual de Proyecto Superman | Dirección del Proyecto Superman |
-| `index.html` | 199 | fechas de las actividades documentadas de Proyecto Superman | Dirección del Proyecto Superman |
-| `index.html` | 217 | estado actual de Programa Miltli | Equipo del Programa Miltli |
-| `index.html` | 218 | fechas de las actividades documentadas de Programa Miltli | Equipo del Programa Miltli |
+| `index.html` / `en/index.html` | 109 / 95 | cartel 1, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
+| `index.html` / `en/index.html` | 131 / 117 | cartel 2, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
+| `index.html` / `en/index.html` | 144 / 130 | cartel 3, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
 | `miltli.html` | 108 | descripción del Programa Miltli validada por su equipo | Equipo del Programa Miltli |
 | `miltli.html` | 110 | lugares donde se realiza el Programa Miltli | Equipo del Programa Miltli |
 | `miltli.html` | 112 | fase actual del Programa Miltli | Equipo del Programa Miltli |
@@ -37,7 +30,7 @@ Las seis fotografías de evidencia ya están en `assets/fotos/` (WebP, recortada
 | `miltli-02.webp` | `miltli/feria_113509` | Stickers de plantas y de los isotipos de Miltli y Superman (feria) |
 | `miltli-03.webp` | `miltli/feria_113831` | Stickers de Superman y Miltli juntos (feria) |
 
-Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/feria_115852` (la prótesis en manos de un visitante). Para cambiar una foto, sustituye el archivo con un recorte 4:5 y actualiza `width`, `height` y la leyenda en `index.html` y en la página del proyecto.
+Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/feria_115852` (la prótesis en manos de un visitante). Para cambiar una foto, sustituye el archivo con un recorte 4:5 y actualiza `width`, `height` y la leyenda en la página del proyecto.
 
 ## Logotipos y video
 
