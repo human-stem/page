@@ -22,18 +22,22 @@ Edita `PALETA` en `herramientas/generar_escena.py` junto con sus equivalentes en
 
 ## Añadir una parada
 
-- **Horizonte.** Añade la sección `.parada` y su enlace en `.paradas` de ambas portadas. Conserva los identificadores anteriores como anclas de compatibilidad cuando corresponda. Ajusta la posición del brote en `horizonte.css` con incrementos de `100cqi`. La cuarta parada usa `300cqi`.
+- **Horizonte.** Añade la sección `.parada` en ambas portadas, su enlace en el menú superior de las ocho páginas y su paso en `js/tour.js`. Actualiza el mapa del sitio y conserva los alias anteriores. El brote se ancla automáticamente a la última parada.
 - **Cielo.** La constelación del puño es el índice de la hoja de ruta (`#camino`), no de la página: cada estrella enlaza a una etapa de `#etapas`. Para desbloquear la fase siguiente, cambia su `<span class="carta__enlace">` por `<a class="carta__enlace" href="#fase-N">`, quita `.carta__bloqueada` y `.astro--bloqueada`, añade su `<li>` en `#etapas`, mueve `data-actual` y «Estamos aquí», y pasa su tramo de `.tramo--bloqueado` a `.tramo--nuestro` (con `pathLength="1"` y `--n`). Las coordenadas `--x` y `--y` son las del `viewBox` de 760 × 490. Una sección nueva de la página es una `.estrella` con su rótulo `.estrella__marca`, que en escritorio va al margen.
 - **Tierra.** Añade la sección con `id`, `data-depth` y `data-title`, su enlace en `.depth-stops` y la entrada correspondiente del mapa del sitio.
 
+## Poner un cartel
+
+Guarda la imagen vertical (3:4) en `assets/carteles/`. En `index.html` y `en/index.html`, busca `#cartel-1`, `#cartel-2` o `#cartel-3`. Cambia `src` (con `../` en inglés), indica sus dimensiones reales en `width` y `height`, escribe un `alt` descriptivo y sustituye la leyenda de `figcaption` en cada idioma. Actualiza `PENDIENTES.md`.
+
 ## Recorrido de la feria
 
-`PASOS` al inicio de `js/tour.js` define el orden, la página, el ancla y la duración en segundos. Para la portada inglesa, `en` contiene el ancla y el nombre traducidos. Los tres pasos demostrativos llaman a `window.humanStemDemo` desde el guion de su página. El botón **Recorrido** y el marcador `?tour=1` activan el mismo circuito.
+`PASOS` al inicio de `js/tour.js` define el orden, la página, el ancla y la duración en segundos. Para la portada inglesa, `en` contiene el ancla y el nombre traducidos. Los tres pasos demostrativos llaman a `window.humanStemDemo` desde el guion de su página. El botón **Iniciar recorrido**, el menú **Recorrido** y el marcador `?tour=1` activan el mismo circuito.
 
 ## Verificación y mantenimiento
 
 - `node herramientas/auditar.js` comprueba las ocho páginas principales con Playwright. Si está disponible, añade axe-core.
 - `node herramientas/pesar.js` mide una primera carga con Chromium y CPU 4×. Su salida distingue los recursos especulativos.
 - `herramientas/generar_mano.py` imprime el SVG articulado del simulador.
-- Las fotos de evidencia viven en `assets/fotos/` (WebP 4:5, compartidas entre la portada y cada proyecto) y los logotipos de los proyectos en `assets/marca/`. El video de Superman se declara con `data-video` en la portada `.video__portada`.
+- Las fotos de evidencia viven en `assets/fotos/` (WebP 4:5, en las páginas de los proyectos) y los logotipos de los proyectos en `assets/marca/`. El video de Superman se declara con `data-video` en la portada `.video__portada`.
 - Actualiza la fecha del pie en las ocho páginas y `lastmod` en `sitemap.xml` al publicar. Conserva los alias `quienes-somos.html`, `colabora.html` y `uso_responsable_ia.html`.

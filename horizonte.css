@@ -6,13 +6,13 @@
 
    Capas, del fondo al frente:
      cielo (fijo) · sierra (paralaje) · mundo: suelo + flora + paradas
-     (se desplaza) · camioneta (fija) · navegación de paradas (fija)
+     (se desplaza) · camioneta (fija)
    ===================================================================== */
 
 .escena {
   --alto-suelo: clamp(164px, 30svh, 250px);
-  /* Franja libre sobre el horizonte: ahí van la camioneta y la luna. */
-  --franja: 84px;
+  /* Espacio para la camioneta en pantallas angostas. */
+  --franja: 56px;
   --columna: var(--margen);
   --linea-suelo: 0px;
 
@@ -20,7 +20,7 @@
   isolation: isolate;
   overflow: hidden;
   display: grid;
-  min-height: calc(100svh - var(--alto-cabecera));
+  min-height: 0;
   container-type: inline-size;
 }
 
@@ -62,20 +62,10 @@
   overflow: hidden;
   pointer-events: none;
 }
-/* arbol.svg mide 380 × 1000 y su línea de suelo está en y = 342:
-   lo que sobra hacia abajo son las raíces, que se pierden rumbo a Miltli. */
-.mundo__arbol {
-  position: absolute;
-  left: var(--x-arbol);
-  bottom: calc(var(--alto-suelo) - var(--linea-suelo) - (.658 / .342) * var(--alto-arbol));
-  width: auto;
-  max-width: none;
-  height: calc(var(--alto-arbol) / .342);
-}
 /* Al final del camino, un brote: lo que falta por plantar. */
 .mundo__brote {
   position: absolute;
-  left: calc(300cqi + var(--margen));
+  left: calc(100% - 100cqi + var(--margen));
   bottom: calc(var(--alto-suelo) - var(--linea-suelo) - .28 * var(--alto-arbol));
   width: auto;
   max-width: none;
@@ -96,60 +86,81 @@
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
-.parada--inicio { padding-bottom: calc(var(--alto-suelo) + var(--alto-arbol) + 14px); }
-.parada > * { margin-block: 0; max-width: 36rem; }
-.parada h1 {
-  font-size: clamp(2.6rem, 2rem + 3.6cqi, 5rem);
-  letter-spacing: -.03em;
-}
-.parada h1 em { color: var(--horizonte); }
+.parada > * { margin-block: 0; max-width: 100%; }
+.parada h1 img { display: block; width: clamp(220px, 34cqi, 460px); height: auto; }
+[data-tour-inicio] { align-self: center; }
+[data-tour-inicio][hidden] { display: none; }
 .parada h2 {
   font-size: clamp(2.125rem, 1.5rem + 3cqi, 3.5rem);
   letter-spacing: -.035em;
 }
 .parada h3 { font-size: 1.375rem; letter-spacing: -.01em; line-height: 1.2; }
 .parada p { margin: 0; }
-.parada__entrada { font-size: clamp(1rem, .91rem + .46cqi, 1.25rem); line-height: 1.45; color: var(--texto-suave); }
-.parada--inicio .parada__entrada { font-size: clamp(1.125rem, 1rem + .55cqi, 1.45rem); }
-.identidad { display: grid; gap: 8px; }
+.parada__entrada, .persona, .contacto {
+  padding: 16px;
+  border: 1px solid var(--filete);
+  border-radius: var(--radio-control-alto);
+  background: rgb(255 255 255 / .72);
+  line-height: 1.45;
+}
+.identidad { display: grid; gap: 8px; line-height: 1.4; }
 .identidad .rotulo { display: block; font-weight: 600; }
-.persona summary { border-radius: var(--radio-control); }
+.contacto .boton { margin-top: 14px; max-width: 100%; overflow-wrap: anywhere; }
 
-.pareja { display: grid; gap: 10px; }
-
-.persona .rotulo { margin-bottom: 4px; }
-.persona h3 { margin-bottom: 2px; }
-.persona h4 { margin: 10px 0 6px; font: 400 .75rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--horizonte); }
-.persona p { color: var(--texto-suave); }
-.persona summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--horizonte);
-  font: 400 .9375rem/1.2 var(--sans);
-  cursor: pointer;
-  list-style: none;
+.persona { width: min(100%, 40rem); }
+.persona__cabecera { display: flex; align-items: center; gap: 14px; }
+.monograma {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--horizonte);
+  color: var(--sobre-acento);
+  font: 1.4rem var(--serif);
 }
-.persona summary::-webkit-details-marker { display: none; }
-.persona summary::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(-45deg);
-  transition: transform .2s;
-}
-.persona details[open] > summary::before { transform: rotate(45deg); }
+.persona h3 { font-size: 1.75rem; margin-bottom: 4px; }
+.persona h4 { margin: 12px 0 6px; font: 500 .8rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--horizonte); }
 .persona blockquote {
-  margin: 0 0 4px;
+  margin: 0;
   padding-left: 14px;
-  border-left: 2px solid var(--horizonte);
-  color: var(--texto-suave);
-  font-style: italic;
-  font-size: 1rem;
-  line-height: 1.5;
+  border-left: 3px solid var(--horizonte);
+  font: italic 1.0625rem/1.4 var(--serif);
+}
+
+/* Marco de madera y postes junto al camino. */
+.cartel {
+  position: relative;
+  width: min(100%, 260px);
+  margin: auto auto 0;
+  padding-bottom: 40px;
+  break-inside: avoid;
+}
+.cartel::before, .cartel::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 7%;
+  height: 40px;
+  background: var(--tronco);
+  border-inline: 2px solid var(--suelo-3);
+}
+.cartel::before { left: 12%; }
+.cartel::after { right: 12%; }
+.cartel__marco {
+  border: 6px solid var(--tronco);
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 0 0 2px var(--suelo-3);
+  background: var(--crema);
+}
+.cartel img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
+.cartel figcaption {
+  padding: 5px;
+  background: var(--suelo-3);
+  color: var(--crema);
+  font: 500 .8125rem/1.3 var(--sans);
+  text-align: center;
 }
 
 /* ---------- Rumbos: arriba el cielo, abajo la tierra ---------- */
@@ -190,7 +201,7 @@
 .rumbo__que { font: 400 .875rem/1.35 var(--sans); color: var(--texto-suave); }
 
 .rumbo--tierra { --tono: var(--tierra); }
-/* Tarjetas enterradas: ocupan el hueco del suelo bajo la navegación. */
+/* Tarjetas enterradas: ocupan el hueco del suelo junto al camino. */
 .rumbo--en-suelo {
   position: absolute;
   left: max(var(--margen), 31cqi);
@@ -210,10 +221,10 @@
 /* ---------- Camioneta ---------- */
 .camioneta {
   position: absolute;
-  right: clamp(10px, 7cqi, 120px);
+  right: 2cqi;
   bottom: calc(var(--alto-suelo) - var(--linea-suelo) - 1px);
   z-index: 2;
-  width: clamp(112px, 17cqi, 230px);
+  width: min(27cqi, 130px);
   aspect-ratio: 260 / 112; /* la caja mide 260 × 120; las ruedas tocan el suelo en y = 112 */
   pointer-events: none;
 }
@@ -224,137 +235,58 @@
 .camioneta.en-marcha .camioneta__caja { animation: vaiven .28s ease-in-out 2 alternate; }
 @keyframes vaiven { to { transform: translateY(-1.5px); } }
 
-/* ---------- Navegación de paradas: va a ras del camino ---------- */
-.paradas {
-  position: absolute;
-  inset: auto var(--margen) calc(var(--alto-suelo) - var(--linea-suelo) - 62px);
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  height: 44px;
-}
-.paradas ol {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.paradas a {
-  display: grid;
-  place-items: center;
-  min-width: 44px;
-  height: 44px;
-  border: 1px solid var(--filete);
-  border-radius: var(--radio-control);
-  background: rgb(255 255 255 / .72);
-}
-.paradas a::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border: 1.5px solid var(--texto);
-  border-radius: 50%;
-  transition: background-color .2s, transform .2s;
-}
-.paradas a[aria-current]::before { background: var(--horizonte); border-color: var(--horizonte); transform: scale(1.35); }
-.paradas a span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.paradas__paso {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 44px;
-  height: 44px;
-  padding: 0 10px;
-  border: 1px solid var(--filete);
-  border-radius: var(--radio-control);
-  background: rgb(255 255 255 / .72);
-  color: var(--texto);
-  font: 500 .875rem/1 var(--sans);
-  white-space: nowrap;
-  cursor: pointer;
-}
-.paradas__paso[hidden] { display: none; }
-.paradas__paso:hover:enabled { border-color: var(--horizonte); color: var(--horizonte); }
-.paradas__paso:disabled { opacity: .4; cursor: default; }
-.paradas__paso svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.paradas__paso--sigue { margin-left: auto; padding-inline: 12px 10px; }
-@media (max-width: 529px) {
-  .paradas__destino { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
 @media (max-width: 529px) {
   /* En pantallas angostas la tarjeta ocupa el ancho disponible. */
   .rumbo--en-suelo { left: var(--margen); }
 }
 
-/* ---------- Pantallas anchas ---------- */
-@media (min-width: 900px) {
-  .escena {
-    --alto-suelo: clamp(190px, 28svh, 250px);
-      --columna: max(var(--margen), 24cqi);
+@media screen and (max-width: 899.98px) {
+  .cartel {
+    width: min(64cqi, 260px);
+    margin-inline: auto max(25cqi, var(--margen));
+    margin-bottom: calc(-1 * (var(--franja) + var(--linea-suelo)));
+    padding-bottom: 72px;
   }
-  .mundo__brote { left: calc(300cqi + var(--columna) / 2 - .2 * var(--alto-arbol)); }
-
-  .parada,
-  .parada--inicio {
-    gap: clamp(8px, 1.7svh, 16px);
-    padding: clamp(12px, 3.5svh, 48px) 20cqi calc(var(--alto-suelo) + 12px) var(--columna);
-  }
-  #quienes-somos, #about-us { padding-right: 14cqi; }
-  #quienes-somos > *, #about-us > * { max-width: 43rem; }
-  #quienes-somos .parada__entrada, #about-us .parada__entrada { font-size: clamp(1rem, 1.55cqi, 1.1875rem); }
-  .identidad { grid-template-columns: 1fr 1fr; gap: 20px; font-size: 1rem; line-height: 1.45; }
-  .pareja { grid-template-columns: 1.5fr 1fr; gap: 24px; max-width: 46rem; }
-  /* Con tres perfiles, el segundo ocupa toda su columna y los otros dos
-     se apilan en la primera: la parada no crece en altura. */
-  .pareja > .persona:nth-child(2):nth-last-child(2) { grid-row: span 2; }
-  .persona details[open] { max-height: 172px; overflow: auto; scrollbar-width: thin; padding: 4px; }
-
-  .rumbo--en-suelo,
-  .rumbo--en-suelo:not(.rumbo--tierra) { left: var(--columna); right: auto; bottom: 16px; }
-
-  .paradas { left: var(--columna); right: 7cqi; }
-  .paradas ol { gap: 4px; }
-  .paradas a {
-    width: auto;
-    padding: 0 10px;
-    color: var(--texto-suave);
-    font: 400 .875rem/1 var(--sans);
-    text-decoration: none;
-  }
-  .paradas a::before { content: none; }
-  .paradas a span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
-  .paradas a:hover { color: var(--horizonte); }
-  .paradas a[aria-current] { color: var(--horizonte); border-color: currentColor; box-shadow: inset 0 -2px currentColor; }
+  .cartel::before, .cartel::after { height: 72px; }
+  .cartel::before { left: 29%; }
+  .cartel::after { right: 21%; }
 }
 
-/* Con altura suficiente, la portada completa cabe en una pantalla:
-   cabecera, escena y pie (el alto mínimo lo reparte el body de atlas.css). */
-@media (min-width: 900px) and (min-height: 600px) {
-  .portada { height: 100svh; grid-template-rows: auto minmax(0, 1fr) auto; }
-  .escena { min-height: 0; grid-template-rows: minmax(0, 1fr); }
-  .mundo { height: 100%; grid-auto-rows: 100%; }
+/* ---------- Pantallas anchas ---------- */
+@media screen and (min-width: 900px) {
+  .escena {
+    --alto-suelo: clamp(126px, 17svh, 200px);
+    --columna: max(var(--margen), 24cqi);
+  }
+  .mundo__brote { left: calc(100% - 100cqi + var(--columna) / 2 - .2 * var(--alto-arbol)); }
+  .parada {
+    gap: clamp(8px, 1.4svh, 16px);
+    padding: 2svh 20cqi calc(var(--alto-suelo) + 12px) var(--columna);
+    font-size: 1rem;
+  }
+  .parada:has(.persona) { padding-bottom: calc(var(--alto-suelo) + min(5.2cqi, 78px) + 4px); }
+  .identidad { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .parada__entrada { padding: 10px 16px; }
+  .rumbo--en-suelo { left: var(--columna); right: auto; bottom: 16px; }
+  .cartel {
+    position: absolute;
+    bottom: calc(var(--alto-suelo) - var(--linea-suelo));
+    right: 10cqi;
+    transform: translateX(50%);
+    width: min(16cqi, clamp(120px, 25.5svh, 225px));
+  }
+  .camioneta { right: 20cqi; width: min(12cqi, 180px); }
   .portada .pie { gap: 4px; padding-block: 8px 12px; font-size: .8125rem; }
   .portada .pie p { max-width: none; }
+  .portada:lang(en) .buscador input { width: 9rem; }
+}
+
+@media screen and (min-width: 900px) and (max-height: 820px) {
+  .parada { gap: 7px; padding-top: 10px; font-size: .9375rem; }
+  .parada__entrada { padding-block: 7px; }
+  .persona { padding: 12px 16px; line-height: 1.35; }
+  .parada h1 img { width: min(34cqi, 52svh); }
+  .identidad { line-height: 1.3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -365,15 +297,17 @@
 @media print {
   .portada { height: auto; display: block; }
   .escena, .escena__contenido { display: block; min-height: 0; overflow: visible; }
-  .escena__cielo, .escena__sierra, .mundo__suelo, .mundo__flora, .camioneta, .paradas, .rumbo__flecha { display: none; }
+  .escena__cielo, .escena__sierra, .mundo__suelo, .mundo__flora, .camioneta, [data-tour-inicio], .rumbo__flecha { display: none; }
   .recorrido, .mundo { display: block; overflow: visible; }
   .parada { display: block; padding: 0 0 14pt; }
   .parada > * { margin-bottom: 6pt; }
   .rumbo, .rumbo--en-suelo { position: static; display: block; min-height: 0; padding: 4pt 0; border: 0; background: none; }
   .boton--lleno { padding: 0; border: 0; background: none; }
   .rumbo strong, .rumbo__que, .rumbo .rotulo { color: #000; }
-  .persona details[open] { max-height: none; overflow: visible; }
-  .persona details > blockquote { display: block; }
+  .cartel { width: 100pt; margin: 10pt auto; padding: 0; }
+  .cartel::before, .cartel::after { display: none; }
+  .cartel figcaption, .monograma { color: #000; background: none; }
+  .persona, .contacto { break-inside: avoid; }
 }
 
 .parada a:not(.rumbo, .boton) { text-underline-offset: .22em; }
@@ -385,14 +319,3 @@
   html:active-view-transition .mundo__brote,
   html:active-view-transition .camioneta { visibility: hidden; }
 }
-
-/* El contenido editorial debe poder crecer sin quedar recortado. */
-@media screen {
-  .portada { height: auto; }
-  .mundo { height: auto; grid-auto-rows: auto; }
-  .escena { min-height: calc(100svh - var(--alto-cabecera)); }
-}
-
-.evidencias-inicio { position: relative; z-index: 1; padding: 32px var(--margen); background: var(--fondo); }
-.evidencias-inicio > * { max-width: 72rem; margin-inline: auto; }
-.evidencias-inicio h3 { font-size: 1.5rem; }
