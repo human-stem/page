@@ -41,3 +41,25 @@ Guarda la imagen vertical (3:4) en `assets/carteles/`. En `index.html` y `en/ind
 - `herramientas/generar_mano.py` imprime el SVG articulado del simulador.
 - Las fotos de evidencia viven en `assets/fotos/` (WebP 4:5, en las páginas de los proyectos) y los logotipos de los proyectos en `assets/marca/`. El video de Superman se declara con `data-video` en la portada `.video__portada`.
 - Actualiza la fecha del pie en las ocho páginas y `lastmod` en `sitemap.xml` al publicar. Conserva los alias `quienes-somos.html`, `colabora.html` y `uso_responsable_ia.html`.
+
+## Generar la guía de compostaje de Miltli
+
+La fuente de impresión es `guia-compostaje-miltli-impresion.html`. Al editar la guía en `miltli.html` o sus consejos en `js/miltli.js`, actualiza también esta fuente. Desde la raíz, con Node.js y npm, instala Playwright solo para las herramientas y genera el PDF.
+
+```sh
+npm install --prefix herramientas --no-save --package-lock=false playwright
+herramientas/node_modules/.bin/playwright install chromium
+node herramientas/generar-guia-pdf.js
+```
+
+El generador sirve los archivos necesarios en un puerto local temporal, espera a que carguen Spectral y las imágenes e imprime los fondos. Si ya tienes Chromium puedes indicar su ejecutable con `CHROMIUM_PATH`. No subas `herramientas/node_modules/`.
+
+Comprueba las tres hojas carta y el enlace HTTPS. La última orden debe terminar sin coincidencias (código 1 de grep).
+
+```sh
+pdf=assets/pdf/guia-compostaje-miltli.pdf
+pdfinfo "$pdf"
+pdfinfo -url "$pdf"
+pdffonts "$pdf"
+pdftotext "$pdf" - | grep -Ei 'localhost|Explora|Selecciona|01 / 04|septiembre|sitio web'
+```

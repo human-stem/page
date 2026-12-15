@@ -39,5 +39,12 @@ Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/fe
 
 ## Perfiles
 
-- Programa Miltli: perfil de Areli Barajas Sánchez, líder del programa, en `miltli.html` y en la parada Equipo de ambas portadas. Si el programa tiene más integrantes, añadir sus perfiles en la misma tarjeta `.perfil`.
+- Programa Miltli: perfil de Areli Barajas Sánchez, líder del programa, en `miltli.html` y en la parada Equipo de ambas portadas.
 - Proyecto Superman: falta la biografía de Jair Álvarez (ver tabla).
+
+## Programa Miltli
+
+- Confirmar con quien tenga el archivo original que está aprobado el uso del isotipo de Miltli sin fondo negro.
+- Preparar una imagen propia de Miltli para compartir (`og:image`).
+- Preparar la versión en inglés de `miltli.html`.
+- Solicitar el texto oficial al equipo del programa para sustituir los marcadores `[PENDIENTE: …]` de la ficha y las evidencias.

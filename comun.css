@@ -68,7 +68,6 @@
   --cabecera-fondo: rgb(10 20 29 / .94);
   --cabecera-texto: var(--texto-suave);
   --cabecera-menu: var(--noche);
-  --logo-filtro: brightness(0) invert(1);
 
   --serif: Spectral, Georgia, "Times New Roman", serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -97,7 +96,6 @@
   --cabecera-fondo: rgb(237 242 231 / .94);
   --cabecera-texto: var(--tinta);
   --cabecera-menu: var(--cielo-medio);
-  --logo-filtro: none;
   --visitado: #6b3f86;
   --foco: #1f4d8f;
 }
@@ -211,13 +209,11 @@ a:visited { color: var(--visitado); }
   border-bottom: 1px solid var(--filete);
 }
 .marca { display: inline-flex; align-items: center; min-height: 44px; }
+body:not([data-plano="horizonte"], [data-plano="tierra"]) .marca { background: #fff7e8; padding: 6px 12px; border-radius: var(--radio-control); }
 .marca img {
   display: block;
   width: auto;
   height: 30px;
-  /* El logotipo es azul marino: aquí va en negativo sobre la noche. */
-  filter: var(--logo-filtro);
-  opacity: .94;
 }
 
 .menu { display: flex; align-items: center; }
@@ -402,7 +398,6 @@ a:visited { color: var(--visitado); }
   body { display: block; background: #fff; color: #000; font-size: 11pt; }
   .salto, .menu, .buscador, .pie__enlaces, .capa-cielo, .capa-sierra, .capa-suelo, .capa-arbol, .tour, .solo-pantalla { display: none !important; }
   .cabecera { position: static; padding: 0 0 8pt; background: none; border-bottom: 1px solid #000; }
-  .marca img { filter: none; opacity: 1; }
   .pie { padding: 10pt 0 0; background: none; border-top: 1px solid #000; color: #000; }
   h1, h2, h3, h4, p, li, dt, dd, a, em, summary, blockquote, .rotulo, .pie a, .documento h2 { color: #000 !important; }
   section, article { break-inside: avoid-page; }
