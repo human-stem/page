@@ -4,7 +4,7 @@ Las líneas corresponden a esta rama. Responsables indicados por función; el eq
 
 | Archivo | Línea | Dato faltante | Quién debe suministrarlo |
 |---|---:|---|---|
-| `index.html` / `en/index.html` | 201 / 187 | cartel 3, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
+| `index.html` / `en/index.html` | sin publicar | `#cartel-3`, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
 | `miltli.html` | 109 | descripción del Programa Miltli validada por su equipo | Equipo del Programa Miltli |
 | `miltli.html` | 117 | significado y origen verificados del nombre Miltli | Equipo del Programa Miltli |
 | `miltli.html` | 138 | fechas de las actividades documentadas de Programa Miltli | Equipo del Programa Miltli |
@@ -50,5 +50,6 @@ Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/fe
 - [PENDIENTE: fecha y texto del primer aniversario en los dos idiomas].
 - [PENDIENTE: animación de valores y símbolos para «laica» y «apartidista»]. Evitar forzar iconos de los ODS.
 - [PENDIENTE: botón para saltar, reproducción una vez por visita y versión más corta de la entrada].
-- [PENDIENTE: validar «Transformar YA empezó con los residuos orgánicos y, desde el inicio, contempló también el plástico.» y su traducción].
-- [PENDIENTE: ilustraciones del laboratorio, taller, casas, cafeterías e invernadero en los paneles de las instalaciones].
+- Validar con el equipo de Miltli «Otros proyectos de Miltli: huertos urbanos y escolares» y «Other Miltli projects: urban and school gardens».
+- Ilustraciones pendientes de casas, cafeterías e invernadero.
+- Opción futura para cada cartel: adaptar su contenido a HTML legible, accesible y traducible tras validarlo con el equipo correspondiente.

@@ -1,8 +1,12 @@
 /* Las listas HTML conservan el proceso cuando no hay JavaScript. */
 (() => {
   'use strict';
+  const tronco = 'transformar-ya';
   const etiquetas = {
     "es": {
+      "transformar-ya": "Transformar YA",
+      "miltli": "Programa Miltli · separación de residuos",
+      "huertos": "Otros proyectos de Miltli: huertos urbanos y escolares",
       "pet": [
         "Botella de PET limpia",
         "Corte en una sola tira continua",
@@ -22,6 +26,9 @@
       ]
     },
     "en": {
+      "transformar-ya": "Transformar YA",
+      "miltli": "Programa Miltli · waste separation",
+      "huertos": "Other Miltli projects: urban and school gardens",
       "pet": [
         "Clean PET bottle",
         "Cut into one continuous strip",
@@ -45,7 +52,7 @@
     { id: 'ensamble', activo: true },
     { id: 'aniversario', activo: false, fecha: '', es: '', en: '' },
     { id: 'valores', activo: false },
-    { id: 'transformar-ya', activo: true },
+    { id: 'semilla', activo: true },
     { id: 'separacion', activo: true },
     { id: 'cierre', activo: true },
     { id: 'horizonte', activo: true }
@@ -69,7 +76,7 @@
   // Recortes del mismo archivo, en las coordenadas del original.
   function ensamblar() {
     marca.querySelectorAll('span').forEach(n => n.remove());
-    if (!movimiento.matches || elementos.ensamble.hidden || location.hash) return;
+    if (!movimiento.matches || elementos.ensamble.hidden || location.hash || location.search.includes('tour=1')) return;
     const piezas = [
       [480,0,600,113,150,0],[600,0,720,113,350,0],
       [480,113,604,383,620,65],[604,113,720,383,800,65],
@@ -108,42 +115,18 @@
     },3700);
   }
 
-  // Un dibujo por etapa. Las líneas azules siguen una única tira hasta la bobina.
-  const botella = '<path fill="#d6eff1" d="M41 14h14v11q15 10 14 19v32q-6 8-13 3q-8 6-16 0q-12 4-12-5V43q0-10 13-18Z"/><path d="M40 18h16M30 45h37M30 53h37M30 69h37"/>';
-  const corte = botella+'<path fill="#fff" d="M65 62l19-13v13Z"/><path stroke-width="5" d="M30 64h61q9 0 9-9V32h51"/>';
-  const boquilla = '<path fill="#edbd87" d="M52 33h36l13 11v8L88 63H52Z"/><path stroke="#a16c45" d="M59 26q-7-6 0-14m10 14q-7-6 0-14m10 14q-7-6 0-14"/><path fill="#abdbdf" d="M6 42h46l48 6-48 6H6"/>';
-  const jalar = boquilla+'<path d="M99 48h56M140 33h14l-5-5"/><circle cx="117" cy="38" r="9"/><circle cx="117" cy="58" r="9"/>';
-  const bobina = '<circle fill="#bcd3e0" cx="115" cy="49" r="31"/><circle cx="115" cy="49" r="24"/><circle cx="115" cy="49" r="19"/><circle fill="white" cx="115" cy="49" r="9"/><path d="M8 25h108"/>';
-  const maquina = '<g transform="translate(-9 10) scale(.7)">'+corte+'</g><g transform="translate(55 2) scale(.6)">'+jalar+'</g><g transform="translate(86 7) scale(.48)">'+bobina+'</g><path d="M10 75H153M24 76v9m112-9v9"/>';
-  const mano = '<path d="M23 83V12h114v71M16 84h128M23 24h114"/><path fill="#abdbdf" d="M70 16h22v14l-11 8-11-8Z"/><path fill="#bcd3e0" d="M69 80L53 60q-1-8 6-4l10 8V43q3-6 6 0v12-15q3-6 6 0v15-13q4-5 7 0v14-9q4-5 7 0v20l-7 13Z"/><path d="M66 72h25m-30-6h33M73 60h21"/>';
-  const cubo = '<path fill="#e9efdc" d="M33 27l8 54h78l8-54"/><ellipse cx="80" cy="27" rx="47" ry="8" fill="#fff"/><path stroke-dasharray="1 10" stroke-width="4" d="M51 78h60"/>';
-  const capas = cubo+'<path fill="#edbd87" d="M42 42l4 30h68l4-30Z"/><path fill="#85a16c" d="M44 52h72l-1 10H45Z"/>';
-  const aire = '<path stroke="#1f5f86" d="M9 16h50q14-2 7-10q-6-5-9 2M14 24h23q10 0 5 8M103 11h40q12 0 6 8"/><path d="M66 21q-12 6 27 8l-7-5m7 5-8 4"/>';
-  const hoja = '<path fill="#85a16c" d="M80 33Q55 34 54 11Q78 10 80 33Q84 7 110 8Q106 31 80 33Z"/><path d="M80 33v17"/>';
-  const suelo = hoja+'<path fill="#edbd87" d="M8 48Q82 41 152 48v35H8Z"/><path d="M80 45l-3 18 6 14m-5-20-13 9-9-1m21-3 16-7 10 5m-36 4-4 10M18 58l11 4m94 8 12-6"/>';
-  const dibujos = {
-    pet: [botella,corte,boquilla,jalar,bobina,mano],
-    organico: [
-      '<path d="M7 45l29-26 29 26m-50-6v35h42V39M30 74V53h12v21M93 34h59l-6-15H99ZM97 35v39h51V35M110 46h21q0 17-10 17t-11-17Zm21 2q13 0 0 9"/><g transform="translate(37 54) scale(.55)">'+hoja+'</g>',
-      cubo,capas,capas+'<path fill="#abdbdf" d="M80 3q-17 20 0 22Q97 23 80 3Z"/>',
-      capas+aire,capas+aire+'<path stroke-width="5" d="M119 6L87 61"/>',suelo
-    ]
-  };
-  function trazo(svg, contenido) {
-    svg.innerHTML = '<g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none">'+contenido+'</g>';
-  }
   const controles = document.querySelectorAll('.instalacion button');
   function abrir(boton, visible) {
     boton.setAttribute('aria-expanded', String(visible));
     document.getElementById(boton.getAttribute('aria-controls')).hidden = !visible;
   }
-  controles.forEach((boton,i) => {
-    trazo(boton.querySelector('svg'), i ? capas+aire : maquina);
-    boton.hidden = false;
+  controles.forEach(boton => {
+    boton.disabled = false;
     abrir(boton,false);
     boton.addEventListener('click', () => {
       const mostrar = boton.getAttribute('aria-expanded') === 'false';
       controles.forEach(b => abrir(b,b === boton && mostrar));
+      if (mostrar) document.getElementById(boton.getAttribute('aria-controls')).scrollIntoView({block:'nearest'});
     });
   });
   // El avance local controla el corte continuo, la salida de la boquilla,
@@ -152,79 +135,181 @@
     pet: [null,'path:last-child',null,'path:nth-child(4)','circle:nth-child(2),circle:nth-child(3)',null],
     organico: [null,null,null,null,'path:nth-last-child(2)',null,'path:last-child']
   };
-  const ramas = Object.keys(dibujos).map(clave => {
-    const rama = document.querySelector('.rama.'+clave);
-    const filas = Array.from(rama.querySelectorAll('li'));
+  const relato = document.querySelector('.relato');
+  const base = relato.querySelector('.base');
+  const semilla = elementos.semilla.querySelector('i');
+  const origen = relato.querySelector('.origen');
+  relato.dataset.tronco = tronco;
+  origen.textContent = etiquetas[idioma][tronco];
+  relato.querySelector('.huertos').textContent = etiquetas[idioma].huertos;
+
+  function viajero(contenedor) {
+    const nodo = document.createElement('div');
+    nodo.className = 'viajero';
+    nodo.setAttribute('aria-hidden','true');
+    nodo.hidden = true;
+    contenedor.append(nodo);
+    return nodo;
+  }
+  const botella = document.querySelector('.pet li svg').innerHTML;
+  const hoja = '<path fill="#85a16c" d="M80 75Q18 80 27 20Q82 17 80 75Q86 15 137 19Q140 78 80 75Z"/>';
+  const tira = '<path stroke-width="12" d="M48 8Q119 31 70 49T109 90"/>';
+  const hilo = '<path d="M82 0Q27 21 80 47T80 96"/>';
+  const rollo = '<circle fill="#abdbdf" cx="80" cy="48" r="44"/><circle cx="80" cy="48" r="30"/><circle cx="80" cy="48" r="16"/>';
+  const capas = '<path stroke="#a16c45" stroke-width="15" d="M33 22h94M33 74h94"/><path stroke-width="20" d="M33 48h94"/>';
+  const composta = '<path fill="#a16c45" d="M13 78L51 38L73 43L96 21L146 78Z"/>';
+  const formas = {
+    pet:[botella,botella,tira,tira,hilo,rollo,document.querySelector('.pet li:last-child svg').innerHTML],
+    organico:[hoja,hoja,hoja,capas,capas,capas,composta,composta]
+  };
+  function dibujar(nodo,forma) {
+    if (nodo.forma === forma) return;
+    nodo.forma = forma;
+    nodo.innerHTML = '<svg viewBox="0 0 160 96">'+forma+'</svg>';
+  }
+  const centro = viajero(relato.querySelector('.tronco'));
+  dibujar(centro,'<g transform="translate(-12 0) scale(.78)">'+botella+'</g><g transform="translate(60 24) scale(.62)">'+hoja+'</g>');
+  const vias = [...document.querySelectorAll('.vias path')];
+  vias.forEach(v => v.setAttribute('pathLength','1'));
+  const ramas = ['organico','pet'].map((clave,j) => {
+    const nodo = document.querySelector('.rama.'+clave);
+    const filas = [...nodo.querySelectorAll('li')];
     filas.forEach((fila,i) => {
-      fila.textContent = etiquetas[idioma][clave][i];
-      const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-      svg.setAttribute('viewBox','0 0 160 96');
-      svg.setAttribute('aria-hidden','true');
-      trazo(svg,dibujos[clave][i]);
+      fila.querySelector('span').textContent = etiquetas[idioma][clave][i];
       const selector = trazados[clave][i];
-      if (selector) svg.querySelectorAll(selector).forEach(linea => {
+      if (selector) fila.querySelector('svg').querySelectorAll(selector).forEach(linea => {
         linea.setAttribute('pathLength','1');
         linea.classList.add('trazado');
       });
-      fila.prepend(svg);
     });
-    return filas;
+    return {clave,nodo,filas,punto:viajero(nodo),via:vias[j+1]};
   });
-  const vias = document.querySelectorAll('.vias path');
-  const viajeros = Array.from(vias).map((via,i) => {
-    const punto = document.createElementNS(via.namespaceURI,'g');
-    punto.setAttribute('class','viajero');
-    const plastico = '<g transform="translate(-24 -23) scale(.5)">'+botella+'</g>';
-    const verde = '<g transform="translate(-51 -18) scale(.65)">'+hoja+'</g>';
-    punto.setAttribute('color',i===1 ? '#1f5f86' : '#355b41');
-    trazo(punto,i===1 ? plastico : i===2 ? verde :
-      '<g transform="translate(-14 0)">'+plastico+'</g><g transform="translate(14 0)">'+verde+'</g>');
-    via.parentNode.append(punto);
-    via.setAttribute('pathLength','1');
-    return punto;
-  });
-  const bifurcacion = document.querySelector('.bifurcacion');
-  const paisaje = document.querySelector('.paisaje');
-  const sueloReal = document.querySelector('.escena > .capa-suelo');
-  const limitar = x => Math.min(1, Math.max(0,x));
+  const limitar = x => Math.min(1,Math.max(0,x));
   function actualizar() {
     const animar = movimiento.matches && innerHeight >= 640 && innerWidth >= 320;
     portada.classList.toggle('narrada',animar);
-    const zona = elementos.separacion.getBoundingClientRect();
-    const avance = limitar(-zona.top / Math.max(1,zona.height-bifurcacion.offsetHeight));
-    const etapa = animar ? limitar((avance-.12)/.78) : 1;
-    if (!elementos.separacion.hidden) vias.forEach((via,i) => {
-      const distancia = i ? etapa : limitar(avance/.12);
-      via.style.strokeDashoffset = 1-distancia;
-      const punto = via.getPointAtLength(via.getTotalLength()*distancia);
-      const escalaX = 1000 / Math.max(1,bifurcacion.clientWidth);
-      const escalaY = 700 / Math.max(1,bifurcacion.clientHeight);
-      viajeros[i].setAttribute('transform','translate('+punto.x+' '+punto.y+') scale('+escalaX+' '+escalaY+')');
-      viajeros[i].style.visibility = (i ? avance>=.12 : avance<.12) ? 'visible' : 'hidden';
-    });
-    ramas.forEach(filas => {
-      const indice = Math.min(filas.length-1,Math.floor(etapa*filas.length));
-      const fraccion = limitar((etapa*filas.length-indice)*1.35);
-      filas[indice].style.setProperty('--avance',fraccion);
+    const y = Math.max(0,-relato.getBoundingClientRect().top);
+    const alto = innerHeight;
+    const pausa = relato.querySelector('.pausa');
+    const duracion = elementos.semilla.hidden ? 0 : .72*alto;
+    pausa.style.height = animar ? ((elementos.ensamble.hidden ? 0 : .6*alto)+duracion)+'px' : '';
+    const resto = pausa.offsetHeight-y;
+    elementos.separacion.classList.toggle('lejos',animar && resto>alto*.85);
+    const lema = limitar((duracion-resto)/(.22*alto));
+    const cae = limitar((duracion-resto-.24*alto)/(.32*alto));
+    const ancho = Math.min(innerWidth*.8,680);
+    const espacio = 20+lema*120;
+    const pos = Math.max(0, Math.min(resto,alto*.5+ancho*.128-90+lema*55));
+    const escala = limitar(pos/(alto*.5));
+    base.style.setProperty('--descenso',pos+'px');
+    base.style.setProperty('--marca',210+(ancho-210)*escala+'px');
+    base.style.setProperty('--espacio',12+(espacio-12)*limitar((pos-30)/100)+'px');
+    base.style.setProperty('--margen-base',Math.max(0,(innerWidth-ancho)*.5*(1-lema))+'px');
+    base.style.setProperty('--aviso',1-limitar(y/120));
+    base.style.setProperty('--lema',lema*limitar((pos-140)/55));
+    semilla.style.opacity = animar ? lema*limitar((resto+.02*alto)/(.1*alto)) : '';
+    semilla.style.transform = animar ? 'translateY('+(-60*(1-cae))+'px)' : '';
+
+    // La semilla aterriza antes de que se abra el tronco.
+    const avance = animar ? limitar((.16*alto-resto)/(.2*alto)) : 1;
+    const tallo = limitar(avance*2);
+    const division = limitar(avance*2-1);
+    vias[0].style.strokeDashoffset = 1-tallo;
+    centro.hidden = !animar || !tallo || tallo===1;
+    centro.style.top = 110*tallo+'px';
+    origen.style.visibility = tallo>.94 ? '' : 'hidden';
+    ramas.forEach(({clave,nodo,filas,punto,via}) => {
+      const rect = nodo.getBoundingClientRect();
+      const nivel = animar ? Math.min(rect.height,limitar((-resto-.04*alto)/(.34*alto))*Math.max(0,alto*.76-rect.top)) : rect.height;
+      nodo.style.setProperty('--entrada',limitar(division*3));
+      via.style.strokeDashoffset = 1-division;
+      nodo.style.setProperty('--nivel',nivel+'px');
+      nodo.querySelector('.identificador').style.visibility = division>.1 ? '' : 'hidden';
+      if (clave==='organico') nodo.style.setProperty('--llegada',limitar((nivel-nodo.querySelector('.huertos').offsetTop+25)/25));
+      let indice = 0;
+      let visible = true;
       filas.forEach((fila,i) => {
-        fila.classList.toggle('actual',i===indice);
-        fila.classList.toggle('hecho',i<=indice);
+        const local = (nivel-fila.offsetTop)/fila.offsetHeight;
+        fila.style.setProperty('--avance',limitar(local*1.6));
+        fila.classList.toggle('actual',local>=0 && local<1);
+        fila.classList.toggle('hecho',local>=0);
+        if (local>.45) indice=i+1;
+        const texto = fila.querySelector('span').getBoundingClientRect();
+        if (nivel+rect.top>texto.top-20 && nivel+rect.top<texto.bottom+20) visible=false;
       });
+      const cabecera = nodo.querySelector('.identificador');
+      if (nivel>4 && nivel<cabecera.offsetTop+cabecera.offsetHeight+18) visible=false;
+      punto.hidden = !animar || !visible || !division || nivel>=rect.height-4 ||
+        (clave==='organico' && nivel>nodo.querySelector('.huertos').offsetTop-22);
+      if (punto.hidden) return;
+      const p = via.getPointAtLength(via.getTotalLength()*division);
+      punto.style.left = (via.ownerSVGElement.getBoundingClientRect().left + p.x*via.ownerSVGElement.clientWidth/1000-rect.left)+'px';
+      punto.style.top = (division<1 ? p.y-200 : nivel)+'px';
+      dibujar(punto,formas[clave][indice]);
     });
+    elementos.cierre.classList.toggle('lejos',animar &&
+      elementos.cierre.getBoundingClientRect().top>alto*1.8);
+    relato.classList.add('lista');
     const marco = elementos.horizonte;
-    const rect = marco.getBoundingClientRect();
-    const borde = sueloReal.getBoundingClientRect().top-paisaje.getBoundingClientRect().top;
-    // Mientras la última lámina sale, la línea ya está a la altura del pasto.
-    const recorrido = Math.min(innerHeight*.55,borde*.75);
-    const apertura = animar && rect.top>1 && pasos.find(p=>p.id==='horizonte').activo ?
-      limitar(1-(rect.top-32)/recorrido) : 1;
-    const subida = -recorrido*(1-apertura);
-    marco.style.setProperty('--subida',subida+'px');
-    paisaje.style.transform = apertura===1 ? '' : 'translateY('+subida+'px)';
-    paisaje.style.clipPath = apertura===1 ? '' :
-      'inset('+borde*(1-apertura)+'px 0 '+(paisaje.offsetHeight-borde)*(1-apertura)+'px)';
-    marco.style.setProperty('--borde',borde+'px');
+    const borde = document.querySelector('.escena > .capa-suelo').getBoundingClientRect().top-marco.getBoundingClientRect().top;
+    const apertura = animar && pasos.at(-1).activo ? limitar(1-marco.getBoundingClientRect().top/alto) : 1;
+    marco.style.setProperty('--linea',borde*apertura+'px');
   }
+
+  const visor = document.querySelector('.visor');
+  const lupa = visor.querySelector('.lupa');
+  const imagen = lupa.querySelector('img');
+  let zoom = 1, regresar;
+  function ampliar(valor,x=lupa.clientWidth/2,y=lupa.clientHeight/2) {
+    const antes = imagen.getBoundingClientRect();
+    const marco = lupa.getBoundingClientRect();
+    const u = (marco.left+x-antes.left)/(antes.width || 1);
+    const v = (marco.top+y-antes.top)/(antes.height || 1);
+    zoom = Math.max(1,Math.min(8,valor));
+    imagen.style.width = Math.min(lupa.clientWidth,lupa.clientHeight*2/3)*zoom+'px';
+    visor.querySelector('output').value = Math.round(zoom*100)+'%';
+    lupa.scrollTo(u*imagen.clientWidth-x,v*imagen.clientHeight-y);
+  }
+  document.querySelectorAll('.ampliar').forEach(enlace => enlace.addEventListener('click',e => {
+    if (!visor.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    regresar = enlace;
+    imagen.alt = enlace.closest('figure').querySelector('img').alt;
+    imagen.src = enlace.href;
+    visor.showModal();
+    ampliar(1);
+    lupa.scrollTo(0,0);
+  }));
+  visor.addEventListener('close',()=>regresar.focus({preventScroll:true}));
+  visor.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>ampliar(zoom*1.4**Number(b.dataset.zoom)));
+  visor.onkeydown = e => {
+    if (['+','=','-','0'].includes(e.key)) ampliar(e.key==='0'?1:zoom*(e.key==='-'?1/1.4:1.4));
+    else if (e.key.startsWith('Arrow')) {
+      lupa.scrollBy(({ArrowLeft:-60,ArrowRight:60})[e.key]||0,({ArrowUp:-60,ArrowDown:60})[e.key]||0);
+    } else return;
+    e.preventDefault();
+  };
+  lupa.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const rect = lupa.getBoundingClientRect();
+    if (e.shiftKey) lupa.scrollBy(e.deltaX,e.deltaY);
+    else ampliar(zoom*Math.exp(-e.deltaY*.002),e.clientX-rect.left,e.clientY-rect.top);
+  },{passive:false});
+  const dedos = new Map();
+  lupa.ondragstart = ()=>false;
+  lupa.onpointerdown = e=>{ lupa.setPointerCapture(e.pointerId); dedos.set(e.pointerId,e); };
+  lupa.onlostpointercapture = e=>dedos.delete(e.pointerId);
+  lupa.onpointermove = e=>{
+    const previo = dedos.get(e.pointerId);
+    if (!previo) return;
+    dedos.set(e.pointerId,e);
+    const otro = [...dedos.values()].find(p=>p.pointerId!==e.pointerId);
+    if (!otro) return lupa.scrollBy(previo.clientX-e.clientX,previo.clientY-e.clientY);
+    const distancia = p=>Math.hypot(p.clientX-otro.clientX,p.clientY-otro.clientY);
+    const rect = lupa.getBoundingClientRect();
+    ampliar(zoom*distancia(e)/Math.max(1,distancia(previo)),(e.clientX+otro.clientX)/2-rect.left,(e.clientY+otro.clientY)/2-rect.top);
+  };
+  const paisaje = document.querySelector('.paisaje');
   function iniciar() {
     logo.style.visibility = '';
     ensamblar();
@@ -242,9 +327,6 @@
       actualizar();
     });
   },{passive:true});
-  paisaje.addEventListener('focusin', () => {
-    if (paisaje.style.clipPath) window.scrollTo({top: elementos.horizonte.offsetTop,behavior:'instant'});
-  });
   function situarAncla() {
     const id = location.hash.slice(1);
     if (id && paisaje.contains(document.getElementById(id))) {
