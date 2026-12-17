@@ -1,0 +1,121 @@
+.portada { display:block; background:white; }
+.portada .capa-cielo { display:none; }
+.paisaje {
+  display:grid;
+  grid-template: auto 1fr auto / minmax(0,1fr);
+  min-height:100svh;
+  background:linear-gradient(var(--cielo-alto),var(--cielo-medio) 44%,var(--cielo-bajo) var(--cota-suelo,75%));
+}
+.relato { text-align:center; background:white; color:var(--tinta); }
+.relato [hidden], .plantas [hidden] {display:none}
+.relato > div { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:65svh; padding:5svh 5vw; }
+.relato strong { font:400 clamp(2rem,4vw,4rem)/1.1 var(--serif); letter-spacing:-.04em; text-wrap:balance; }
+.relato p { max-width:38em; font-size:clamp(1rem,1.6vw,1.35rem); text-wrap:balance; margin:1.4em auto; }
+.ensamble { width:min(80vw,680px); position:relative; }
+.ensamble img { display:block; width:100%; height:auto; }
+.ensamble span { position:absolute; inset:0; background: center/contain no-repeat; }
+.ensamble i { position:absolute; inset:0; }
+.ensamble::after,[data-paso="transformar-ya"]::after {
+  content:""; display:block; height:3px; width:100%; background:var(--pasto-sombra);
+}
+.ensamble::after { position:absolute; top:110%; }
+.relato small {display:none}
+[data-paso="transformar-ya"] { background:linear-gradient(white,var(--cielo-medio)); }
+[data-paso="transformar-ya"]::after { width:min(680px,90vw); }
+.relato [data-paso="separacion"] { padding:0; background:linear-gradient(var(--cielo-medio),#fff 48%,#f4e6c8); }
+.bifurcacion { position:relative; display:grid; grid-template-columns:41% 41%; justify-content:space-between; width:min(100%,1080px); padding:80px 3% 30px; }
+.vias { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:var(--pasto-sombra); stroke-width:3; }
+.vias > path { vector-effect:non-scaling-stroke; }
+.pet,.vias path:nth-child(2) { --tono:#1f5f86; }
+.organico,.vias path:nth-child(3) { --tono:var(--suelo-3); }
+.vias > path:not(:first-child) { stroke:var(--tono); }
+.origen { position:absolute; top:0; left:50%; transform:translateX(-50%); background:var(--cielo-medio); padding:.4em .7em; white-space:nowrap; font:400 1.35rem var(--serif); }
+.rama { display:flex; flex-direction:column; color:var(--tono); text-align:left; }
+.rama.pet,.pet ol { flex-direction:column-reverse; }
+.rama strong { font-size:clamp(1.4rem,3vw,2.5rem); }
+.rama b,.relato small { font:500 .85rem/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+.rama b { text-align:center; }
+.rama.pet b::before { content:"↑ "; }
+.rama.organico b::before { content:"↓ "; }
+.rama ol { display:flex; flex:1; flex-direction:column; justify-content:space-evenly; list-style:none; padding:0; margin:8px 0; counter-reset:paso; }
+.pet ol { flex-direction:column-reverse; }
+.rama li { position:relative; counter-increment:paso; border-top:1px solid var(--filete); font-size:clamp(.85rem,1.35vw,1.05rem); line-height:1.25; padding:.5em 0 .5em 2em; overflow-wrap:anywhere; }
+.rama li::before { content:counter(paso,decimal-leading-zero); position:absolute; left:0; font: .85em var(--mono); }
+.rama svg { display:block; width:min(100%,130px); margin:auto; }
+.relato [data-paso="cierre"] { min-height:100svh; gap:4svh; background:linear-gradient(var(--crema),white 45%); }
+[data-paso="cierre"] strong { font-size:clamp(1.8rem,3.2vw,3.2rem); }
+.afiches,.plantas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,3vw,44px); }
+.afiches figure { margin:0; width:min(41vw,40svh,320px); }
+.afiches img { display:block; width:100%; height:auto; box-shadow:0 10px 32px #292f2a29; }
+.afiches figcaption { margin-top:18px; font-size:clamp(.9rem,1.6vw,1.1rem); }
+.afiches a { display:inline-block; padding:6px 0; }
+.plantas { align-self:center; width:min(100%,34rem); gap:12px; }
+.instalacion { color:var(--tono); }
+.instalacion button,.destino { background:#fff; border:1px solid var(--tono); border-radius:var(--radio-panel); color:inherit; padding:10px; width:100%; text-align:center; font:500 1rem/1.3 var(--sans); }
+.instalacion button { cursor:pointer; }
+.instalacion button:hover,.instalacion button[aria-expanded=true] { box-shadow:inset 0 0 0 2px var(--tono); }
+.instalacion svg { display:block; width:min(100%,140px); margin:auto; }
+.destino { margin-top:5px; font-size:.94rem; overflow-wrap:anywhere; }
+.destino a { display:block; padding:6px 0; }
+.parada--inicio {align-items:center}
+.escena--inicio .camioneta { visibility:hidden; }
+@keyframes trazar { from {transform:scaleX(0)} }
+@keyframes aviso { from {visibility:hidden} to {visibility:visible} }
+@media screen and (prefers-reduced-motion:no-preference) {
+  [data-paso="ensamble"] { position:relative; }
+  .relato [data-paso="ensamble"], .relato [data-paso="transformar-ya"] {min-height:100svh}
+  .ensamble:has(span)::after { animation:trazar 1.3s 2.4s both; }
+  .narrada small {display:block; position:absolute; bottom:8%; animation:aviso .1s 3.5s both}
+  .narrada [data-paso="separacion"] { height:480svh; justify-content:flex-start; }
+  .narrada .bifurcacion { position:sticky; top:0; height:100svh; padding-block:8svh 4svh; }
+  .narrada .vias > path {stroke-dasharray:1}
+  .narrada .rama li { padding-block:.4em; }
+  .narrada .rama svg { display:none; }
+  .narrada .rama .actual svg { display:block; width:min(100%,29svh); }
+  .narrada .rama li:not(.hecho) { clip-path:inset(50%); }
+  .narrada .actual { font-weight:600; }
+  .narrada [data-paso="horizonte"] { position:relative; background:white; }
+  .narrada .paisaje { position:relative; }
+  .narrada [data-paso="horizonte"]::before {
+    content:""; position:absolute; top:var(--borde); left:0; right:0; height:3px;
+    transform:translateY(var(--subida)); background:var(--pasto-sombra);
+  }
+  .narrada .vias .viajero { display:block; }
+}
+@media (max-width:650px) {
+  .rama li { font-size:.82rem; padding-left:1.55em; }
+  .rama b {font-size:.74rem}
+  .rama strong {font-size:1.3rem}
+  .instalacion button {font-size:.9rem; padding:6px}
+  .parada--inicio { padding-bottom:calc(var(--alto-suelo) + 15px); }
+}
+@media print {
+  .relato > div,.relato [data-paso] { min-height:0; padding:1em; }
+  .paisaje { display:block; }
+  .plantas .destino[hidden] {display:block}
+}
+
+.viajero { display:none; }
+.rama li svg { transform-origin:center; }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .narrada .actual .trazado { stroke-dasharray:1; stroke-dashoffset:calc(.9 - .9 * var(--avance)); }
+  .narrada .pet li:last-child svg path:nth-last-child(-n+2),
+  .narrada .organico li:nth-child(3) svg path:nth-last-child(-n+2) {
+    clip-path:inset(calc((1 - var(--avance)) * 80%) 0 0);
+  }
+  .narrada .organico li:nth-child(4) svg path:last-child {
+    transform:translateY(calc(12px * var(--avance)));
+  }
+}
+@media (max-height:740px) and (max-width:550px) {
+  .narrada .rama li { font-size:.78rem; padding-block:.23em; }
+  .narrada .rama .actual svg { width:min(100%,16svh); }
+}
+@media print {
+  .paisaje { clip-path:none !important; transform:none !important; }
+}
+/* Reserva el desplazamiento antes de que se ejecute el script diferido.
+   Así los carteles diferidos permanecen fuera del umbral de precarga. */
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:640px) and (min-width:320px) {
+  .js .relato [data-paso="separacion"] { min-height:480svh; }
+}

@@ -3,7 +3,7 @@
 | Plano | Página | Estilos y scripts propios |
 |---|---|---|
 | Cielo | `superman.html` | `superman.css`, `js/superman.js` |
-| Horizonte | `index.html`, `en/index.html` | `horizonte.css`, `js/horizonte.js` |
+| Horizonte | `index.html`, `en/index.html` | `horizonte.css`, `entrada.css`, `js/entrada.js`, `js/horizonte.js` |
 | Tierra | `miltli.html` | `miltli.css`, `js/miltli.js` |
 
 `comun.css` reúne las fuentes locales, los colores, la cabecera, el pie, la ruta de navegación, las capas del paisaje y los controles del recorrido. `atlas.css` contiene los estilos de las páginas de apoyo. `js/planos.js` va en el encabezado para registrar la dirección de viaje antes del pintado y habilitar el menú plegable. Los otros scripts se cargan con `defer`.
@@ -26,9 +26,33 @@ Edita `PALETA` en `herramientas/generar_escena.py` junto con sus equivalentes en
 - **Cielo.** La constelación del puño es el índice de la hoja de ruta (`#camino`), no de la página: cada estrella enlaza a una etapa de `#etapas`. Para desbloquear la fase siguiente, cambia su `<span class="carta__enlace">` por `<a class="carta__enlace" href="#fase-N">`, quita `.carta__bloqueada` y `.astro--bloqueada`, añade su `<li>` en `#etapas`, mueve `data-actual` y «Estamos aquí», y pasa su tramo de `.tramo--bloqueado` a `.tramo--nuestro` (con `pathLength="1"` y `--n`). Las coordenadas `--x` y `--y` son las del `viewBox` de 760 × 490. Una sección nueva de la página es una `.estrella` con su rótulo `.estrella__marca`, que en escritorio va al margen.
 - **Tierra.** Añade la sección con `id`, `data-depth` y `data-title`, su enlace en `.depth-stops` y la entrada correspondiente del mapa del sitio.
 
-## Poner un cartel
+## Editar Transformar YA
 
-Guarda la imagen vertical (3:4) en `assets/carteles/`. En `index.html` y `en/index.html`, busca `#cartel-1`, `#cartel-2` o `#cartel-3`. Cambia `src` (con `../` en inglés), indica sus dimensiones reales en `width` y `height`, escribe un `alt` descriptivo y sustituye la leyenda de `figcaption` en cada idioma. Actualiza `PENDIENTES.md`.
+En `js/entrada.js`, cambia `activo` a `true` o `false` en el elemento de `pasos` que corresponda. El orden de lectura está en ambas portadas. El ensamble se reproduce automáticamente y el desplazamiento controla el resto. Desactivar `horizonte` omite el efecto de apertura y conserva Inicio.
+
+Para el primer aniversario configura `fecha` en formato `AAAA-MM-DD`, completa `es` y `en` y activa el paso. Se verá a partir de esa fecha local. Para valores, añade primero el contenido de `[data-paso="valores"]` en cada HTML. Los pasos sin contenido se omiten.
+
+Edita las etapas en `etiquetas.es` y `etiquetas.en`. Cada lista sigue el orden del proceso y se corresponde con un dibujo de `dibujos`. Actualiza a la vez las listas de `.rama` en ambos HTML para que incluyan el mismo texto sin JavaScript. Conserva el orden del proceso en el código. CSS invierte la columna de PET para que avance hacia el cielo.
+
+Los carteles 1 y 2 aparecen en el cierre. Usa WebP de 640 × 960 en `assets/carteles/` para una presentación máxima de 320 × 480 y enlaza cada PDF desde `assets/pdf/`. Revisa el texto alternativo y la leyenda en cada idioma. El cartel 3 conserva su marco 3:4 en Colabora.
+
+## Copiar un perfil
+
+Incluye `perfil.css` después de los estilos de la página. Cambia el identificador en los dos atributos y adapta el nivel del encabezado. Conserva las iniciales como alternativa. Una foto presente sustituye al monograma. Descomenta únicamente los campos disponibles.
+
+```html
+<article class="perfil" aria-labelledby="perfil-persona">
+  <span class="perfil__monograma" aria-hidden="true">XX</span>
+  <!-- <img class="perfil__foto" src="assets/fotos/retrato.webp" alt="" width="128" height="160"> -->
+  <div class="perfil__texto">
+    <p class="perfil__cargo">Cargo</p>
+    <h3 class="perfil__nombre" id="perfil-persona">Nombre</h3>
+    <!-- <p>Descripción o trayectoria</p> -->
+    <!-- <ul class="perfil__temas" aria-label="Áreas de trabajo"><li>Tema</li></ul> -->
+    <!-- <blockquote>Aprendizaje</blockquote> -->
+  </div>
+</article>
+```
 
 ## Recorrido de la feria
 

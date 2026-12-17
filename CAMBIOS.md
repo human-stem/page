@@ -1,5 +1,12 @@
 # HUMAN STEM · Cambios para la feria
 
+## 17 de diciembre de 2026 · Transformar YA
+
+- La portada en español e inglés muestra el ensamble, el origen común de los programas, los procesos de PET y composta y dos carteles descargables.
+- El horizonte se abre con el desplazamiento. La planta de PET y la compostera dan acceso a sus respectivos proyectos.
+- Fundador conserva las anclas anteriores. Iñaki Moreno, Areli Barajas Sánchez y Jair Álvarez usan el mismo componente de perfil.
+- La ficha de Miltli indica las modalidades, el piloto interno y tres meses de participación acompañada.
+
 ## 15 de diciembre de 2026 · Programa Miltli y guía doméstica
 
 - La portada presenta el programa y enlaza a su ficha y a la guía de tres paradas. «Participa» se identifica con el programa.

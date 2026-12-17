@@ -9,7 +9,7 @@
     { pagina: 'superman.html', ancla: '#funcionamiento', segundos: 45, nombre: 'Simulador de la prótesis', demo: 'simulador' },
     { pagina: 'superman.html', ancla: '#entrevista', segundos: 20, nombre: 'Entrevista' },
     { pagina: 'superman.html', ancla: '#glosario', segundos: 20, nombre: 'Glosario' },
-    { pagina: 'index.html', ancla: '#equipo', segundos: 20, nombre: 'Equipo', en: ['#team', 'Team'] },
+    { pagina: 'index.html', ancla: '#equipo', segundos: 20, nombre: 'Fundador', en: ['#team', 'Founder'] },
     { pagina: 'miltli.html', ancla: '#raices', segundos: 30, nombre: 'Material previo', demo: 'capas' },
     { pagina: 'miltli.html', ancla: '#vida', segundos: 30, nombre: 'Qué se puede compostar' },
     { pagina: 'miltli.html', ancla: '#huellas', segundos: 30, nombre: 'Paso a paso', demo: 'composta' },
@@ -118,7 +118,10 @@
       }
       return false;
     }
-    if (window.humanStemHorizon) window.humanStemHorizon(ancla);
+    if (window.humanStemHorizon) {
+      window.scrollTo({top: document.querySelector('[data-paso="horizonte"]').offsetTop, behavior: 'instant'});
+      window.humanStemHorizon(ancla);
+    }
     else {
       const objetivo = document.getElementById(paso.demo === 'simulador' ? 'simulador' : ancla.slice(1));
       if (objetivo) objetivo.scrollIntoView({ block: 'start', behavior: calma.matches ? 'auto' : 'smooth' });

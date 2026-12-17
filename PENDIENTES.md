@@ -4,18 +4,12 @@ Las líneas corresponden a esta rama. Responsables indicados por función; el eq
 
 | Archivo | Línea | Dato faltante | Quién debe suministrarlo |
 |---|---:|---|---|
-| `index.html` / `en/index.html` | 109 / 95 | cartel 1, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
-| `index.html` / `en/index.html` | 131 / 117 | cartel 2, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
-| `index.html` / `en/index.html` | 144 / 130 | cartel 3, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
-| `miltli.html` | 108 | descripción del Programa Miltli validada por su equipo | Equipo del Programa Miltli |
-| `miltli.html` | 110 | lugares donde se realiza el Programa Miltli | Equipo del Programa Miltli |
-| `miltli.html` | 112 | fase actual del Programa Miltli | Equipo del Programa Miltli |
-| `miltli.html` | 114 | actividades y compromiso de participación en el Programa Miltli | Equipo del Programa Miltli |
-| `miltli.html` | 116 | significado y origen verificados del nombre Miltli | Equipo del Programa Miltli |
-| `miltli.html` | 136 | estado actual de Programa Miltli | Equipo del Programa Miltli |
-| `miltli.html` | 137 | fechas de las actividades documentadas de Programa Miltli | Equipo del Programa Miltli |
-| `superman.html` | 547 | estado actual de Proyecto Superman | Dirección del Proyecto Superman |
-| `superman.html` | 548 | fechas de las actividades documentadas de Proyecto Superman | Dirección del Proyecto Superman |
+| `index.html` / `en/index.html` | 201 / 187 | cartel 3, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
+| `miltli.html` | 109 | descripción del Programa Miltli validada por su equipo | Equipo del Programa Miltli |
+| `miltli.html` | 117 | significado y origen verificados del nombre Miltli | Equipo del Programa Miltli |
+| `miltli.html` | 138 | fechas de las actividades documentadas de Programa Miltli | Equipo del Programa Miltli |
+| `superman.html` | #evidencia-superman | estado actual de Proyecto Superman | Dirección del Proyecto Superman |
+| `superman.html` | #evidencia-superman | fechas de las actividades documentadas de Proyecto Superman | Dirección del Proyecto Superman |
 
 ## Fotografías
 
@@ -39,8 +33,8 @@ Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/fe
 
 ## Perfiles
 
-- Programa Miltli: perfil de Areli Barajas Sánchez, líder del programa, en `miltli.html` y en la parada Equipo de ambas portadas.
-- Proyecto Superman: falta la biografía de Jair Álvarez (ver tabla).
+- Programa Miltli: perfil de Areli Barajas Sánchez, líder del programa, en `miltli.html`.
+- Proyecto Superman: [PENDIENTE: descripción y aprendizaje de Jair Álvarez].
 
 ## Programa Miltli
 
@@ -48,3 +42,13 @@ Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/fe
 - Preparar una imagen propia de Miltli para compartir (`og:image`).
 - Preparar la versión en inglés de `miltli.html`.
 - Solicitar el texto oficial al equipo del programa para sustituir los marcadores `[PENDIENTE: …]` de la ficha y las evidencias.
+
+- [PENDIENTE: investigar si «Miltli» está registrado en náhuatl o es una adaptación]. Verificar la posible relación con *milli* («tierra cultivada»). Si es una adaptación, identificarla explícitamente y validarla con hablantes o con una institución como el INALI antes de publicarla.
+
+## Portada
+
+- [PENDIENTE: fecha y texto del primer aniversario en los dos idiomas].
+- [PENDIENTE: animación de valores y símbolos para «laica» y «apartidista»]. Evitar forzar iconos de los ODS.
+- [PENDIENTE: botón para saltar, reproducción una vez por visita y versión más corta de la entrada].
+- [PENDIENTE: validar «Transformar YA empezó con los residuos orgánicos y, desde el inicio, contempló también el plástico.» y su traducción].
+- [PENDIENTE: ilustraciones del laboratorio, taller, casas, cafeterías e invernadero en los paneles de las instalaciones].

@@ -90,7 +90,7 @@
 
   function medir() {
     var borde = escena.querySelector('.capa-suelo').getBoundingClientRect();
-    document.body.style.setProperty('--cota-suelo', Math.round(borde.top + window.scrollY) + 'px');
+    document.body.style.setProperty('--cota-suelo', Math.round(borde.top - document.querySelector('.paisaje').getBoundingClientRect().top) + 'px');
     diametroRueda = (ruedas[0] && ruedas[0].getBoundingClientRect().width) || 30;
     pedirCuadro();
   }
