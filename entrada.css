@@ -9,7 +9,6 @@
 .ensamble { width:min(80vw,680px); position:relative; margin:auto; }
 .ensamble img { display:block; width:100%; height:auto; }
 .ensamble span { position:absolute; inset:0; background:center/contain no-repeat; }
-.ensamble i { position:absolute; inset:0; }
 .base::after { content:""; position:absolute; bottom:0; height:3px; background:var(--pasto-sombra); inset-inline:var(--margen-base,0); }
 .relato small {display:none}
 [data-paso="semilla"] { margin:16px auto 40px; font:400 clamp(1.25rem,3vw,2rem) var(--serif); }
@@ -103,6 +102,8 @@ html:has(.visor[open]) { overflow:hidden; }
   .parada--inicio { padding-bottom:calc(var(--alto-suelo) + 32vw + 54px); }
 }
 @media print {
+  .ensamble img { visibility:visible !important; }
+  .ensamble span { display:none; }
   .paisaje { display:block; }
   .plantas .destino[hidden] {display:block}
   .viajero { display:none; }

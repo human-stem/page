@@ -78,36 +78,24 @@
     marca.querySelectorAll('span').forEach(n => n.remove());
     if (!movimiento.matches || elementos.ensamble.hidden || location.hash || location.search.includes('tour=1')) return;
     const piezas = [
-      [480,0,600,113,150,0],[600,0,720,113,350,0],
-      [480,113,604,383,620,65],[604,113,720,383,800,65],
-      [260,0,480,383,1300,0],[720,0,912,383,1300,0],
-      [0,0,260,383,1600,0],[912,0,1120,383,1600,0],
-      [1120,0,1196,223,2000,-48],[1196,0,1261,223,2080,-48],
-      [1261,0,1319,223,2160,-48],[1319,0,1494,223,2240,-48],
-      [1120,223,1198,383,2400,0],[1198,223,1272,383,2550,0],
-      [1272,223,1350,383,2700,0],[1350,223,1494,383,2850,0]
+      [480,0,600,113,150],[600,0,720,113,350],
+      [480,113,604,383,620],[604,113,720,383,800],
+      [260,0,480,383,1300],[720,0,912,383,1300],
+      [0,0,260,383,1600],[912,0,1120,383,1600],
+      [1120,0,1196,223,2000],[1196,0,1261,223,2080],
+      [1261,0,1319,223,2160],[1319,0,1494,223,2240],
+      [1120,223,1198,383,2400],[1198,223,1272,383,2550],
+      [1272,223,1350,383,2700],[1350,223,1494,383,2850]
     ];
     if (!marca.animate) return;
     logo.style.visibility = 'hidden';
-    for (const [x,y,r,b,delay,dy] of piezas) {
+    for (const [x,y,r,b,delay] of piezas) {
       const pieza = document.createElement('span');
       pieza.style.backgroundImage = 'url("' + logo.src + '")';
       pieza.style.clipPath = 'inset('+[y/383,1-r/1494,1-b/383,x/1494].map(v=>v*100+'%').join(' ')+')';
-      pieza.style.transformOrigin = (x+r)/29.88+'% '+(y+b)/7.66+'%';
       marca.append(pieza);
-      pieza.animate([
-        { transform: 'translateY('+dy+'%) scale('+(dy ? .74 : delay<1200 ? 0 : .65)+')' },
-        { transform: 'translateY(0) scale(1)' }
-      ], {duration: dy>0 ? 1000 : 760, delay, fill:'backwards', easing:'cubic-bezier(.2,.78,.22,1)'});
-      // El enfoque se consigue con una capa de vidrio que se retira.
-      // Sin soporte para backdrop-filter queda la escala del recorte.
-      if (delay===1300 || delay===1600) {
-        const cristal = document.createElement('i');
-        pieza.append(cristal);
-        cristal.animate([{backdropFilter:'blur(7px)'},{backdropFilter:'blur(0px)'}],
-          {duration:740, delay, fill:'backwards'});
-      }
-      pieza.animate([{visibility:'hidden'},{visibility:'hidden'}],delay);
+      pieza.animate([{opacity:0}, {opacity:1}],
+        {duration:260, delay, easing:'ease-out', fill:'backwards'});
     }
     setTimeout(() => {
       logo.style.visibility = '';

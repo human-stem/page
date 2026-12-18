@@ -2,6 +2,7 @@
 
 ## 17 de diciembre de 2026 · Transformar YA
 
+- Ensamble simplificado: las piezas del logotipo aparecen en su lugar con un fundido, sin escala, movimiento ni desenfoque, para apegarse al manual de identidad.
 - La portada en español e inglés muestra el ensamble, el origen común de los programas, los procesos de PET y composta y dos carteles descargables.
 - El horizonte se abre con el desplazamiento. La planta de PET y la compostera dan acceso a sus respectivos proyectos.
 - Fundador conserva las anclas anteriores. Iñaki Moreno, Areli Barajas Sánchez y Jair Álvarez usan el mismo componente de perfil.
