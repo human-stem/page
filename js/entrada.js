@@ -7,45 +7,67 @@
       "transformar-ya": "Transformar YA",
       "miltli": "Programa Miltli · separación de residuos",
       "huertos": "Otros proyectos de Miltli: huertos urbanos y escolares",
-      "pet": [
-        "Botella de PET limpia",
-        "Corte en una sola tira continua",
-        "Calor en la boquilla",
-        "Jalado de la tira por la boquilla para formar filamento",
-        "Enrollado del filamento en una bobina",
-        "Impresión 3D de la prótesis capa por capa"
+      "organicoCorto": [
+        "Separar",
+        "Preparar recipiente",
+        "Hacer capas",
+        "Humedecer",
+        "Mezclar",
+        "Agregar y cubrir",
+        "Volver al suelo"
       ],
-      "organico": [
-        "Residuos separados en casa y en cafeterías",
-        "Recipiente de plástico sin tapa con la base perforada",
-        "Secos → verdes → secos",
-        "Húmeda como esponja exprimida, sin encharcar",
-        "Mezcla al menos una vez cada 10 días para que entre aire",
-        "Agrega, mezcla y cubre los restos de cocina con secos",
-        "La composta vuelve al suelo"
-      ]
+      "petCorto": [
+        "Botella limpia",
+        "Cortar en tira",
+        "Calentar",
+        "Jalar el filamento",
+        "Enrollar",
+        "Imprimir"
+      ],
+      "grupo": "Recorrido del proceso",
+      "anterior": "Anterior",
+      "siguiente": "Siguiente",
+      "saltar": "Saltar al resumen",
+      "ver": "Ver resumen",
+      "resumen": "Resumen",
+      "reiniciar": "Volver a empezar",
+      "organico": "Orgánicos",
+      "pet": "PET",
+      "paso": "paso",
+      "de": "de"
     },
     "en": {
       "transformar-ya": "Transformar YA",
       "miltli": "Programa Miltli · waste separation",
       "huertos": "Other Miltli projects: urban and school gardens",
-      "pet": [
-        "Clean PET bottle",
-        "Cut into one continuous strip",
-        "Heat in the nozzle",
-        "Pull the strip through the nozzle to form filament",
-        "Wind the filament onto a spool",
-        "3D print the prosthesis layer by layer"
+      "organicoCorto": [
+        "Separate",
+        "Prepare the bin",
+        "Layer",
+        "Moisten",
+        "Mix",
+        "Add and cover",
+        "Back to the soil"
       ],
-      "organico": [
-        "Food scraps separated at home and in cafés",
-        "Open plastic container with holes in the base",
-        "Dry matter → greens → dry matter",
-        "Damp like a wrung-out sponge, without pooling",
-        "Mix at least once every 10 days to let air in",
-        "Add, mix and cover kitchen scraps with dry matter",
-        "Compost returns to the soil"
-      ]
+      "petCorto": [
+        "Clean bottle",
+        "Cut into a strip",
+        "Heat",
+        "Pull the filament",
+        "Wind",
+        "Print"
+      ],
+      "grupo": "Process walkthrough",
+      "anterior": "Previous",
+      "siguiente": "Next",
+      "saltar": "Skip to summary",
+      "ver": "View summary",
+      "resumen": "Summary",
+      "reiniciar": "Start again",
+      "organico": "Organics",
+      "pet": "PET",
+      "paso": "step",
+      "de": "of"
     }
   };
   const pasos = [
@@ -117,12 +139,6 @@
       if (mostrar) document.getElementById(boton.getAttribute('aria-controls')).scrollIntoView({block:'nearest'});
     });
   });
-  // El avance local controla el corte continuo, la salida de la boquilla,
-  // las vueltas de filamento, la impresión y la formación de capas.
-  const trazados = {
-    pet: [null,'path:last-child',null,'path:nth-child(4)','circle:nth-child(2),circle:nth-child(3)',null],
-    organico: [null,null,null,null,'path:nth-last-child(2)',null,'path:last-child']
-  };
   const relato = document.querySelector('.relato');
   const base = relato.querySelector('.base');
   const semilla = elementos.semilla.querySelector('i');
@@ -141,15 +157,6 @@
   }
   const botella = document.querySelector('.pet li svg').innerHTML;
   const hoja = '<path fill="#85a16c" d="M80 75Q18 80 27 20Q82 17 80 75Q86 15 137 19Q140 78 80 75Z"/>';
-  const tira = '<path stroke-width="12" d="M48 8Q119 31 70 49T109 90"/>';
-  const hilo = '<path d="M82 0Q27 21 80 47T80 96"/>';
-  const rollo = '<circle fill="#abdbdf" cx="80" cy="48" r="44"/><circle cx="80" cy="48" r="30"/><circle cx="80" cy="48" r="16"/>';
-  const capas = '<path stroke="#a16c45" stroke-width="15" d="M33 22h94M33 74h94"/><path stroke-width="20" d="M33 48h94"/>';
-  const composta = '<path fill="#a16c45" d="M13 78L51 38L73 43L96 21L146 78Z"/>';
-  const formas = {
-    pet:[botella,botella,tira,tira,hilo,rollo,document.querySelector('.pet li:last-child svg').innerHTML],
-    organico:[hoja,hoja,hoja,capas,capas,capas,composta,composta]
-  };
   function dibujar(nodo,forma) {
     if (nodo.forma === forma) return;
     nodo.forma = forma;
@@ -159,19 +166,135 @@
   dibujar(centro,'<g transform="translate(-12 0) scale(.78)">'+botella+'</g><g transform="translate(60 24) scale(.62)">'+hoja+'</g>');
   const vias = [...document.querySelectorAll('.vias path')];
   vias.forEach(v => v.setAttribute('pathLength','1'));
-  const ramas = ['organico','pet'].map((clave,j) => {
-    const nodo = document.querySelector('.rama.'+clave);
-    const filas = [...nodo.querySelectorAll('li')];
-    filas.forEach((fila,i) => {
-      fila.querySelector('span').textContent = etiquetas[idioma][clave][i];
-      const selector = trazados[clave][i];
-      if (selector) fila.querySelector('svg').querySelectorAll(selector).forEach(linea => {
-        linea.setAttribute('pathLength','1');
-        linea.classList.add('trazado');
-      });
+
+  function iniciarProceso(seccion, t) {
+    const cuadro = seccion.querySelector('.bifurcacion');
+    const huertos = cuadro.querySelector('.huertos');
+    const ramas = ['organico', 'pet'].map(clave => {
+      const nodo = cuadro.querySelector('.' + clave);
+      const lista = nodo.querySelector('ol');
+      return { clave, nodo, lista, filas: [...lista.children], via: seccion.querySelector('.vias .' + clave) };
     });
-    return {clave,nodo,filas,punto:viajero(nodo),via:vias[j+1]};
-  });
+    const secuencia = ramas.flatMap(rama => rama.filas.map((fila, i) => ({
+      rama, fila, numero: i + 1, corto: t[rama.clave + 'Corto'][i]
+    })));
+    const resumen = secuencia.length;
+    const ultimoOrganico = ramas[0].filas.at(-1);
+    let indice = 0;
+
+    const contador = document.createElement('h3');
+    contador.className = 'contador-proceso';
+    contador.tabIndex = -1;
+    const aviso = document.createElement('div');
+    aviso.className = 'solo-lector';
+    aviso.setAttribute('aria-live', 'polite');
+    aviso.setAttribute('aria-atomic', 'true');
+    const grupo = document.createElement('div');
+    grupo.className = 'controles-proceso';
+    grupo.setAttribute('role', 'group');
+    grupo.setAttribute('aria-label', t.grupo);
+
+    function boton(texto, accion) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.textContent = texto;
+      control.addEventListener('click', accion);
+      grupo.append(control);
+      return control;
+    }
+    const anterior = boton(t.anterior, () => {
+      if (indice > 0) mostrar(indice - 1, anterior);
+    });
+    const siguiente = boton('', () => mostrar(indice + 1, siguiente));
+    const saltar = boton(t.saltar, () => mostrar(resumen, saltar));
+    const reiniciar = boton(t.reiniciar, () => mostrar(0, siguiente));
+
+    saltar.className = 'saltar-resumen';
+    reiniciar.className = 'reiniciar-proceso';
+
+    // Medir las filas originales en una sola pasada, sin cambiar el paso ni el foco.
+    function medir() {
+      if (matchMedia('print').matches) return;
+      cuadro.classList.add('midiendo');
+      const extra = huertos.getBoundingClientRect().height + parseFloat(getComputedStyle(huertos).marginBottom);
+      const alturas = ramas.map(({ nodo, lista, filas }) => {
+        const cabecera = nodo.getBoundingClientRect().height - lista.getBoundingClientRect().height;
+        return cabecera + Math.max(...filas.map(fila =>
+          fila.getBoundingClientRect().height + (fila === ultimoOrganico ? extra : 0)
+        ));
+      });
+      cuadro.style.setProperty('--alto-paso', Math.ceil(Math.max(...alturas)) + 'px');
+      cuadro.classList.remove('midiendo');
+    }
+
+    function mostrar(destino, foco) {
+      const todo = destino === resumen;
+      const paso = secuencia[destino];
+      indice = destino;
+      cuadro.classList.toggle('individual', !todo);
+      for (const rama of ramas) {
+        const activa = todo || rama === paso.rama;
+        rama.nodo.hidden = !activa;
+        rama.via.classList.toggle('activa', activa);
+        for (const fila of rama.filas) fila.hidden = !todo && fila !== paso.fila;
+      }
+      huertos.hidden = !todo && paso.fila !== ultimoOrganico;
+      anterior.hidden = siguiente.hidden = saltar.hidden = todo;
+      reiniciar.hidden = !todo;
+      let mensaje = t.resumen;
+      if (todo) {
+        contador.textContent = t.resumen;
+      } else {
+        const { rama, fila, numero } = paso;
+        const nombre = t[rama.clave];
+        const posicion = `${t.paso} ${numero} ${t.de} ${rama.filas.length}`;
+        contador.textContent = nombre + ' · ' + posicion;
+        mensaje = nombre + ', ' + posicion + ': ' + fila.querySelector('span').textContent;
+        anterior.setAttribute('aria-disabled', String(indice === 0));
+        anterior.textContent = indice ? t.anterior + ': ' + secuencia[indice - 1].corto : t.anterior;
+        const proximo = secuencia[indice + 1];
+        siguiente.textContent = !proximo ? t.ver : t.siguiente + ': ' +
+          (proximo.rama === rama ? proximo.corto : proximo.rama.nodo.querySelector('strong').textContent);
+      }
+      if (!foco) return;
+      aviso.textContent = mensaje;
+      (todo ? contador : foco).focus({ preventScroll: true });
+      if (todo) contador.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      else encuadrar();
+    }
+
+    function encuadrar() {
+      const rect = cuadro.getBoundingClientRect();
+      const margen = portada.classList.contains('narrada') ? base.offsetHeight : 0;
+      const opciones = { block: 'nearest', behavior: 'instant' };
+      if (rect.top < margen || rect.bottom > innerHeight || grupo.getBoundingClientRect().bottom > innerHeight) {
+        cuadro.scrollIntoView(opciones);
+      }
+      // En ventanas bajas puede no caber el cuadro junto con el botón.
+      const foco = document.activeElement;
+      if (grupo.contains(foco)) {
+        const boton = foco.getBoundingClientRect();
+        if (boton.top < margen || boton.bottom > innerHeight) foco.scrollIntoView(opciones);
+      }
+    }
+
+    grupo.addEventListener('focusin', evento => {
+      if (indice !== resumen && !grupo.contains(evento.relatedTarget)) encuadrar();
+    });
+    medir();
+    cuadro.before(contador, aviso);
+    cuadro.after(grupo);
+    mostrar(0);
+    window.addEventListener('resize', medir);
+    document.fonts?.ready.then(medir);
+    window.HS = window.HS || {};
+    window.HS.irAPaso = (clave, numero = 1) => {
+      const destino = clave === 'resumen' ? resumen :
+        secuencia.findIndex(p => p.rama.clave === clave && p.numero === numero);
+      if (destino >= 0) mostrar(destino, siguiente);
+    };
+  }
+
   const limitar = x => Math.min(1,Math.max(0,x));
   function actualizar() {
     const animar = movimiento.matches && innerHeight >= 640 && innerWidth >= 320;
@@ -206,35 +329,7 @@
     centro.hidden = !animar || !tallo || tallo===1;
     centro.style.top = 110*tallo+'px';
     origen.style.visibility = tallo>.94 ? '' : 'hidden';
-    ramas.forEach(({clave,nodo,filas,punto,via}) => {
-      const rect = nodo.getBoundingClientRect();
-      const nivel = animar ? Math.min(rect.height,limitar((-resto-.04*alto)/(.34*alto))*Math.max(0,alto*.76-rect.top)) : rect.height;
-      nodo.style.setProperty('--entrada',limitar(division*3));
-      via.style.strokeDashoffset = 1-division;
-      nodo.style.setProperty('--nivel',nivel+'px');
-      nodo.querySelector('.identificador').style.visibility = division>.1 ? '' : 'hidden';
-      if (clave==='organico') nodo.style.setProperty('--llegada',limitar((nivel-nodo.querySelector('.huertos').offsetTop+25)/25));
-      let indice = 0;
-      let visible = true;
-      filas.forEach((fila,i) => {
-        const local = (nivel-fila.offsetTop)/fila.offsetHeight;
-        fila.style.setProperty('--avance',limitar(local*1.6));
-        fila.classList.toggle('actual',local>=0 && local<1);
-        fila.classList.toggle('hecho',local>=0);
-        if (local>.45) indice=i+1;
-        const texto = fila.querySelector('span').getBoundingClientRect();
-        if (nivel+rect.top>texto.top-20 && nivel+rect.top<texto.bottom+20) visible=false;
-      });
-      const cabecera = nodo.querySelector('.identificador');
-      if (nivel>4 && nivel<cabecera.offsetTop+cabecera.offsetHeight+18) visible=false;
-      punto.hidden = !animar || !visible || !division || nivel>=rect.height-4 ||
-        (clave==='organico' && nivel>nodo.querySelector('.huertos').offsetTop-22);
-      if (punto.hidden) return;
-      const p = via.getPointAtLength(via.getTotalLength()*division);
-      punto.style.left = (via.ownerSVGElement.getBoundingClientRect().left + p.x*via.ownerSVGElement.clientWidth/1000-rect.left)+'px';
-      punto.style.top = (division<1 ? p.y-200 : nivel)+'px';
-      dibujar(punto,formas[clave][indice]);
-    });
+    vias[1].style.strokeDashoffset = vias[2].style.strokeDashoffset = 1-division;
     elementos.cierre.classList.toggle('lejos',animar &&
       elementos.cierre.getBoundingClientRect().top>alto*1.8);
     relato.classList.add('lista');
@@ -326,4 +421,5 @@
   window.addEventListener('load',situarAncla);
   if ('ResizeObserver' in window) new ResizeObserver(actualizar).observe(paisaje);
   iniciar();
+  iniciarProceso(elementos.separacion, etiquetas[idioma]);
 })();

@@ -4,6 +4,8 @@ Las líneas corresponden a esta rama. Responsables indicados por función; el eq
 
 | Archivo | Línea | Dato faltante | Quién debe suministrarlo |
 |---|---:|---|---|
+| `index.html` / `en/index.html` | #titulo-proceso | Validar «De residuo a recurso» / «From waste to resource» | Coordinación de HUMAN STEM |
+| `js/entrada.js` | etiquetas | Validar en español e inglés las etiquetas cortas de los botones (`organicoCorto` y `petCorto`) | Equipos de Miltli y Superman |
 | `index.html` / `en/index.html` | sin publicar | `#cartel-3`, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
 | `miltli.html` | 109 | descripción del Programa Miltli validada por su equipo | Equipo del Programa Miltli |
 | `miltli.html` | 117 | significado y origen verificados del nombre Miltli | Equipo del Programa Miltli |

@@ -269,6 +269,8 @@
       return;
     }
     if ((evento.target === inicio || evento.target === entrada) && (evento.key === ' ' || evento.key === 'Enter')) return;
+    // El recorrido de la separación conserva el teclado nativo de sus botones.
+    if (evento.target.closest('[data-paso="separacion"] button')) return pausar(true);
     const escribiendo = evento.target.closest && evento.target.closest('input, textarea, select, [contenteditable]');
     const enBarra = barra.contains(evento.target);
     const accion = !escribiendo && (evento.key === 'ArrowRight' || evento.key === 'ArrowLeft' ||
