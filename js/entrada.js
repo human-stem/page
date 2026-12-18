@@ -22,7 +22,7 @@
         "Calentar",
         "Jalar el filamento",
         "Enrollar",
-        "Imprimir"
+        "Filamento listo"
       ],
       "grupo": "Recorrido del proceso",
       "anterior": "Anterior",
@@ -55,7 +55,7 @@
         "Heat",
         "Pull the filament",
         "Wind",
-        "Print"
+        "Filament ready"
       ],
       "grupo": "Process walkthrough",
       "anterior": "Previous",
@@ -173,7 +173,10 @@
     const ramas = ['organico', 'pet'].map(clave => {
       const nodo = cuadro.querySelector('.' + clave);
       const lista = nodo.querySelector('ol');
-      return { clave, nodo, lista, filas: [...lista.children], via: seccion.querySelector('.vias .' + clave) };
+      const escenario = nodo.querySelector('.escenario');
+      const pie = nodo.querySelector('.destino-proceso');
+      escenario.removeAttribute('hidden');
+      return { clave, nodo, lista, escenario, pie, filas: [...lista.children], via: seccion.querySelector('.vias .' + clave) };
     });
     const secuencia = ramas.flatMap(rama => rama.filas.map((fila, i) => ({
       rama, fila, numero: i + 1, corto: t[rama.clave + 'Corto'][i]
@@ -217,10 +220,12 @@
       if (matchMedia('print').matches) return;
       cuadro.classList.add('midiendo');
       const extra = huertos.getBoundingClientRect().height + parseFloat(getComputedStyle(huertos).marginBottom);
-      const alturas = ramas.map(({ nodo, lista, filas }) => {
-        const cabecera = nodo.getBoundingClientRect().height - lista.getBoundingClientRect().height;
+      const alturas = ramas.map(({ nodo, lista, filas, pie }) => {
+        // La altura fija incluye el identificador y el escenario.
+        const final = pie.getBoundingClientRect().height + (nodo.contains(huertos) ? extra : 0);
+        const cabecera = nodo.getBoundingClientRect().height - lista.getBoundingClientRect().height - final;
         return cabecera + Math.max(...filas.map(fila =>
-          fila.getBoundingClientRect().height + (fila === ultimoOrganico ? extra : 0)
+          fila.getBoundingClientRect().height + (fila === filas.at(-1) ? final : 0)
         ));
       });
       cuadro.style.setProperty('--alto-paso', Math.ceil(Math.max(...alturas)) + 'px');
@@ -235,6 +240,8 @@
       for (const rama of ramas) {
         const activa = todo || rama === paso.rama;
         rama.nodo.hidden = !activa;
+        rama.pie.hidden = !todo && paso.fila !== rama.filas.at(-1);
+        if (activa && !todo) rama.escenario.dataset.estado = paso.numero;
         rama.via.classList.toggle('activa', activa);
         for (const fila of rama.filas) fila.hidden = !todo && fila !== paso.fila;
       }
@@ -246,6 +253,7 @@
         contador.textContent = t.resumen;
       } else {
         const { rama, fila, numero } = paso;
+        fila.querySelector('span').dataset.numero = String(numero).padStart(2, '0');
         const nombre = t[rama.clave];
         const posicion = `${t.paso} ${numero} ${t.de} ${rama.filas.length}`;
         contador.textContent = nombre + ' · ' + posicion;

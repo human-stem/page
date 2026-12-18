@@ -38,6 +38,13 @@ Para el primer aniversario configura `fecha` en formato `AAAA-MM-DD`, completa `
 
 Edita las etapas en `etiquetas.es` y `etiquetas.en`. Cada lista sigue el orden descendente del proceso. Conserva el SVG de cada etapa y actualiza su texto en los elementos `li span` de ambas portadas para la lectura sin JavaScript.
 
+### Escenarios de separación
+
+En ambas portadas, cada rama tiene un SVG decorativo antes de la lista. Conserva los mismos identificadores y el orden de pintado en ambos idiomas. `iniciarProceso()` habilita los escenarios y `mostrar()` asigna `data-estado` según el número local del paso. Los cambios de dibujo se definen en `entrada.css`, sin transiciones. La lista con sus miniaturas funciona sin JavaScript, en el resumen y al imprimir. El destino enlazado está fuera del SVG.
+
+- Orgánicos (1–7). `org-restos` reúne `org-cascara`, `org-cascaron` y `org-cafe`. `org-recipiente` incluye `org-orificios`. Sobre él se alternan `org-capas` (con `org-hojas` y `org-verdes`), `org-mezcla` y `org-tierra` con `org-brote`. Los elementos de cada intervención son `org-gotas`, `org-pala`, `org-aire` y `org-nuevos`. Se reutilizan `org-hoja`, `org-secos` y `org-gota`.
+- PET (1–6). `pet-linea` agrupa `pet-botella`, `pet-cortador`, `pet-boquilla` con `pet-calor`, `pet-rodillos` y el material. `pet-banda` y `pet-hilo` usan la curva única `pet-tira` de longitud normalizada 1. El trazo fino `pet-filamento` empieza en 0.54, dentro de la boquilla. Al editar la curva, comprueba ese punto y las longitudes de los trazos. `pet-carrete` coloca `pet-bobina` con `pet-espiras` y permite reutilizar la bobina en la sexta miniatura. Se repiten `pet-rodillo` y `pet-vuelta`.
+
 Los carteles 1 y 2 aparecen en el cierre. Usa WebP de 640 × 960 en `assets/carteles/` para una presentación máxima de 320 × 480 y enlaza cada PDF desde `assets/pdf/`. Revisa el texto alternativo y la leyenda en cada idioma. Las imágenes `*-grande.webp` tienen 1600 px de ancho y se solicitan al abrir el visor. Admite rueda, arrastre, pellizco, teclas +, −, 0 y flechas. Esc devuelve el foco al enlace.
 
 ## Copiar un perfil

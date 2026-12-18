@@ -55,3 +55,6 @@ Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/fe
 - Validar con el equipo de Miltli «Otros proyectos de Miltli: huertos urbanos y escolares» y «Other Miltli projects: urban and school gardens».
 - Ilustraciones pendientes de casas, cafeterías e invernadero.
 - Opción futura para cada cartel: adaptar su contenido a HTML legible, accesible y traducible tras validarlo con el equipo correspondiente.
+- Validar los textos de destino de Transformar YA con ambos programas.
+  - «La composta alimenta a Programa Miltli» / «Compost feeds Programa Miltli».
+  - «El filamento alimenta a Proyecto Superman» / «Filament feeds Proyecto Superman».
