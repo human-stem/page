@@ -68,7 +68,6 @@
   --cabecera-fondo: rgb(10 20 29 / .94);
   --cabecera-texto: var(--texto-suave);
   --cabecera-menu: var(--noche);
-  --logo-filtro: brightness(0) invert(1);
 
   --serif: Spectral, Georgia, "Times New Roman", serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -97,7 +96,6 @@
   --cabecera-fondo: rgb(237 242 231 / .94);
   --cabecera-texto: var(--tinta);
   --cabecera-menu: var(--cielo-medio);
-  --logo-filtro: none;
   --visitado: #6b3f86;
   --foco: #1f4d8f;
 }
@@ -211,13 +209,11 @@ a:visited { color: var(--visitado); }
   border-bottom: 1px solid var(--filete);
 }
 .marca { display: inline-flex; align-items: center; min-height: 44px; }
+body:not([data-plano="horizonte"], [data-plano="tierra"]) .marca { background: #fff7e8; padding: 6px 12px; border-radius: var(--radio-control); }
 .marca img {
   display: block;
   width: auto;
   height: 30px;
-  /* El logotipo es azul marino: aquí va en negativo sobre la noche. */
-  filter: var(--logo-filtro);
-  opacity: .94;
 }
 
 .menu { display: flex; align-items: center; }
@@ -402,7 +398,6 @@ a:visited { color: var(--visitado); }
   body { display: block; background: #fff; color: #000; font-size: 11pt; }
   .salto, .menu, .buscador, .pie__enlaces, .capa-cielo, .capa-sierra, .capa-suelo, .capa-arbol, .tour, .solo-pantalla { display: none !important; }
   .cabecera { position: static; padding: 0 0 8pt; background: none; border-bottom: 1px solid #000; }
-  .marca img { filter: none; opacity: 1; }
   .pie { padding: 10pt 0 0; background: none; border-top: 1px solid #000; color: #000; }
   h1, h2, h3, h4, p, li, dt, dd, a, em, summary, blockquote, .rotulo, .pie a, .documento h2 { color: #000 !important; }
   section, article { break-inside: avoid-page; }
@@ -471,51 +466,24 @@ body[data-plano] { isolation: isolate; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 
-  .capa-cielo { view-transition-name: cielo; }
-  .capa-sierra { view-transition-name: sierra; }
-  .capa-suelo { view-transition-name: suelo; }
-  .escena--inicio .capa-arbol, .hero-tree { view-transition-name: arbol; }
-  .capa-contenido { view-transition-name: contenido; }
   .cabecera { view-transition-name: cabecera; }
   .pie { view-transition-name: pie; }
-  html[data-viaje]::view-transition-group(root) { z-index: -1; }
-  ::view-transition-group(cielo) { z-index: 0; }
-  ::view-transition-group(sierra) { z-index: 1; }
-  ::view-transition-group(suelo) { z-index: 2; }
-  ::view-transition-group(arbol) { z-index: 3; }
-  ::view-transition-group(contenido) { z-index: 4; }
-  ::view-transition-group(cabecera), ::view-transition-group(pie) { z-index: 5; }
-
-  ::view-transition-group(*) {
-    animation-duration: .7s;
-    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
-  }
-
-  html[data-viaje]::view-transition-old(contenido),
-  html[data-viaje]::view-transition-new(contenido) { mix-blend-mode: normal; }
-  html[data-viaje="sube"]::view-transition-old(contenido) { animation: var(--viaje) both sale-abajo; }
-  html[data-viaje="sube"]::view-transition-new(contenido) { animation: var(--viaje) both entra-arriba; }
-  html[data-viaje="baja"]::view-transition-old(contenido) { animation: var(--viaje) both sale-arriba; }
-  html[data-viaje="baja"]::view-transition-new(contenido) { animation: var(--viaje) both entra-abajo; }
-
-  html[data-viaje="sube"]::view-transition-old(sierra):only-child,
-  html[data-viaje="sube"]::view-transition-old(suelo):only-child,
-  html[data-viaje="sube"]::view-transition-old(arbol):only-child { animation: var(--viaje) both sale-abajo; }
-  html[data-viaje="baja"]::view-transition-new(sierra):only-child,
-  html[data-viaje="baja"]::view-transition-new(suelo):only-child,
-  html[data-viaje="baja"]::view-transition-new(arbol):only-child { animation: var(--viaje) both entra-abajo; }
-  html[data-viaje="baja"]::view-transition-old(arbol):only-child { animation: var(--viaje) both sale-arriba; }
-  html[data-viaje="sube"]::view-transition-new(arbol):only-child { animation: var(--viaje) both entra-arriba; }
-
-  html[data-viaje="sube"] [data-plano="cielo"] .capa-cielo::before { opacity: 0; }
-  html.estrellas-entran [data-plano="cielo"] .capa-cielo::before { animation: 1.2s ease-out aparecen-estrellas both; }
-
-  @keyframes sale-abajo { to { transform: translateY(100svh); } }
-  @keyframes entra-arriba { from { transform: translateY(-100svh); } }
-  @keyframes sale-arriba { to { transform: translateY(-100svh); } }
-  @keyframes entra-abajo { from { transform: translateY(100svh); } }
-  @keyframes aparecen-estrellas { from { opacity: 0; } to { opacity: .5; } }
+  ::view-transition-group(*) { animation-duration: .2s; }
+  ::view-transition-group(cabecera), ::view-transition-group(pie) { animation: none; }
 }
+html:has(:target) { scroll-behavior: auto; }
+.colabora {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:12px 28px; padding:28px var(--margen); text-align:center;
+  background:#edf2e7; color:#294839; font: 1rem/1.5 var(--sans);
+  position:relative; z-index:2;
+}
+.colabora p { margin:0; }
+.colabora a, .colabora a:visited {
+  background:#294839; color:white; border-radius:30px;
+  padding:12px 16px; overflow-wrap:anywhere; max-width:100%;
+}
+.tour-activado .colabora { scroll-margin-bottom:100px; }
 
 .menu__lista .tour-entrada {
   min-height: 44px;

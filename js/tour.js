@@ -3,18 +3,18 @@
   'use strict';
 
   const PASOS = [
-    { pagina: 'index.html', ancla: '#inicio', segundos: 25, nombre: 'Inicio', en: ['#home', 'Home'] },
-    { pagina: 'superman.html', ancla: '#proposito', segundos: 20, nombre: 'Proyecto Superman' },
-    { pagina: 'superman.html', ancla: '#camino', segundos: 20, nombre: 'Hoja de ruta' },
-    { pagina: 'superman.html', ancla: '#funcionamiento', segundos: 45, nombre: 'Simulador de la prótesis', demo: 'simulador' },
-    { pagina: 'superman.html', ancla: '#entrevista', segundos: 20, nombre: 'Entrevista' },
-    { pagina: 'superman.html', ancla: '#glosario', segundos: 20, nombre: 'Glosario' },
-    { pagina: 'index.html', ancla: '#equipo', segundos: 20, nombre: 'Equipo', en: ['#team', 'Team'] },
-    { pagina: 'miltli.html', ancla: '#raices', segundos: 30, nombre: 'Material previo', demo: 'capas' },
-    { pagina: 'miltli.html', ancla: '#vida', segundos: 30, nombre: 'Qué se puede compostar' },
-    { pagina: 'miltli.html', ancla: '#huellas', segundos: 30, nombre: 'Paso a paso', demo: 'composta' },
-    { pagina: 'miltli.html', ancla: '#profundidad', segundos: 30, nombre: 'Participa' },
-    { pagina: 'index.html', ancla: '#colabora', segundos: 30, nombre: 'Colabora', en: ['#collaborate', 'Collaborate'] }
+    { pagina: 'index.html', ancla: '#inicio', segundos: 25, title: 'Home', nombre: 'Inicio', en: '#home' },
+    { pagina: 'index.html', ancla: '#equipo', segundos: 20, title: 'Founder', nombre: 'Fundador', en: '#team' },
+    { pagina: 'miltli.html', ancla: '#raices', segundos: 30, title: 'Materials', nombre: 'Material previo', demo: 'capas' },
+    { pagina: 'miltli.html', ancla: '#vida', segundos: 30, title: 'What to compost', nombre: 'Qué se puede compostar' },
+    { pagina: 'miltli.html', ancla: '#huellas', segundos: 30, title: 'Step by step', nombre: 'Paso a paso', demo: 'composta' },
+    { pagina: 'miltli.html', ancla: '#profundidad', segundos: 30, title: 'Get involved', nombre: 'Participa' },
+    { pagina: 'superman.html', ancla: '#proposito', segundos: 20, title: 'Proyecto Superman', nombre: 'Proyecto Superman' },
+    { pagina: 'superman.html', ancla: '#camino', segundos: 20, title: 'Roadmap', nombre: 'Hoja de ruta' },
+    { pagina: 'superman.html', ancla: '#funcionamiento', segundos: 45, title: 'Prosthesis simulator', nombre: 'Simulador de la prótesis', demo: 'simulador' },
+    { pagina: 'superman.html', ancla: '#entrevista', segundos: 20, title: 'Interview', nombre: 'Entrevista' },
+    { pagina: 'superman.html', ancla: '#glosario', segundos: 20, title: 'Glossary', nombre: 'Glosario' },
+    { pagina: 'superman.html', ancla: '#colabora', segundos: 30, title: 'Collaborate', nombre: 'Colabora' }
   ];
 
   const LLAVE = 'human-stem.recorrido';
@@ -23,7 +23,8 @@
   const menu = document.querySelector('.menu__lista');
   if (!menu) return;
 
-  const en = document.documentElement.lang === 'en';
+  const portadaInglesa = document.documentElement.lang === 'en';
+  const en = leer()?.ingles ?? portadaInglesa;
   const palabras = en ? {
     tour: 'Tour', anterior: 'Previous stop', pausa: 'Pause tour', sigue: 'Resume tour',
     siguiente: 'Next stop', salir: 'Exit tour', progreso: 'Time at this stop'
@@ -98,8 +99,8 @@
     return {
       paso,
       url: new URL((traduccion ? 'en/' : '') + paso.pagina, base),
-      ancla: traduccion ? paso.en[0] : paso.ancla,
-      nombre: en && paso.en ? paso.en[1] : paso.nombre
+      ancla: traduccion ? paso.en : paso.ancla,
+      nombre: estado.ingles ? paso.title : paso.nombre
     };
   }
 
@@ -118,10 +119,17 @@
       }
       return false;
     }
-    if (window.humanStemHorizon) window.humanStemHorizon(ancla);
+    const llegada = location.hash === ancla;
+    if (!window.humanStemHorizon && irAPagina && location.hash !== ancla) {
+      history.replaceState(history.state, '', ancla);
+    }
+    if (window.humanStemHorizon) {
+      window.scrollTo({top: document.querySelector('[data-paso="horizonte"]').offsetTop, behavior: 'instant'});
+      window.humanStemHorizon(ancla);
+    }
     else {
       const objetivo = document.getElementById(paso.demo === 'simulador' ? 'simulador' : ancla.slice(1));
-      if (objetivo) objetivo.scrollIntoView({ block: 'start', behavior: calma.matches ? 'auto' : 'smooth' });
+      if (objetivo) objetivo.scrollIntoView({ block: 'start', behavior: calma.matches || !irAPagina || llegada ? 'instant' : 'smooth' });
     }
     return true;
   }
@@ -205,7 +213,9 @@
 
   function avanzar(delta, foco) {
     pararReloj();
-    estado.indice = (estado.indice + delta + PASOS.length) % PASOS.length;
+    const indice = estado.indice + delta;
+    if (indice >= PASOS.length) return cerrar();
+    estado.indice = Math.max(0, indice);
     estado.restante = PASOS[estado.indice].segundos * 1000;
     estado.foco = foco || '';
     if (!estado.pausado) reproducirPaso();
@@ -220,7 +230,7 @@
   function comenzar(enfocar) {
     if (estado) pararReloj();
     estado = { indice: 0, restante: PASOS[0].segundos * 1000, pausado: false, reanudarEn: 0,
-      ingles: en, foco: enfocar ? 'reproducir' : '' };
+      ingles: portadaInglesa, foco: enfocar ? 'reproducir' : '' };
     reproducirPaso();
     if (enfocar) reproducir.focus({ preventScroll: true });
   }
@@ -251,7 +261,7 @@
   salir.addEventListener('click', cerrar);
 
   document.addEventListener('keydown', function (evento) {
-    if (!estado || evento.altKey || evento.ctrlKey || evento.metaKey) return;
+    if (evento.target.closest("dialog") || !estado || evento.altKey || evento.ctrlKey || evento.metaKey) return;
     if (evento.key === 'Escape') {
       evento.preventDefault();
       evento.stopImmediatePropagation();
@@ -259,6 +269,8 @@
       return;
     }
     if ((evento.target === inicio || evento.target === entrada) && (evento.key === ' ' || evento.key === 'Enter')) return;
+    // El recorrido de la separación conserva el teclado nativo de sus botones.
+    if (evento.target.closest('[data-paso="separacion"] button')) return pausar(true);
     const escribiendo = evento.target.closest && evento.target.closest('input, textarea, select, [contenteditable]');
     const enBarra = barra.contains(evento.target);
     const accion = !escribiendo && (evento.key === 'ArrowRight' || evento.key === 'ArrowLeft' ||
