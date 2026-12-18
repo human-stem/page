@@ -232,16 +232,27 @@
       cuadro.classList.remove('midiendo');
     }
 
-    function mostrar(destino, foco) {
+    function mostrar(destino, foco, salto = false) {
       const todo = destino === resumen;
       const paso = secuencia[destino];
+      const contiguo = !salto && Math.abs(destino - indice) === 1 &&
+        paso && paso.rama === secuencia[indice]?.rama;
       indice = destino;
       cuadro.classList.toggle('individual', !todo);
       for (const rama of ramas) {
         const activa = todo || rama === paso.rama;
         rama.nodo.hidden = !activa;
         rama.pie.hidden = !todo && paso.fila !== rama.filas.at(-1);
-        if (activa && !todo) rama.escenario.dataset.estado = paso.numero;
+        if (activa && !todo) {
+          const { escenario } = rama;
+          escenario.classList.toggle('sin-transicion', !contiguo);
+          escenario.dataset.estado = paso.numero;
+          if (!contiguo) {
+            // Fijar el destino antes de volver a habilitar las transiciones CSS.
+            escenario.getBoundingClientRect();
+            requestAnimationFrame(() => escenario.classList.remove('sin-transicion'));
+          }
+        }
         rama.via.classList.toggle('activa', activa);
         for (const fila of rama.filas) fila.hidden = !todo && fila !== paso.fila;
       }
@@ -299,7 +310,7 @@
     window.HS.irAPaso = (clave, numero = 1) => {
       const destino = clave === 'resumen' ? resumen :
         secuencia.findIndex(p => p.rama.clave === clave && p.numero === numero);
-      if (destino >= 0) mostrar(destino, siguiente);
+      if (destino >= 0) mostrar(destino, siguiente, true);
     };
   }
 
