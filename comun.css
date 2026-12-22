@@ -83,7 +83,7 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --margen: clamp(18px, 5vw, 72px);
   --ancho-texto: 68ch;
-  --alto-cabecera: 60px;
+  --alto-cabecera: 118px;
   --alto-arbol: clamp(80px, 19svh, 150px);
   --x-arbol: 6px;
   --alto-sierra: clamp(44px, 9svh, 110px);
@@ -266,10 +266,10 @@ body:not([data-plano="horizonte"], [data-plano="tierra"]) .marca { background: #
 .menu__boton { display: none; }
 
 /* En pantallas angostas el menú se pliega; sin JavaScript queda desplegado. */
-@media (max-width: 760px) {
-  :root { --alto-cabecera: 56px; }
+@media (max-width: 1040px) {
+  :root { --alto-cabecera: 118px; }
   .cabecera { padding-block: 5px; }
-  .marca img { height: 26px; }
+
   .js .menu__boton {
     display: inline-flex;
     align-items: center;
@@ -579,4 +579,15 @@ html:has(:target) { scroll-behavior: auto; }
 @media (max-width: 599px) {
   .galeria-evidencia { grid-template-columns: 1fr; gap: 20px; }
   .galeria-evidencia figure { max-width: 26rem; }
+}
+
+@media screen {
+  .portada .cabecera { position:fixed; inset:0 0 auto; }
+  .cabecera .marca img { width:200px; height:auto; }
+  .cabecera { padding-inline:max(33px,var(--margen)); column-gap:33px; }
+}
+@media screen and (max-width:479px) {
+  :root { --alto-cabecera:72px; }
+  .cabecera .marca img { width:auto; height:44px; }
+  .cabecera { padding-inline:var(--margen); column-gap:12px; }
 }
