@@ -46,7 +46,23 @@ Edita `PALETA` en `herramientas/generar_escena.py` junto con sus equivalentes en
 
 ## Editar la portada
 
-El ensamble del logotipo se reproduce una vez por sesión. Después aparecen el horizonte, Transformar YA, la separación, los carteles y el pie. Mantén el orden de las dos portadas sincronizado. El aniversario requiere `fecha`, `hasta`, `es` y `en` en `js/entrada.js`. Actívalo cuando estén confirmados los textos y el intervalo local inclusivo en formato AAAA-MM-DD.
+La portada abre directamente en Inicio. Cada pulsación de **Iniciar recorrido** o **Start tour** reproduce la película desde el principio. La posición no se guarda al recargar. Las 22 escenas de `js/pelicula.js` suman 69 segundos.
+
+| Escena | Duración |
+| --- | --- |
+| Ensamble de HUMAN STEM | 4 s |
+| Apertura de la línea del horizonte | 4 s |
+| Semilla, Transformar YA y bifurcación | 5 s |
+| Diez pasos de PET | 26 s |
+| Siete pasos de orgánicos | 18 s |
+| Carteles de los dos proyectos | 8 s |
+| Inicio con el laboratorio y el huerto | 4 s |
+
+El espacio pausa y reanuda. Las flechas izquierda y derecha cambian de escena. Esc sale y devuelve el foco al botón en Inicio. Al interactuar con la página, la película espera a que la persona la reanude. Con movimiento reducido, cada escena queda fija hasta que la persona avanza o retrocede. Si se activa esta preferencia durante la película, se conserva la escena actual.
+
+Con el servidor local en marcha, ejecuta `node herramientas/probar-pelicula.js`. Para guardar capturas añade la URL del servidor y el directorio de salida como argumentos.
+
+Mantén el orden de las dos portadas sincronizado. El aniversario requiere `fecha`, `hasta`, `es` y `en` en `js/entrada.js`. Actívalo cuando estén confirmados los textos y el intervalo local inclusivo en formato AAAA-MM-DD.
 
 ### Escenarios de separación
 
@@ -77,7 +93,7 @@ Incluye `perfil.css` después de los estilos de la página. Cambia el identifica
 
 ## Recorrido de la feria
 
-`PASOS` al inicio de `js/tour.js` define el orden, la página, el ancla y la duración en segundos. Para la portada inglesa, `en` contiene el ancla traducida y `title` identifica cada paso en inglés. Los tres pasos demostrativos llaman a `window.humanStemDemo` desde el guion de su página. El botón **Iniciar recorrido**, el menú **Recorrido** y el marcador `?tour=1` activan el mismo recorrido. La demostración de PET (36 segundos) y Fundador preceden a las cuatro paradas de Miltli y las cinco de Superman. El recorrido termina en Colabora en el pie de Superman. Las páginas de los proyectos siguen en español.
+`PASOS` al inicio de `js/tour.js` define el orden, la página, el ancla y la duración en segundos. Para la portada inglesa, `en` contiene el ancla traducida y `title` identifica cada paso en inglés. Los tres pasos demostrativos llaman a `window.humanStemDemo` desde el guion de su página. El menú **Recorrido completo** o **Full tour** y el marcador `?tour=1` abren las doce paradas sin película. Duran 5 min 31 s y se detienen al terminar. Iniciar cualquiera de los dos recorridos cierra el otro. La demostración de PET (36 segundos) y Fundador preceden a las cuatro paradas de Miltli y las cinco de Superman. El recorrido termina en Colabora en el pie de Superman. Las páginas de los proyectos siguen en español.
 
 ## Verificación y mantenimiento
 

@@ -55,7 +55,6 @@ Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/fe
 
 - [PENDIENTE: fecha y texto del primer aniversario en los dos idiomas].
 - [PENDIENTE: animación de valores y símbolos para «laica» y «apartidista»]. Evitar forzar iconos de los ODS.
-- [PENDIENTE: botón para saltar, reproducción una vez por visita y versión más corta de la entrada].
 - Validar con el equipo de Miltli «Otros proyectos de Miltli: huertos urbanos y escolares» y «Other Miltli projects: urban and school gardens».
 - Ilustraciones pendientes de casas, cafeterías e invernadero.
 - Opción futura para cada cartel: adaptar su contenido a HTML legible, accesible y traducible tras validarlo con el equipo correspondiente.
@@ -69,5 +68,12 @@ Validar descripción, origen del nombre y fechas de las evidencias antes de publ
 ## Aniversario
 Confirmar el día inicial y los textos en español e inglés. El aviso permanece desactivado.
 
-## Versión 1.1
+## Próximas versiones
+
 Talleres y videos, línea del tiempo del equipo, animación de valores, revisión de Orgánicos y PET, versiones en inglés de Miltli y Superman, separación de textos por idioma, tipografías del manual, control de bots, conexión con la app de Miltli y dominio propio. Mantener fuera de publicación las fotos sin consentimiento.
+
+### Inspiración, sin prioridad
+
+- Explorar un corte por coincidencia de formas inspirado en el hueso de *2001: Odisea del espacio*. La semilla no convence como equivalente porque el hueso se lanza y gira hacia arriba. Falta encontrar el objeto adecuado.
+- Mostrar los orgánicos convertidos en jardines polinizadores que también aporten alimento, una vez validado con el equipo de Miltli.
+- Abrir un tercer camino para objetos electrónicos reciclados.

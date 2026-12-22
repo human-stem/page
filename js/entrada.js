@@ -97,10 +97,8 @@
   const logo = marca.querySelector('img');
 
   // Recortes del mismo archivo, en las coordenadas del original.
-  const apertura = document.querySelector('.apertura');
   window.HS = window.HS || {};
-  window.HS.ensamblar = async function () {
-    if (!movimiento.matches || elementos.ensamble.hidden || !marca.animate || !apertura.showModal) return;
+  window.HS.ensamblar = function () {
     const piezas = [
       [480,0,600,113,150],[600,0,720,113,350],
       [480,113,604,383,620],[604,113,720,383,800],
@@ -111,24 +109,27 @@
       [1120,223,1198,383,2400],[1198,223,1272,383,2550],
       [1272,223,1350,383,2700],[1350,223,1494,383,2850]
     ];
-    apertura.showModal();
+    const fundidos = [];
     logo.style.visibility = 'hidden';
     for (const [x,y,r,b,delay] of piezas) {
       const pieza = document.createElement('span');
       pieza.style.backgroundImage = 'url("' + logo.src + '")';
       pieza.style.clipPath = 'inset('+[y/383,1-r/1494,1-b/383,x/1494].map(v=>v*100+'%').join(' ')+')';
       marca.append(pieza);
-      pieza.animate([{opacity:0}, {opacity:1}],
-        {duration:260, delay, easing:'ease-out', fill:'backwards'});
+      const fundido = pieza.animate([{opacity:0}, {opacity:1}],
+        {duration:260, delay, easing:'ease-out', fill:'both'});
+      fundido.pause();
+      fundidos.push(fundido);
     }
-    const terminar = () => apertura.close();
-    const temporizador = setTimeout(terminar, 3700);
-    movimiento.addEventListener('change', terminar);
-    await new Promise(resolve => apertura.addEventListener('close', resolve, { once:true }));
-    clearTimeout(temporizador);
-    movimiento.removeEventListener('change', terminar);
-    logo.style.visibility = '';
-    marca.querySelectorAll('span').forEach(n => n.remove());
+    return {
+      situar(ms) {
+        for (const fundido of fundidos) fundido.currentTime = ms;
+      },
+      limpiar() {
+        logo.style.visibility = '';
+        marca.querySelectorAll('span').forEach(n => n.remove());
+      }
+    };
   };
 
   const controles = document.querySelectorAll('.instalacion button');
@@ -146,7 +147,6 @@
     });
   });
   const relato = document.querySelector('.relato');
-  const base = document.querySelector('.base');
   const cabecera = document.querySelector('.cabecera');
   const origen = relato.querySelector('.origen');
   relato.dataset.tronco = tronco;
@@ -342,7 +342,6 @@
     const marco = elementos.horizonte;
     const arriba = marco.getBoundingClientRect().top;
     const abrir = animar ? limitar(1-arriba/alto) : 1;
-    base.style.setProperty('--margen-base', Math.max(0,(innerWidth-Math.min(innerWidth*.8,680))*.5*(1-abrir))+'px');
     const avance = animar ? limitar((alto-elementos.separacion.getBoundingClientRect().top)/200) : 1;
     const tallo = limitar(avance*2);
     const division = limitar(avance*2-1);
