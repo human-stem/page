@@ -72,7 +72,7 @@
   };
   const pasos = [
     { id: 'ensamble', activo: true },
-    { id: 'aniversario', activo: false, fecha: '', es: '', en: '' },
+    { id: 'aniversario', activo: false, fecha: '', hasta: '2027-01-31', es: '', en: '' },
     { id: 'valores', activo: false },
     { id: 'horizonte', activo: true },
     { id: 'separacion', activo: true },
@@ -83,7 +83,8 @@
   for (const paso of pasos) {
     const nodo = document.querySelector('[data-paso="' + paso.id + '"]');
     elementos[paso.id] = nodo;
-    if (paso.id === 'aniversario' && paso.fecha && paso.fecha <= new Date().toLocaleDateString('sv-SE')) {
+    const hoy = new Date().toLocaleDateString('sv-SE');
+    if (paso.id === 'aniversario' && paso.activo && paso.fecha && paso.fecha <= hoy && hoy <= paso.hasta) {
       nodo.textContent = paso[idioma];
     }
     // Inicio siempre es navegable, incluso con la apertura desactivada.

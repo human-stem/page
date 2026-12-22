@@ -382,3 +382,9 @@ html:has(.visor[open]) { overflow:hidden; }
   .base::after { bottom:calc(50% - min(11.7vw,99px)); }
   .base small { top:80%; }
 }
+
+[data-paso="aniversario"] { position:absolute; top:calc(100% + 12px); width:100%; color:var(--institucional-medio); white-space:nowrap; }
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:640px) {
+  [data-paso="aniversario"] { top:calc(50% + min(11.7vw,99px) + 12px); transition:opacity .5s; }
+  .ensamblando [data-paso="aniversario"] { opacity:0; }
+}
