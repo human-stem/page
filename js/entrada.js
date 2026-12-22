@@ -74,10 +74,9 @@
     { id: 'ensamble', activo: true },
     { id: 'aniversario', activo: false, fecha: '', es: '', en: '' },
     { id: 'valores', activo: false },
-    { id: 'semilla', activo: true },
+    { id: 'horizonte', activo: true },
     { id: 'separacion', activo: true },
-    { id: 'cierre', activo: true },
-    { id: 'horizonte', activo: true }
+    { id: 'cierre', activo: true }
   ];
   const idioma = document.documentElement.lang === 'en' ? 'en' : 'es';
   const elementos = {};
@@ -140,8 +139,8 @@
     });
   });
   const relato = document.querySelector('.relato');
-  const base = relato.querySelector('.base');
-  const semilla = elementos.semilla.querySelector('i');
+  const base = document.querySelector('.base');
+  const cabecera = document.querySelector('.cabecera');
   const origen = relato.querySelector('.origen');
   relato.dataset.tronco = tronco;
   origen.textContent = etiquetas[idioma][tronco];
@@ -284,7 +283,7 @@
 
     function encuadrar() {
       const rect = cuadro.getBoundingClientRect();
-      const margen = portada.classList.contains('narrada') ? base.offsetHeight : 0;
+      const margen = cabecera.offsetHeight;
       const opciones = { block: 'nearest', behavior: 'instant' };
       if (rect.top < margen || rect.bottom > innerHeight || grupo.getBoundingClientRect().bottom > innerHeight) {
         cuadro.scrollIntoView(opciones);
@@ -318,30 +317,12 @@
   function actualizar() {
     const animar = movimiento.matches && innerHeight >= 640 && innerWidth >= 320;
     portada.classList.toggle('narrada',animar);
-    const y = Math.max(0,-relato.getBoundingClientRect().top);
     const alto = innerHeight;
-    const pausa = relato.querySelector('.pausa');
-    const duracion = elementos.semilla.hidden ? 0 : .72*alto;
-    pausa.style.height = animar ? ((elementos.ensamble.hidden ? 0 : .6*alto)+duracion)+'px' : '';
-    const resto = pausa.offsetHeight-y;
-    elementos.separacion.classList.toggle('lejos',animar && resto>alto*.85);
-    const lema = limitar((duracion-resto)/(.22*alto));
-    const cae = limitar((duracion-resto-.24*alto)/(.32*alto));
-    const ancho = Math.min(innerWidth*.8,680);
-    const espacio = 20+lema*120;
-    const pos = Math.max(0, Math.min(resto,alto*.5+ancho*.128-90+lema*55));
-    const escala = limitar(pos/(alto*.5));
-    base.style.setProperty('--descenso',pos+'px');
-    base.style.setProperty('--marca',210+(ancho-210)*escala+'px');
-    base.style.setProperty('--espacio',12+(espacio-12)*limitar((pos-30)/100)+'px');
-    base.style.setProperty('--margen-base',Math.max(0,(innerWidth-ancho)*.5*(1-lema))+'px');
-    base.style.setProperty('--aviso',1-limitar(y/120));
-    base.style.setProperty('--lema',lema*limitar((pos-140)/55));
-    semilla.style.opacity = animar ? lema*limitar((resto+.02*alto)/(.1*alto)) : '';
-    semilla.style.transform = animar ? 'translateY('+(-60*(1-cae))+'px)' : '';
-
-    // La semilla aterriza antes de que se abra el tronco.
-    const avance = animar ? limitar((.16*alto-resto)/(.2*alto)) : 1;
+    const marco = elementos.horizonte;
+    const arriba = marco.getBoundingClientRect().top;
+    const abrir = animar ? limitar(1-arriba/alto) : 1;
+    base.style.setProperty('--margen-base', Math.max(0,(innerWidth-Math.min(innerWidth*.8,680))*.5*(1-abrir))+'px');
+    const avance = animar ? limitar((alto-elementos.separacion.getBoundingClientRect().top)/200) : 1;
     const tallo = limitar(avance*2);
     const division = limitar(avance*2-1);
     vias[0].style.strokeDashoffset = 1-tallo;
@@ -352,9 +333,8 @@
     elementos.cierre.classList.toggle('lejos',animar &&
       elementos.cierre.getBoundingClientRect().top>alto*1.8);
     relato.classList.add('lista');
-    const marco = elementos.horizonte;
     const borde = document.querySelector('.escena > .capa-suelo').getBoundingClientRect().top-marco.getBoundingClientRect().top;
-    const apertura = animar && pasos.at(-1).activo ? limitar(1-marco.getBoundingClientRect().top/alto) : 1;
+    const apertura = abrir;
     marco.style.setProperty('--linea',borde*apertura+'px');
   }
 
@@ -432,7 +412,7 @@
   function situarAncla() {
     const id = location.hash.slice(1);
     if (id && paisaje.contains(document.getElementById(id))) {
-      window.scrollTo({top:elementos.horizonte.offsetTop, behavior:'instant'});
+      window.scrollTo({top:elementos.horizonte.getBoundingClientRect().top + scrollY, behavior:'instant'});
       actualizar();
     }
   }

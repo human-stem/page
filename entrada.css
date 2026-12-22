@@ -1,7 +1,8 @@
 .portada { display:block; background:white; }
 .portada .capa-cielo, .portada [hidden] { display:none; }
 .paisaje {
-  display:grid; grid-template:auto 1fr / minmax(0,1fr); min-height:100svh;
+  padding-top:var(--alto-cabecera); text-align:start;
+  display:grid; grid-template:1fr / minmax(0,1fr); min-height:100svh;
 
 }
 .relato { --ancho:min(96%,1000px); text-align:center; background:white; color:var(--tinta); }
@@ -10,9 +11,6 @@
 .ensamble img { display:block; width:100%; height:auto; }
 .ensamble span { position:absolute; inset:0; background:center/contain no-repeat; }
 .base::after { content:""; position:absolute; bottom:0; height:3px; background:var(--pasto-sombra); inset-inline:var(--margen-base,0); }
-.relato small {display:none}
-[data-paso="semilla"] { margin:16px auto 40px; font:400 clamp(1.25rem,3vw,2rem) var(--serif); }
-[data-paso="semilla"] i { position:absolute; bottom:-5px; left:calc(50% - 7px); width:14px; height:19px; background:#986034; border-radius:80% 10% 80% 40%; z-index:1; }
 [data-paso="separacion"] { background:linear-gradient(white,var(--cielo-medio) 45%,var(--crema)); }
 .tronco,.bifurcacion,.afiches,.union { position:relative; width:var(--ancho); margin:auto; }
 .tronco { height:200px; }
@@ -301,11 +299,7 @@ html:has(.visor[open]) { overflow:hidden; }
 @keyframes trazar { from {transform:scaleX(0)} }
 @keyframes aviso { from {visibility:hidden} to {visibility:visible} }
 @media screen and (prefers-reduced-motion:no-preference) {
-  .narrada .base { pointer-events:none; position:sticky; top:0; height:110px; padding:0; transform:translateY(var(--descenso)); }
-  .narrada .ensamble { width:var(--marca); }
   .narrada .base:has(.ensamble span)::after { animation:trazar 1.3s 2.4s both; }
-  .narrada [data-paso="semilla"] { margin:0; }
-  .narrada small { display:block; position:absolute; top:calc(100% + 24svh); width:100%; opacity:var(--aviso); animation:aviso .1s 3.5s both; }
 
   .narrada .vias > path { stroke-dasharray:1; }
 }
@@ -319,14 +313,12 @@ html:has(.visor[open]) { overflow:hidden; }
 @media print {
   .ensamble img { visibility:visible !important; }
   .ensamble span { display:none; }
-  .paisaje { display:block; }
+  .paisaje {
+  padding-top:var(--alto-cabecera); text-align:start; display:block; }
   .plantas .destino[hidden] {display:block}
   .viajero { display:none; }
 }
-.narrada [data-paso="ensamble"] { position:absolute; bottom:var(--espacio); width:100%; }
-.narrada [data-paso="semilla"] strong { opacity:var(--lema); position:absolute; bottom:76px; left:0; width:100%; }
 
-.narrada .base::before { content:""; position:absolute; bottom:100%; height:100vh; width:100%; left:0; background:white; }
 
 .narrada .pausa { pointer-events:none; }
 
@@ -355,7 +347,6 @@ html:has(.visor[open]) { overflow:hidden; }
   .parada--inicio { padding-bottom:calc(var(--alto-suelo) + 200px); }
 }
 @media screen and (prefers-reduced-motion:no-preference) and (min-height:640px) and (min-width:320px) {
-  .js .relato:not(.lista) .pausa { height:132svh; }
   .js .relato:not(.lista) .afiches img { display:none; }
 }
 
@@ -374,4 +365,20 @@ html:has(.visor[open]) { overflow:hidden; }
 @media print {
   .narrada .lejos figure img { display:block; }
   .narrada .lejos figure::after { display:none; }
+}
+
+.apertura { text-align:center; background:white; color:var(--tinta); }
+.base { padding:var(--alto-cabecera) 0 0; }
+.ensamble { padding:0; margin-block:0 min(13vw,110px); }
+.base small { position:absolute; top:calc(100% + 12svh); left:0; width:100%; }
+@media screen {
+  .apertura { min-height:100svh; display:grid; align-items:center; grid-template-rows:100svh; }
+  .base { padding:0; }
+  .ensamble { margin:0 auto min(13vw,110px); }
+}
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:640px) {
+  .apertura { min-height:155svh; display:block; }
+  .base { position:sticky; top:0; height:100svh; display:grid; align-content:center; }
+  .base::after { bottom:calc(50% - min(11.7vw,99px)); }
+  .base small { top:80%; }
 }
