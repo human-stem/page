@@ -16,6 +16,24 @@ python3 -m http.server 8123 --bind 127.0.0.1
 
 El sitio usa HTML, CSS y JavaScript sin dependencias de ejecución ni compilación. Los enlaces, el mapa del sitio y el contenido esencial funcionan sin JavaScript. Las transiciones entre páginas requieren HTTP y un navegador con View Transitions. La preferencia de movimiento reducido usa navegación y desplazamiento inmediatos.
 
+## Color institucional
+
+El manual de identidad da varios valores para un mismo color y no coinciden. El sitio usa esta regla: **manda el hexadecimal que acompaña a la tinta RGB**. Los valores rotulados «Web» son esos mismos colores redondeados a la antigua paleta de 216 colores y no se usan.
+
+| Color | Se usa | «Web» del manual, descartado |
+|---|---|---|
+| Azul oscuro | `#191b36` | `#003333` (resulta verde azulado) |
+| Azul medio | `#385688` | `#336699` |
+| Verde | `#81bb41` | `#99cc33` |
+| Cian | `#3fbfe9` | `#33ccff` |
+| Naranja | `#ea802e` | `#ff9933` |
+| Rojo | `#e94e70` | `#ff6666` (el manual repite este valor en su RGB, 255-102-102) |
+
+- El logotipo no se recolorea. Su SVG tiene valores propios y el manual prohíbe modificarlos.
+- El paisaje se obtiene de esos seis colores. Los claros son tintas sobre blanco, como las escalas de 0 a 100 % del manual. Los oscuros son mezclas con el azul oscuro. La tierra es naranja con azul oscuro. La fórmula de cada tono está junto a su variable en `comun.css`.
+- Verde, cian, naranja y rojo no alcanzan contraste para texto sobre blanco. Para texto y botones usa los dos azules.
+- La noche de Superman y el subsuelo de Miltli conservan su paleta.
+
 ## Paisaje
 
 Edita `PALETA` en `herramientas/generar_escena.py` junto con sus equivalentes en `comun.css`. Ejecuta `python3 herramientas/generar_escena.py` para regenerar `assets/escena/`. El resultado es determinista. El árbol mide 380 × 1000 unidades y su línea de suelo pasa por y = 342. Las capas compartidas mantienen el mismo tamaño al cambiar de plano. Solo cambia su posición.

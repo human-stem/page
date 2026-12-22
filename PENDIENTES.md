@@ -47,6 +47,10 @@ Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/fe
 
 - [PENDIENTE: investigar si «Miltli» está registrado en náhuatl o es una adaptación]. Verificar la posible relación con *milli* («tierra cultivada»). Si es una adaptación, identificarla explícitamente y validarla con hablantes o con una institución como el INALI antes de publicarla.
 
+## Identidad
+
+- Confirmar con la autoría del manual los valores RGB elegidos en `LEEME.md` y cuál es el archivo oficial del logotipo: los colores de `assets/human-stem-logo.svg` (`#03123A`, `#3F6C98`…) no coinciden con ninguno de los del manual.
+
 ## Portada
 
 - [PENDIENTE: fecha y texto del primer aniversario en los dos idiomas].

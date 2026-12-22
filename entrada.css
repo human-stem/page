@@ -16,12 +16,12 @@
 [data-paso="separacion"] { background:linear-gradient(white,var(--cielo-medio) 45%,var(--crema)); }
 .tronco,.bifurcacion,.afiches,.union { position:relative; width:var(--ancho); margin:auto; }
 .tronco { height:200px; }
-[data-tronco="miltli"] .tronco { background:linear-gradient(90deg,#e3eed9 0 60%,transparent 60%); border-radius:24px 0 0; }
+[data-tronco="miltli"] .tronco { background:linear-gradient(90deg,#ebf4e1 0 60%,transparent 60%); border-radius:24px 0 0; }
 .vias { position:absolute; inset:0; width:100%; height:100%; fill:none; }
 .vias > path { stroke:var(--tono,var(--pasto-sombra)); stroke-width:3; vector-effect:non-scaling-stroke; }
-.origen { display:inline-block; position:relative; top:42px; max-width:90%; padding:5px 12px; background:#fff; border:1px solid #b3c8aa; border-radius:22px; font:600 1.06rem var(--serif); }
-.pet { --tono:#20597b; --papel:#e4f2f7; }
-.organico { --tono:#345739; --papel:#e3eed9; }
+.origen { display:inline-block; position:relative; top:42px; max-width:90%; padding:5px 12px; background:#fff; border:1px solid #afbbcf; border-radius:22px; font:600 1.06rem var(--serif); }
+.pet { --tono:#385688; --papel:#e8f7fc; }
+.organico { --tono:#41583a; --papel:#ebf4e1; }
 .bifurcacion,.afiches,.plantas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 .rama,.afiches figure { margin:0 2%; background:var(--papel); color:var(--tono); }
 .rama { display:flex; flex-direction:column; position:relative; border-radius:24px 24px 0 0; }
@@ -46,7 +46,7 @@
   --ilu-cafe:#a16c45;
   --ilu-agua:#abdbdf;
   --ilu-botella:#d6eff1;
-  --ilu-filamento:#bcd3e0;
+  --ilu-filamento:#cdeef9;
   --ilu-recipiente:#e9efdc;
   --ilu-claro:#fff;
   --ilu-tierra:#65422e;
@@ -268,8 +268,8 @@
 .viajero svg { width:100%; }
 [data-paso="cierre"] { background:linear-gradient(var(--crema),var(--cielo-alto)); }
 .union { height:96px; display:grid; place-items:center; background:linear-gradient(var(--pasto-sombra),var(--pasto-sombra)) center/50% 3px no-repeat; }
-.union::before { left:25%; --tono:#345739; }
-.union::after { left:75%; --tono:#20597b; }
+.union::before { left:25%; --tono:#41583a; }
+.union::after { left:75%; --tono:#385688; }
 .union img { width:min(42vw,200px); height:auto; padding:10px 16px; background:white; border-radius:40px; }
 .afiches figure { padding:20px 4%; border-radius:20px; position:relative; }
 .afiches figure::before { top:100%; bottom:-26px; }
@@ -280,10 +280,10 @@
 .afiches a:hover { text-decoration:underline; }
 .afiches [download] { font-size:.85rem; }
 [data-paso="cierre"] { padding-bottom:26px; border-bottom:4px solid var(--pasto-sombra); }
-.visor { padding:0; width:96vw; height:94dvh; background:#172d25; color:white; border:0; border-radius:16px; }
-.visor::backdrop { background:#102820ce; }
+.visor { padding:0; width:96vw; height:94dvh; background:#191b36; color:white; border:0; border-radius:16px; }
+.visor::backdrop { background:#191b36ce; }
 .visor form { display:flex; justify-content:center; align-items:center; gap:10px; height:60px; }
-.visor button { min-width:44px; height:44px; border-radius:24px; cursor:pointer; background:white; color:#294839; border:0; padding:0 12px; }
+.visor button { min-width:44px; height:44px; border-radius:24px; cursor:pointer; background:white; color:#191b36; border:0; padding:0 12px; }
 .lupa { height:calc(100% - 60px); overflow:auto; overscroll-behavior:contain; touch-action:none; }
 .lupa img { display:block; margin:auto; max-width:none; height:auto; }
 html:has(.visor[open]) { overflow:hidden; }
@@ -330,7 +330,7 @@ html:has(.visor[open]) { overflow:hidden; }
 
 .narrada .pausa { pointer-events:none; }
 
-.narrada .tronco .viajero { color:#294839; --tono:#4c7149; }
+.narrada .tronco .viajero { color:#191b36; --tono:#52733c; }
 .viajero svg { fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
 .narrada .tronco .viajero svg { width:100%; }
 [data-paso="horizonte"] { position:relative; }

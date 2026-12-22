@@ -1,5 +1,10 @@
 # HUMAN STEM · Cambios para la feria
 
+## 21 de diciembre de 2026 · Horizonte con colores institucionales
+
+- Cielo, sierra, pasto, tierra, instalaciones, botones y pie se derivan de los seis colores del manual de identidad. `LEEME.md` explica qué valor se usa cuando el manual se contradice.
+- La portada, su versión en inglés y la superficie de Miltli comparten la paleta. Los logotipos no cambian.
+
 ## 17 de diciembre de 2026 · Transformar YA
 
 - Ensamble simplificado: las piezas del logotipo aparecen en su lugar con un fundido, sin escala, movimiento ni desenfoque, para apegarse al manual de identidad.

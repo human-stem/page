@@ -22,21 +22,30 @@
 
 :root {
   color-scheme: dark;
-  --tinta: #294839;
-  --crema: #f4e6c8;
-  --cielo-alto: #bcd3e0;
-  --cielo-medio: #edf2e7;
-  --cielo-bajo: #f6dfb8;
+  /* Manual de identidad, valores RGB. El paisaje se deriva de estos seis:
+     «n %» es la tinta sobre blanco; «+ azul oscuro» es la mezcla con él. */
+  --institucional-oscuro: #191b36;
+  --institucional-medio: #385688;
+  --marca-verde: #81bb41;
+  --marca-cian: #3fbfe9;
+  --marca-naranja: #ea802e;
+  --marca-rojo: #e94e70;
+
+  --tinta: #191b36; /* azul oscuro */
+  --crema: #fcede2; /* naranja 14 % */
+  --cielo-alto: #cdeef9; /* cian 26 % */
+  --cielo-medio: #eef9fd; /* cian 9 % */
+  --cielo-bajo: #f9d9c0; /* naranja 30 % */
   --noche: #0a141d;
   --noche-baja: #16293a;
-  --pasto: #75964f;
-  --pasto-sombra: #4c7149;
-  --loma-lejos: #c2d1a3;
-  --loma-cerca: #9eb879;
-  --suelo-1: #a16c45;
-  --suelo-2: #825336;
-  --suelo-3: #5b4132;
-  --suelo-4: #292f2a;
+  --pasto: #81bb41; /* verde */
+  --pasto-sombra: #52733c; /* verde 55 % + azul oscuro */
+  --loma-lejos: #afbbcf; /* azul medio 40 % */
+  --loma-cerca: #a9d17e; /* verde 68 % */
+  --suelo-1: #965831; /* naranja 60 % + azul oscuro */
+  --suelo-2: #774832; /* naranja 45 % + azul oscuro */
+  --suelo-3: #4d3434; /* naranja 25 % + azul oscuro */
+  --suelo-4: #191b36; /* azul oscuro */
   --copa: #60845b;
   --copa-borde: #3e6247;
   --copa-luz: #85a16c;
@@ -44,7 +53,7 @@
   --tronco-borde: #516446;
   --raiz: #705037;
   --acento-cielo: #abdbdf;
-  --acento-horizonte: #355b41;
+  --acento-horizonte: #385688; /* azul medio */
   --acento-tierra: #edbd87;
   --radio-control: 999px;
   --radio-control-alto: 28px;
@@ -87,15 +96,15 @@
   color-scheme: light;
   --fondo: var(--cielo-medio);
   --texto: var(--tinta);
-  --texto-suave: #45604f;
-  --texto-mudo: #45604f;
-  --filete: rgb(41 72 57 / .28);
+  --texto-suave: #47495e;
+  --texto-mudo: #47495e;
+  --filete: rgb(25 27 54 / .28);
   --horizonte: var(--acento-horizonte);
   --acento: var(--acento-horizonte);
-  --sobre-acento: #fff9e9;
-  --cabecera-fondo: rgb(237 242 231 / .94);
+  --sobre-acento: #fff;
+  --cabecera-fondo: rgb(255 255 255 / .94);
   --cabecera-texto: var(--tinta);
-  --cabecera-menu: var(--cielo-medio);
+  --cabecera-menu: #fff;
   --visitado: #6b3f86;
   --foco: #1f4d8f;
 }
@@ -438,10 +447,10 @@ body[data-plano] { isolation: isolate; }
   bottom: 28%;
   width: clamp(66px, 10vw, 140px);
   aspect-ratio: 1;
-  border: 1px dashed #d9c585;
+  border: 1px dashed #f1a66d;
   border-radius: 50%;
-  background: #e9dba1;
-  outline: 3px solid rgb(255 246 207 / .32);
+  background: #f6caa7;
+  outline: 3px solid rgb(255 255 255 / .32);
 }
 .capa-sierra::after {
   content: "";
@@ -475,12 +484,12 @@ html:has(:target) { scroll-behavior: auto; }
 .colabora {
   display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
   gap:12px 28px; padding:28px var(--margen); text-align:center;
-  background:#edf2e7; color:#294839; font: 1rem/1.5 var(--sans);
+  background:var(--cielo-medio); color:var(--tinta); font: 1rem/1.5 var(--sans);
   position:relative; z-index:2;
 }
 .colabora p { margin:0; }
 .colabora a, .colabora a:visited {
-  background:#294839; color:white; border-radius:30px;
+  background:var(--institucional-medio); color:white; border-radius:30px;
   padding:12px 16px; overflow-wrap:anywhere; max-width:100%;
 }
 .tour-activado .colabora { scroll-margin-bottom:100px; }
