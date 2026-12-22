@@ -80,10 +80,11 @@
   ];
   const idioma = document.documentElement.lang === 'en' ? 'en' : 'es';
   const elementos = {};
+  const hoy = new Date().toLocaleDateString("sv-SE");
   for (const paso of pasos) {
     const nodo = document.querySelector('[data-paso="' + paso.id + '"]');
     elementos[paso.id] = nodo;
-    const hoy = new Date().toLocaleDateString('sv-SE');
+
     if (paso.id === 'aniversario' && paso.activo && paso.fecha && paso.fecha <= hoy && hoy <= paso.hasta) {
       nodo.textContent = paso[idioma];
     }
@@ -355,8 +356,8 @@
       elementos.cierre.getBoundingClientRect().top>alto*1.8);
     relato.classList.add('lista');
     const borde = document.querySelector('.escena > .capa-suelo').getBoundingClientRect().top-marco.getBoundingClientRect().top;
-    const apertura = abrir;
-    marco.style.setProperty('--linea',borde*apertura+'px');
+
+    marco.style.setProperty('--linea',borde*abrir+'px');
   }
 
   const visor = document.querySelector('.visor');

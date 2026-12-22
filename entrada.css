@@ -204,8 +204,8 @@
 .viajero svg { width:100%; }
 [data-paso="cierre"] { background:linear-gradient(var(--crema),var(--cielo-alto)); }
 .union { height:96px; display:grid; place-items:center; background:linear-gradient(var(--pasto-sombra),var(--pasto-sombra)) center/50% 3px no-repeat; }
-.union::before { left:25%; --tono:#41583a; }
-.union::after { left:75%; --tono:#385688; }
+.union::before { left:25%; --tono:#20597b; }
+.union::after { left:75%; --tono:#41583a; }
 .union img { width:min(42vw,200px); height:auto; padding:10px 16px; background:white; border-radius:40px; }
 .afiches figure { padding:20px 4%; border-radius:20px; position:relative; }
 .afiches figure::before { top:100%; bottom:-26px; }
@@ -337,3 +337,12 @@ body:not(.ensamblando) .omitir { display:none; }
 .balance-pet { display:none; }
 .individual .balance-pet,.midiendo .balance-pet { display:block; }
 .rama li svg svg { width:76px; }
+@media screen {
+  html:not(.js) .portada .cabecera { position:static; }
+  html:not(.js) .paisaje { padding-top:0; }
+  .base small { pointer-events:none; }
+  .tour-activado .controles-proceso { padding-bottom:100px; }
+}
+@media print {
+  .balance-pet,.base small { display:none !important; }
+}
