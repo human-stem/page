@@ -89,7 +89,7 @@
       nodo.textContent = paso[idioma];
     }
     // Inicio siempre es navegable, incluso con la apertura desactivada.
-    if (paso.id !== 'horizonte') nodo.hidden = !paso.activo || !nodo.textContent.trim();
+    if (paso.id !== 'horizonte') nodo.hidden = !paso.activo || !(nodo.textContent.trim() || nodo.querySelector('img'));
   }
   const movimiento = matchMedia('(prefers-reduced-motion: no-preference)');
   const portada = document.body;
