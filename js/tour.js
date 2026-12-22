@@ -3,7 +3,7 @@
   'use strict';
 
   const PASOS = [
-    { pagina: 'index.html', ancla: '#inicio', segundos: 25, title: 'Home', nombre: 'Inicio', en: '#home' },
+    { pagina: 'index.html', ancla: '#inicio', segundos: 36, title: 'PET · 3D printing', nombre: 'PET · Impresión 3D', en: '#home' },
     { pagina: 'index.html', ancla: '#equipo', segundos: 20, title: 'Founder', nombre: 'Fundador', en: '#team' },
     { pagina: 'miltli.html', ancla: '#raices', segundos: 30, title: 'Materials', nombre: 'Material previo', demo: 'capas' },
     { pagina: 'miltli.html', ancla: '#vida', segundos: 30, title: 'What to compost', nombre: 'Qué se puede compostar' },
@@ -109,6 +109,24 @@
     return actual === url.pathname;
   }
 
+  // El reloj de la parada conserva el cuadro al pausar, reanudar o volver.
+  let cuadroPet = -1;
+  function mostrarPet(restante, situar = false) {
+    const pet = window.HS?.escenaPet;
+    if (estado.indice !== 0 || !pet?.mostrar) return false;
+    const duracion = PASOS[0].segundos * 1000;
+    // La botella se ve al pulsar y el corte empieza en el primer segundo.
+    const transcurrido = duracion - restante;
+    const tramo = (duracion - 600) / (pet.total - 1);
+    const indice = transcurrido < 600 ? 0 :
+      Math.min(pet.total - 1, 1 + Math.floor((transcurrido - 600) / tramo));
+    if (situar || indice !== cuadroPet) {
+      pet.mostrar(indice, situar && indice !== cuadroPet);
+      cuadroPet = indice;
+    }
+    return true;
+  }
+
   function ubicar(irAPagina) {
     const { paso, url, ancla } = destino();
     if (!enPagina(url)) {
@@ -119,6 +137,8 @@
       }
       return false;
     }
+    if (mostrarPet(estado.restante, true)) return true;
+    cuadroPet = -1;
     const llegada = location.hash === ancla;
     if (!window.humanStemHorizon && irAPagina && location.hash !== ancla) {
       history.replaceState(history.state, '', ancla);
@@ -163,6 +183,7 @@
   }
 
   function pararReloj() {
+    if (cuadroPet >= 0) window.HS?.escenaPet?.pausa();
     if (fin) estado.restante = Math.max(0, fin - performance.now());
     fin = 0;
     clearInterval(reloj);
@@ -180,6 +201,7 @@
     activarDemo(true);
     reloj = setInterval(function () {
       const restante = Math.max(0, fin - performance.now());
+      mostrarPet(restante);
       progreso.value = progreso.max - restante;
       if (!restante) avanzar(1);
     }, 100);
@@ -237,6 +259,7 @@
 
   function cerrar() {
     pararReloj();
+    cuadroPet = -1;
     estado = null;
     guardar();
     mostrar();
@@ -246,7 +269,10 @@
   }
 
   function iniciarRecorrido() {
-    if (estado) reproducir.focus({ preventScroll: true });
+    if (estado && estado.indice === 0 && estado.pausado && inicio) {
+      cuadroPet = -1;
+      comenzar(true);
+    } else if (estado) reproducir.focus({ preventScroll: true });
     else comenzar(true);
   }
   entrada.addEventListener('click', iniciarRecorrido);
@@ -316,10 +342,14 @@
     }
   }
 
-  const url = new URL(location.href);
-  if (url.searchParams.get('tour') === '1') {
-    url.searchParams.delete('tour');
-    try { history.replaceState(history.state, '', url.href); } catch (error) { /* file:// */ }
-    comenzar(false);
-  } else recuperar();
+  function arrancar() {
+    const url = new URL(location.href);
+    if (url.searchParams.get('tour') === '1') {
+      url.searchParams.delete('tour');
+      try { history.replaceState(history.state, '', url.href); } catch (error) { /* file:// */ }
+      comenzar(false);
+    } else recuperar();
+  }
+  if (document.readyState === 'complete') arrancar();
+  else window.addEventListener('load', arrancar, {once:true});
 })();

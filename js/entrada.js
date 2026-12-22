@@ -249,6 +249,7 @@
       for (const rama of ramas) {
         const activa = todo || rama === paso.rama;
         rama.nodo.hidden = !activa;
+        if (rama.clave === 'pet' && (todo || !activa)) window.HS.escenaPet.pausa();
         rama.pie.hidden = !todo && paso.fila !== rama.filas.at(-1);
         if (activa && !todo) {
           const { escenario } = rama;
@@ -315,6 +316,17 @@
     window.addEventListener('resize', medir);
     document.fonts?.ready.then(medir);
     window.HS = window.HS || {};
+    // La primera parada comparte índice y controles con el recorrido manual.
+    const pet = window.HS.escenaPet;
+    pet.total = ramas[0].filas.length;
+    pet.mostrar = (paso, situar) => {
+      if (situar || paso !== indice) mostrar(paso, null, situar);
+      if (situar) {
+        const y = contador.getBoundingClientRect().top + scrollY;
+        window.scrollTo({top:y - cabecera.offsetHeight - 12, behavior:'instant'});
+      }
+      pet.continuar();
+    };
     window.HS.irAPaso = (clave, numero = 1) => {
       const destino = clave === 'resumen' ? resumen :
         secuencia.findIndex(p => p.rama.clave === clave && p.numero === numero);
@@ -421,6 +433,9 @@
   function situarAncla() {
     const id = location.hash.slice(1);
     if (id && paisaje.contains(document.getElementById(id))) {
+      portada.classList.remove('ensamblando');
+      logo.style.visibility = '';
+      marca.querySelectorAll('span').forEach(n => n.remove());
       window.scrollTo({top:elementos.horizonte.getBoundingClientRect().top + scrollY, behavior:'instant'});
       actualizar();
     }
