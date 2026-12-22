@@ -99,6 +99,10 @@
   function ensamblar() {
     marca.querySelectorAll('span').forEach(n => n.remove());
     if (!movimiento.matches || elementos.ensamble.hidden || location.hash || location.search.includes('tour=1')) return;
+    try {
+      if (sessionStorage.getItem('hs.ensamble')) return;
+      sessionStorage.setItem('hs.ensamble','1');
+    } catch { /* El almacenamiento es opcional. */ }
     const piezas = [
       [480,0,600,113,150],[600,0,720,113,350],
       [480,113,604,383,620],[604,113,720,383,800],
@@ -110,6 +114,7 @@
       [1272,223,1350,383,2700],[1350,223,1494,383,2850]
     ];
     if (!marca.animate) return;
+    portada.classList.add('ensamblando');
     logo.style.visibility = 'hidden';
     for (const [x,y,r,b,delay] of piezas) {
       const pieza = document.createElement('span');
@@ -120,6 +125,7 @@
         {duration:260, delay, easing:'ease-out', fill:'backwards'});
     }
     setTimeout(() => {
+      portada.classList.remove('ensamblando');
       logo.style.visibility = '';
       marca.querySelectorAll('span').forEach(n => n.remove());
     },3700);

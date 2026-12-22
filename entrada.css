@@ -388,3 +388,9 @@ html:has(.visor[open]) { overflow:hidden; }
   [data-paso="aniversario"] { top:calc(50% + min(11.7vw,99px) + 12px); transition:opacity .5s; }
   .ensamblando [data-paso="aniversario"] { opacity:0; }
 }
+
+.omitir { position:absolute; width:100%; left:0; top:88%; z-index:4; }
+body:not(.ensamblando) .omitir { display:none; }
+.ensamblando .cabecera { justify-content:flex-end; background:white; border:0; }
+.ensamblando .marca, .ensamblando .menu:not([data-abierto=true]) .menu__lista { display:none; }
+.ensamblando .menu__boton { display:inline-flex; }
