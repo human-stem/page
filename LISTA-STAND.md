@@ -8,7 +8,7 @@
 
    Abre [http://127.0.0.1:8123/](http://127.0.0.1:8123/) en Chrome o Chromium. El sitio se sirve sin internet. Abrir los HTML directamente desactiva las transiciones entre páginas.
 
-2. **Guarda el recorrido como marcador.** Usa [http://127.0.0.1:8123/?tour=1](http://127.0.0.1:8123/?tour=1). El recorrido de 12 paradas vuelve a empezar cada 5 min 20 s. También se inicia desde **Recorrido** en el menú o **Iniciar recorrido** en la portada.
+2. **Guarda el recorrido como marcador.** Usa [http://127.0.0.1:8123/?tour=1](http://127.0.0.1:8123/?tour=1). El recorrido de 12 paradas dura 5 min 31 s y no se repite. Para iniciarlo de nuevo, abre el marcador o elige **Recorrido completo** en el menú. **Iniciar recorrido** en la portada reproduce la película de 69 segundos.
 
    | Tecla | Acción |
    |---|---|

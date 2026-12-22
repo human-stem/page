@@ -26,10 +26,10 @@
   const portadaInglesa = document.documentElement.lang === 'en';
   const en = leer()?.ingles ?? portadaInglesa;
   const palabras = en ? {
-    tour: 'Tour', anterior: 'Previous stop', pausa: 'Pause tour', sigue: 'Resume tour',
+    tour: 'Full tour', anterior: 'Previous stop', pausa: 'Pause tour', sigue: 'Resume tour',
     siguiente: 'Next stop', salir: 'Exit tour', progreso: 'Time at this stop'
   } : {
-    tour: 'Recorrido', anterior: 'Parada anterior', pausa: 'Pausar recorrido', sigue: 'Reanudar recorrido',
+    tour: 'Recorrido completo', anterior: 'Parada anterior', pausa: 'Pausar recorrido', sigue: 'Reanudar recorrido',
     siguiente: 'Siguiente parada', salir: 'Salir del recorrido', progreso: 'Tiempo de la parada'
   };
   const calma = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,7 +63,6 @@
     return control;
   }
 
-  const inicio = document.querySelector('[data-tour-inicio]');
   const entrada = crearBoton(palabras.tour, palabras.tour);
   entrada.className = 'tour-entrada';
   entrada.setAttribute('aria-controls', 'tour');
@@ -115,7 +114,7 @@
     const pet = window.HS?.escenaPet;
     if (estado.indice !== 0 || !pet?.mostrar) return false;
     const duracion = PASOS[0].segundos * 1000;
-    // La botella se ve tras la apertura y el corte empieza en el primer segundo.
+    // La botella se ve al empezar y el corte empieza en el primer segundo.
     const transcurrido = duracion - restante;
     const tramo = (duracion - 600) / (pet.total - 1);
     const indice = transcurrido < 600 ? 0 :
@@ -168,7 +167,6 @@
   function mostrar() {
     barra.hidden = !estado;
     entrada.setAttribute('aria-expanded', String(Boolean(estado)));
-    if (inicio) inicio.setAttribute('aria-expanded', String(Boolean(estado)));
     document.body.classList.toggle('tour-activado', Boolean(estado));
     if (!estado) return;
     const { paso, nombre } = destino();
@@ -191,7 +189,6 @@
     activarDemo(false);
   }
 
-  let enApertura = false;
   function reproducirPaso() {
     estado.pausado = false;
     estado.reanudarEn = 0;
@@ -250,19 +247,6 @@
     }
   }
 
-  // Una apertura solicitada desde otra página viaja con el recorrido hasta la portada.
-  async function iniciarPaso() {
-    if (estado.apertura && enPagina(destino().url)) {
-      estado.apertura = false;
-      guardar();
-      enApertura = true;
-      await window.HS?.ensamblar?.();
-      enApertura = false;
-    }
-    reproducirPaso();
-    enfocarControl();
-  }
-
   function enfocarControl() {
     const controles = { anterior, siguiente, reproducir };
     if (enPagina(destino().url) && controles[estado.foco]) {
@@ -273,10 +257,13 @@
   }
 
   function comenzar(desdeBoton) {
+    window.HS?.salirPelicula?.();
     if (estado) pararReloj();
+    cuadroPet = -1;
     estado = { indice: 0, restante: PASOS[0].segundos * 1000, pausado: false, reanudarEn: 0,
-      ingles: portadaInglesa, apertura: desdeBoton, foco: desdeBoton ? 'reproducir' : '' };
-    iniciarPaso();
+      ingles: portadaInglesa, foco: desdeBoton ? 'reproducir' : '' };
+    reproducirPaso();
+    enfocarControl();
   }
 
   function cerrar() {
@@ -290,19 +277,12 @@
     if (objetivo) objetivo.focus({ preventScroll: true });
   }
 
-  function iniciarRecorrido() {
-    if (estado && estado.indice === 0 && estado.pausado && inicio) {
-      cuadroPet = -1;
-      comenzar(true);
-    } else if (estado) reproducir.focus({ preventScroll: true });
+  window.HS = window.HS || {};
+  window.HS.cerrarTour = () => { if (estado) cerrar(); };
+  entrada.addEventListener('click', () => {
+    if (estado) reproducir.focus({ preventScroll: true });
     else comenzar(true);
-  }
-  entrada.addEventListener('click', iniciarRecorrido);
-  if (inicio) {
-    inicio.setAttribute('aria-controls', 'tour');
-    inicio.hidden = false;
-    inicio.addEventListener('click', iniciarRecorrido);
-  }
+  });
   anterior.addEventListener('click', () => avanzar(-1, 'anterior'));
   siguiente.addEventListener('click', () => avanzar(1, 'siguiente'));
   reproducir.addEventListener('click', alternar);
@@ -316,7 +296,7 @@
       cerrar();
       return;
     }
-    if ((evento.target === inicio || evento.target === entrada) && (evento.key === ' ' || evento.key === 'Enter')) return;
+    if (evento.target === entrada && (evento.key === ' ' || evento.key === 'Enter')) return;
     // El recorrido de la separación conserva el teclado nativo de sus botones.
     if (evento.target.closest('[data-paso="separacion"] button')) return pausar(true);
     const escribiendo = evento.target.closest && evento.target.closest('input, textarea, select, [contenteditable]');
@@ -333,9 +313,7 @@
   }, true);
 
   function interaccion(evento) {
-    if (enApertura) return;
-    if (estado && !barra.contains(evento.target) && !entrada.contains(evento.target) &&
-        !(inicio && inicio.contains(evento.target))) pausar(true);
+    if (estado && !barra.contains(evento.target) && !entrada.contains(evento.target)) pausar(true);
   }
   document.addEventListener('pointerdown', interaccion, { capture: true, passive: true });
   document.addEventListener('wheel', interaccion, { capture: true, passive: true });
@@ -351,8 +329,6 @@
   });
 
   function recuperar() {
-    if (enApertura) return;
-    if (estado?.apertura) return iniciarPaso();
     mostrar();
     if (!estado) return;
     if (estado.pausado) {

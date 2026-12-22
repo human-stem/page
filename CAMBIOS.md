@@ -1,5 +1,12 @@
 # HUMAN STEM · Cambios para la feria
 
+## Versión 1.2
+
+- Corrige el ensamble que quedaba oculto al retirar el texto de la apertura.
+- **Iniciar recorrido** reproduce una película de 22 escenas en español e inglés. Con movimiento reducido, la persona avanza a su ritmo por las escenas fijas.
+- **Recorrido completo** y `?tour=1` mantienen las doce paradas de la feria.
+- Añade pruebas de reproducción, teclado, foco y movimiento reducido con Playwright.
+
 ## Versión 1.0 · 21 de diciembre de 2026
 
 - Reordena las portadas, limita el ensamble a una vez por sesión y adapta la cabecera.

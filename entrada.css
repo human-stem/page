@@ -234,10 +234,8 @@ html:has(.visor[open]) { overflow:hidden; }
 .destino p { margin:4px auto; }
 .destino a { display:block; color:inherit; font-weight:bold; }
 .escena--inicio .camioneta { visibility:hidden; }
-@keyframes trazar { from {transform:scaleX(0)} }
 @keyframes aviso { from {visibility:hidden} to {visibility:visible} }
 @media screen and (prefers-reduced-motion:no-preference) {
-  .narrada .base:has(.ensamble span)::after { animation:trazar 1.3s 2.4s both; }
 
   .narrada .vias > path { stroke-dasharray:1; }
 }
@@ -309,9 +307,6 @@ html:has(.apertura[open]) { overflow:hidden; }
   width:100%; height:100%; max-width:none; max-height:none; padding:0; border:0;
   text-align:center; background:white; color:var(--tinta);
 }
-.apertura[open] { display:grid; align-content:center; }
-.apertura .base { padding:0 0 min(10vh,80px); }
-.apertura form { margin-top:min(10vh,80px); }
 
 [data-paso="aniversario"] { position:absolute; top:calc(100% + 12px); width:100%; color:var(--institucional-medio); white-space:nowrap; }
 @media screen and (prefers-reduced-motion:no-preference) and (min-height:640px) {
@@ -330,3 +325,40 @@ html:has(.apertura[open]) { overflow:hidden; }
 @media print {
   .balance-pet { display:none !important; }
 }
+
+/* Una sola línea, desde la base del logotipo hasta el horizonte. */
+.apertura { --nivel:46%; overflow:hidden; }
+.apertura::before,.apertura::after {
+  content:""; position:absolute; inset:0 0 calc(100% - var(--nivel)); opacity:var(--paisaje,0);
+  background:url(assets/escena/sierra.svg) center bottom / auto min(24vh,24vw) repeat-x,
+    linear-gradient(var(--cielo-alto),var(--cielo-bajo));
+}
+.apertura::after {
+  inset:var(--nivel) 0 0;
+  background:url(assets/escena/suelo.svg) top center / auto 100% repeat-x,var(--crema);
+}
+.apertura .base {
+  position:absolute; inset:auto 0 calc(100% - var(--nivel)); padding:0 0 4vh; background:none;
+}
+.apertura .ensamble { opacity:calc(1 - var(--paisaje,0)); }
+.guion,.germinacion {
+  position:absolute; z-index:4; top:var(--nivel); left:50%; transform:translateX(-50%);
+  width:min(90%,640px); font:500 clamp(1rem,2vw,1.4rem)/1.45 var(--serif);
+}
+.guion { margin:6vh 0 0; padding:1em; background:#fffffff2; border-radius:18px; text-wrap:balance; }
+.germinacion i {
+  position:absolute; bottom:calc(100% - 4px); left:calc(50% - 9px);
+  width:18px; height:25px; background:#986034; border-radius:80% 10% 80% 40%;
+}
+.ramas { height:19vh; position:relative; }
+.ramas .origen { top:4vh; }
+.materiales { display:flex; justify-content:space-around; }
+.materiales span { background:var(--papel); color:var(--tono); border-radius:24px; padding:.25em .8em; }
+.germinacion strong { display:inline-block; background:white; padding:.2em .8em; border-radius:8px; margin-top:2vh; }
+#pelicula button:last-child { width:auto; padding-inline:10px; font-size:.95rem; }
+#pelicula.manual { grid-template-columns:auto auto 1fr auto; }
+body[data-escena="carteles"] .afiches img { width:clamp(100px,calc((100svh - 380px)*.66),min(100%,320px)); }
+body[data-escena="carteles"] .union { height:72px; }
+.puente { position:fixed; z-index:80; pointer-events:none; fill:#85a16c; stroke:#41583a; stroke-width:3; }
+body[data-escena^="paso-"] .controles-proceso { visibility:hidden; }
+body[data-escena="carteles"] [data-paso="cierre"] { min-height:calc(100svh - var(--alto-cabecera)); }
