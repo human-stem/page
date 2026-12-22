@@ -484,7 +484,7 @@ html:has(:target) { scroll-behavior: auto; }
 .colabora {
   display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
   gap:12px 28px; padding:28px var(--margen); text-align:center;
-  background:var(--cielo-medio); color:var(--tinta); font: 1rem/1.5 var(--sans);
+  background:var(--institucional-oscuro); color:white; font: 1rem/1.5 var(--sans);
   position:relative; z-index:2;
 }
 .colabora p { margin:0; }
