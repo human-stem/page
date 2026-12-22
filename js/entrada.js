@@ -97,13 +97,10 @@
   const logo = marca.querySelector('img');
 
   // Recortes del mismo archivo, en las coordenadas del original.
-  function ensamblar() {
-    marca.querySelectorAll('span').forEach(n => n.remove());
-    if (!movimiento.matches || elementos.ensamble.hidden || location.hash || location.search.includes('tour=1')) return;
-    try {
-      if (sessionStorage.getItem('hs.ensamble')) return;
-      sessionStorage.setItem('hs.ensamble','1');
-    } catch { /* El almacenamiento es opcional. */ }
+  const apertura = document.querySelector('.apertura');
+  window.HS = window.HS || {};
+  window.HS.ensamblar = async function () {
+    if (!movimiento.matches || elementos.ensamble.hidden || !marca.animate || !apertura.showModal) return;
     const piezas = [
       [480,0,600,113,150],[600,0,720,113,350],
       [480,113,604,383,620],[604,113,720,383,800],
@@ -114,8 +111,7 @@
       [1120,223,1198,383,2400],[1198,223,1272,383,2550],
       [1272,223,1350,383,2700],[1350,223,1494,383,2850]
     ];
-    if (!marca.animate) return;
-    portada.classList.add('ensamblando');
+    apertura.showModal();
     logo.style.visibility = 'hidden';
     for (const [x,y,r,b,delay] of piezas) {
       const pieza = document.createElement('span');
@@ -125,12 +121,15 @@
       pieza.animate([{opacity:0}, {opacity:1}],
         {duration:260, delay, easing:'ease-out', fill:'backwards'});
     }
-    setTimeout(() => {
-      portada.classList.remove('ensamblando');
-      logo.style.visibility = '';
-      marca.querySelectorAll('span').forEach(n => n.remove());
-    },3700);
-  }
+    const terminar = () => apertura.close();
+    const temporizador = setTimeout(terminar, 3700);
+    movimiento.addEventListener('change', terminar);
+    await new Promise(resolve => apertura.addEventListener('close', resolve, { once:true }));
+    clearTimeout(temporizador);
+    movimiento.removeEventListener('change', terminar);
+    logo.style.visibility = '';
+    marca.querySelectorAll('span').forEach(n => n.remove());
+  };
 
   const controles = document.querySelectorAll('.instalacion button');
   function abrir(boton, visible) {
@@ -414,12 +413,7 @@
     ampliar(zoom*distancia(e)/Math.max(1,distancia(previo)),(e.clientX+otro.clientX)/2-rect.left,(e.clientY+otro.clientY)/2-rect.top);
   };
   const paisaje = document.querySelector('.paisaje');
-  function iniciar() {
-    logo.style.visibility = '';
-    ensamblar();
-    actualizar();
-  }
-  movimiento.addEventListener('change',iniciar);
+  movimiento.addEventListener('change',actualizar);
   window.addEventListener('resize',actualizar);
   window.addEventListener('load',actualizar);
   let pendiente = false;
@@ -434,9 +428,6 @@
   function situarAncla() {
     const id = location.hash.slice(1);
     if (id && paisaje.contains(document.getElementById(id))) {
-      portada.classList.remove('ensamblando');
-      logo.style.visibility = '';
-      marca.querySelectorAll('span').forEach(n => n.remove());
       window.scrollTo({top:elementos.horizonte.getBoundingClientRect().top + scrollY, behavior:'instant'});
       actualizar();
     }
@@ -444,7 +435,7 @@
   window.addEventListener('hashchange',situarAncla);
   window.addEventListener('load',situarAncla);
   if ('ResizeObserver' in window) new ResizeObserver(actualizar).observe(paisaje);
-  iniciar();
+  actualizar();
   document.addEventListener('DOMContentLoaded', () => {
     if (window.HS?.escenaPet) iniciarProceso(elementos.separacion, etiquetas[idioma]);
   }, { once:true });

@@ -115,7 +115,7 @@
     const pet = window.HS?.escenaPet;
     if (estado.indice !== 0 || !pet?.mostrar) return false;
     const duracion = PASOS[0].segundos * 1000;
-    // La botella se ve al pulsar y el corte empieza en el primer segundo.
+    // La botella se ve tras la apertura y el corte empieza en el primer segundo.
     const transcurrido = duracion - restante;
     const tramo = (duracion - 600) / (pet.total - 1);
     const indice = transcurrido < 600 ? 0 :
@@ -191,6 +191,7 @@
     activarDemo(false);
   }
 
+  let enApertura = false;
   function reproducirPaso() {
     estado.pausado = false;
     estado.reanudarEn = 0;
@@ -249,12 +250,33 @@
     }
   }
 
-  function comenzar(enfocar) {
+  // Una apertura solicitada desde otra página viaja con el recorrido hasta la portada.
+  async function iniciarPaso() {
+    if (estado.apertura && enPagina(destino().url)) {
+      estado.apertura = false;
+      guardar();
+      enApertura = true;
+      await window.HS?.ensamblar?.();
+      enApertura = false;
+    }
+    reproducirPaso();
+    enfocarControl();
+  }
+
+  function enfocarControl() {
+    const controles = { anterior, siguiente, reproducir };
+    if (enPagina(destino().url) && controles[estado.foco]) {
+      controles[estado.foco].focus({ preventScroll: true });
+      estado.foco = '';
+      guardar();
+    }
+  }
+
+  function comenzar(desdeBoton) {
     if (estado) pararReloj();
     estado = { indice: 0, restante: PASOS[0].segundos * 1000, pausado: false, reanudarEn: 0,
-      ingles: portadaInglesa, foco: enfocar ? 'reproducir' : '' };
-    reproducirPaso();
-    if (enfocar) reproducir.focus({ preventScroll: true });
+      ingles: portadaInglesa, apertura: desdeBoton, foco: desdeBoton ? 'reproducir' : '' };
+    iniciarPaso();
   }
 
   function cerrar() {
@@ -311,6 +333,7 @@
   }, true);
 
   function interaccion(evento) {
+    if (enApertura) return;
     if (estado && !barra.contains(evento.target) && !entrada.contains(evento.target) &&
         !(inicio && inicio.contains(evento.target))) pausar(true);
   }
@@ -328,18 +351,15 @@
   });
 
   function recuperar() {
+    if (enApertura) return;
+    if (estado?.apertura) return iniciarPaso();
     mostrar();
     if (!estado) return;
     if (estado.pausado) {
       ubicar(false);
       programarReanudacion();
     } else reproducirPaso();
-    const controles = { anterior, siguiente, reproducir };
-    if (enPagina(destino().url) && controles[estado.foco]) {
-      controles[estado.foco].focus({ preventScroll: true });
-      estado.foco = '';
-      guardar();
-    }
+    enfocarControl();
   }
 
   function arrancar() {
