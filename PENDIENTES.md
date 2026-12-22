@@ -62,3 +62,6 @@ Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/fe
 - Validar los textos de destino de Transformar YA con ambos programas.
   - «La composta alimenta a Programa Miltli» / «Compost feeds Programa Miltli».
   - «El filamento alimenta a Proyecto Superman» / «Filament feeds Proyecto Superman».
+
+## Miltli
+Validar descripción, origen del nombre y fechas de las evidencias antes de publicarlos.
