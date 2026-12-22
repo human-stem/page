@@ -22,7 +22,7 @@
         "Calentar",
         "Jalar el filamento",
         "Enrollar",
-        "Filamento listo"
+        "Filamento listo", "Cargar impresora", "Imprimir palma", "Imprimir dedos", "Mano impresa"
       ],
       "grupo": "Recorrido del proceso",
       "anterior": "Anterior",
@@ -55,7 +55,7 @@
         "Heat",
         "Pull the filament",
         "Wind",
-        "Filament ready"
+        "Filament ready", "Load printer", "Print palm", "Print fingers", "Printed hand"
       ],
       "grupo": "Process walkthrough",
       "anterior": "Previous",
@@ -176,11 +176,12 @@
   function iniciarProceso(seccion, t) {
     const cuadro = seccion.querySelector('.bifurcacion');
     const huertos = cuadro.querySelector('.huertos');
-    const ramas = ['organico', 'pet'].map(clave => {
+    const ramas = ['pet', 'organico'].map(clave => {
       const nodo = cuadro.querySelector('.' + clave);
       const lista = nodo.querySelector('ol');
       const escenario = nodo.querySelector('.escenario');
       const pie = nodo.querySelector('.destino-proceso');
+      if (clave === 'pet') window.HS.escenaPet.montar(escenario);
       escenario.removeAttribute('hidden');
       return { clave, nodo, lista, escenario, pie, filas: [...lista.children], via: seccion.querySelector('.vias .' + clave) };
     });
@@ -188,7 +189,7 @@
       rama, fila, numero: i + 1, corto: t[rama.clave + 'Corto'][i]
     })));
     const resumen = secuencia.length;
-    const ultimoOrganico = ramas[0].filas.at(-1);
+    const ultimoOrganico = ramas[1].filas.at(-1);
     let indice = 0;
 
     const contador = document.createElement('h3');
@@ -253,6 +254,7 @@
           const { escenario } = rama;
           escenario.classList.toggle('sin-transicion', !contiguo);
           escenario.dataset.estado = paso.numero;
+          if (rama.clave === 'pet') window.HS.escenaPet.ir(paso.numero - 1, !contiguo);
           if (!contiguo) {
             // Fijar el destino antes de volver a habilitar las transiciones CSS.
             escenario.getBoundingClientRect();
@@ -427,5 +429,7 @@
   window.addEventListener('load',situarAncla);
   if ('ResizeObserver' in window) new ResizeObserver(actualizar).observe(paisaje);
   iniciar();
-  iniciarProceso(elementos.separacion, etiquetas[idioma]);
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.HS?.escenaPet) iniciarProceso(elementos.separacion, etiquetas[idioma]);
+  }, { once:true });
 })();

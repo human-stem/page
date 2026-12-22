@@ -149,13 +149,63 @@
       <div class="tronco">
         <svg class="vias" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
           <path d="M500 0V110"/>
-          <path class="organico" d="M500 110C500 155 250 140 250 200"/>
-          <path class="pet" d="M500 110C500 155 750 140 750 200"/>
+          <path class="pet" d="M500 110C500 155 250 140 250 200"/>
+          <path class="organico" d="M500 110C500 155 750 140 750 200"/>
         </svg>
         <span class="origen">Transformar YA</span>
       </div>
       <h2 id="titulo-proceso">From waste to resource</h2>
       <div class="bifurcacion">
+        <div class="rama pet">
+          <div class="identificador">
+            <strong>PET</strong>
+          </div>
+          <svg class="escenario" viewBox="0 0 360 200" aria-hidden="true" hidden></svg>
+          <ol>
+            <li id="paso-pet-1"><svg aria-hidden="true" viewBox="0 0 160 96"><g transform="translate(30 0)"><path fill="#d6eff1" d="M41 14h14v11q15 10 14 19v32q-6 8-13 3q-8 6-16 0q-12 4-12-5V43q0-10 13-18Z"/><path d="M40 18h16M30 45h37M30 53h37M30 69h37"/></g></svg><span>Clean PET bottle</span></li>
+            <li id="paso-pet-2"><svg aria-hidden="true" viewBox="0 0 160 96"><g transform="translate(20 0)"><path fill="#d6eff1" d="M41 14h14v11q15 10 14 19v32q-6 8-13 3q-8 6-16 0q-12 4-12-5V43q0-10 13-18Z"/><path d="M40 18h16M30 45h37M30 53h37M30 69h37"/><path fill="#fff" d="M65 62l19-13v13Z"/><path stroke-width="5" d="M30 64h61q9 0 9-9V32h51"/></g></svg><span>Cut into one continuous strip</span></li>
+            <li id="paso-pet-3"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#edbd87" d="M52 33h36l13 11v8L88 63H52Z"/><path stroke="#a16c45" d="M59 26q-7-6 0-14m10 14q-7-6 0-14m10 14q-7-6 0-14"/><path fill="#abdbdf" d="M6 42h46l48 6-48 6H6"/></svg><span>Heat in the nozzle</span></li>
+            <li id="paso-pet-4"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#edbd87" d="M52 33h36l13 11v8L88 63H52Z"/><path stroke="#a16c45" d="M59 26q-7-6 0-14m10 14q-7-6 0-14m10 14q-7-6 0-14"/><path fill="#abdbdf" d="M6 42h46l48 6-48 6H6"/><path d="M99 48h56M140 33h14l-5-5"/><circle cx="117" cy="38" r="9"/><circle cx="117" cy="58" r="9"/></svg><span>Pull the strip through the nozzle to form filament</span></li>
+            <li id="paso-pet-5"><svg aria-hidden="true" viewBox="0 0 160 96"><g transform="translate(-23 0)"><circle fill="#cdeef9" cx="115" cy="49" r="31"/><circle cx="115" cy="49" r="24"/><circle cx="115" cy="49" r="19"/><circle fill="white" cx="115" cy="49" r="9"/><path d="M8 25h108"/></g></svg><span>Wind the filament onto a spool</span></li>
+            <li id="paso-pet-6"><svg aria-hidden="true" viewBox="0 0 160 96"><circle cx="80" cy="48" r="38" fill="#a3d2e2"/><circle cx="80" cy="48" r="32"/><circle cx="80" cy="48" r="16" fill="white"/><path d="M80 16V32M80 64V80M48 48H64M96 48H112"/></svg><span>Filament ready for 3D printing</span></li>
+            <li id="paso-pet-7"><svg aria-hidden="true" viewBox="0 0 160 96"><defs><g id="mini-mano" fill="#a3d2e2" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round">
+  <path d="M-17 0v-12l-7-17v-20q0-6 6-6h35q6 0 6 6v22l-7 15V0Z"/>
+  <path d="M-17-12h33M-17-6h33M-12-43l5 22h12l9-22Z" fill="#e4f2f7"/>
+  <g transform="translate(-20 -27) rotate(-39)">
+   <rect x="-5" y="-21" width="10" height="23" rx="4"/><rect x="-5" y="-36" width="10" height="16" rx="4"/>
+   <circle cy="-20" r="2" fill="white"/>
+  </g>
+  <g transform="translate(-18 -52)">
+   <rect x="-5" y="-44" width="10" height="47" rx="5"/>
+   <path d="M-5 -14h10M-5 -29h10" stroke-width="2"/>
+   <circle r="3.3" fill="#f5fbfc"/><circle r="1.2" fill="currentColor"/>
+  </g>
+  <g transform="translate(-6 -52)">
+   <rect x="-5" y="-53" width="10" height="56" rx="5"/>
+   <path d="M-5 -17h10M-5 -35h10" stroke-width="2"/>
+   <circle r="3.3" fill="#f5fbfc"/><circle r="1.2" fill="currentColor"/>
+  </g>
+  <g transform="translate(6 -52)">
+   <rect x="-5" y="-48" width="10" height="51" rx="5"/>
+   <path d="M-5 -16h10M-5 -32h10" stroke-width="2"/>
+   <circle r="3.3" fill="#f5fbfc"/><circle r="1.2" fill="currentColor"/>
+  </g>
+  <g transform="translate(18 -52)">
+   <rect x="-5" y="-37" width="10" height="40" rx="5"/>
+   <path d="M-5 -12h10M-5 -24h10" stroke-width="2"/>
+   <circle r="3.3" fill="#f5fbfc"/><circle r="1.2" fill="currentColor"/>
+  </g>
+ </g></defs><path d="M28 88V5H132V88M22 88H138M28 79.0H132"/><svg x="42" y="86.0" width="76" height="0.01" viewBox="-60 0 120 0.01" overflow="hidden"></svg><rect x="72" y="73.0" width="16" height="12" fill="#dde4e7"/></svg><span>Loading the filament into the 3D printer</span></li>
+            <li id="paso-pet-8"><svg aria-hidden="true" viewBox="0 0 160 96"><path d="M28 88V5H132V88M22 88H138M28 52.54H132"/><svg x="42" y="59.54" width="76" height="26.46" viewBox="-60 -42 120 42" overflow="hidden"><use href="#mini-mano"/></svg><rect x="72" y="46.54" width="16" height="12" fill="#dde4e7"/></svg><span>Printing the wrist and palm in layers</span></li>
+            <li id="paso-pet-9"><svg aria-hidden="true" viewBox="0 0 160 96"><path d="M28 88V5H132V88M22 88H138M28 23.56H132"/><svg x="42" y="30.56" width="76" height="55.44" viewBox="-60 -88 120 88" overflow="hidden"><use href="#mini-mano"/></svg><rect x="72" y="17.56" width="16" height="12" fill="#dde4e7"/></svg><span>Printing the articulated fingers</span></li>
+            <li id="paso-pet-10"><svg aria-hidden="true" viewBox="0 0 160 96"><path d="M28 88V5H132V88M22 88H138M28 12.85H132"/><svg x="42" y="19.85" width="76" height="66.15" viewBox="-60 -105 120 105" overflow="hidden"><use href="#mini-mano"/></svg><rect x="110" y="6.85" width="16" height="12" fill="#dde4e7"/></svg><span>Printed hand ready for assembly</span></li>
+          </ol>
+          <div class="destino-proceso">
+            <img loading="lazy" src="../assets/marca/superman-logo.webp" alt="">
+            <span>Filament feeds <a href="../superman.html" hreflang="es-MX">Proyecto Superman</a></span>
+          </div>
+
+        </div>
         <div class="rama organico">
           <div class="identificador">
             <strong>Organic waste</strong>
@@ -255,104 +305,25 @@
           </div>
           <p class="huertos">Other Miltli projects: urban and school gardens</p>
         </div>
-        <div class="rama pet">
-          <div class="identificador">
-            <strong>PET</strong>
-          </div>
-          <svg class="escenario" viewBox="0 0 320 200" aria-hidden="true" hidden>
-            <defs>
-              <path id="pet-tira" pathLength="1" d="M18 110C38 126 97 122 101 91C105 58 74 61 83 98S128 130 130 91C132 63 105 68 114 98Q120 118 147 118H244C242 69 302 69 302 118S246 169 244 118"/>
-              <g id="pet-rodillo">
-                <circle r="16" fill="var(--ilu-recipiente)"/><circle r="5"/>
-                <path d="M-8-8l3 3M8 8 5 5M8-8 5-5M-8 8l3-3"/>
-              </g>
-              <g id="pet-vuelta">
-                <ellipse rx="26" ry="37" fill="var(--ilu-filamento)"/>
-                <ellipse rx="18" ry="28"/>
-              </g>
-            </defs>
-            <g id="pet-linea">
-              <g id="pet-botella">
-                <ellipse class="sombra" cx="48" cy="164" rx="43" ry="6"/>
-                <path fill="var(--ilu-botella)" fill-opacity=".72" d="M35 18h26v23c0 12 21 15 21 36v64q4 25-15 22l-8-3q-11 9-22 0l-8 3q-19 3-15-22V77c0-21 21-24 21-36Z"/>
-                <rect x="32" y="14" width="32" height="7" rx="3" fill="var(--ilu-botella)"/>
-                <path d="M34 29h28M32 35h32M14 79q34 7 68 0M14 89q34 7 68 0M14 127q34 7 68 0M14 137q34 7 68 0M37 160l-3-10m25 10 3-10"/>
-                <path stroke="var(--ilu-claro)" stroke-width="5" d="M26 71q1-7 10-13M26 100v16"/>
-              </g>
-              <g id="pet-banda">
-                <use href="#pet-tira" stroke-width="13"/>
-                <use href="#pet-tira" stroke="var(--ilu-botella)" stroke-width="8"/>
-              </g>
-              <g id="pet-hilo">
-                <use href="#pet-tira" stroke-width="7"/>
-                <use id="pet-filamento" href="#pet-tira" stroke="var(--ilu-filamento)" stroke-width="3"/>
-              </g>
-              <g id="pet-cortador">
-                <ellipse class="sombra" cx="91" cy="165" rx="38" ry="5"/>
-                <path fill="var(--ilu-claro)" d="M68 113l28 8-9 13Z"/>
-                <path fill="var(--ilu-arena)" d="M94 120l33 25q8 10-5 15l-36-27Z"/>
-                <path d="M98 131l17 13"/>
-              </g>
-              <g id="pet-boquilla">
-                <ellipse class="sombra" cx="161" cy="165" rx="26" ry="4"/>
-                <path fill="var(--ilu-arena)" d="M146 100h22v36h-22Zm22 6 15 7v10l-15 7Z"/>
-                <path d="M153 106v24m8-24v24"/>
-                <path id="pet-calor" stroke="var(--ilu-cafe)" d="M149 91c8-9-8-12 0-22m10 17c8-9-8-12 0-22m10 27c8-9-8-12 0-22"/>
-              </g>
-              <g id="pet-rodillos">
-                <ellipse class="sombra" cx="207" cy="165" rx="22" ry="4"/>
-                <use href="#pet-rodillo" x="207" y="99"/><use href="#pet-rodillo" x="207" y="137"/>
-              </g>
-            </g>
-            <g id="pet-carrete">
-              <g id="pet-bobina">
-                <ellipse class="sombra" cx="271" cy="164" rx="41" ry="6"/>
-                <ellipse cx="284" cy="118" rx="27" ry="45" fill="var(--ilu-agua)"/>
-                <path d="M256 91h29v54h-29Z" fill="var(--ilu-recipiente)"/>
-                <g id="pet-espiras">
-                  <use href="#pet-vuelta" x="281" y="118"/><use href="#pet-vuelta" x="275" y="118"/>
-                  <use href="#pet-vuelta" x="269" y="118"/><use href="#pet-vuelta" x="263" y="118"/>
-                </g>
-                <ellipse cx="256" cy="118" rx="27" ry="45" fill="var(--ilu-agua)"/>
-                <ellipse cx="256" cy="118" rx="21" ry="37"/>
-                <ellipse cx="256" cy="118" rx="9" ry="15" fill="var(--papel)"/>
-                <path d="M256 81v22m0 30v22m-19-54 12 9m14 16 12 9m0-34-12 9m-14 16-12 9"/>
-              </g>
-            </g>
-          </svg>
-          <ol>
-            <li id="paso-pet-1"><svg aria-hidden="true" viewBox="0 0 160 96"><g transform="translate(30 0)"><path fill="#d6eff1" d="M41 14h14v11q15 10 14 19v32q-6 8-13 3q-8 6-16 0q-12 4-12-5V43q0-10 13-18Z"/><path d="M40 18h16M30 45h37M30 53h37M30 69h37"/></g></svg><span>Clean PET bottle</span></li>
-            <li id="paso-pet-2"><svg aria-hidden="true" viewBox="0 0 160 96"><g transform="translate(20 0)"><path fill="#d6eff1" d="M41 14h14v11q15 10 14 19v32q-6 8-13 3q-8 6-16 0q-12 4-12-5V43q0-10 13-18Z"/><path d="M40 18h16M30 45h37M30 53h37M30 69h37"/><path fill="#fff" d="M65 62l19-13v13Z"/><path stroke-width="5" d="M30 64h61q9 0 9-9V32h51"/></g></svg><span>Cut into one continuous strip</span></li>
-            <li id="paso-pet-3"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#edbd87" d="M52 33h36l13 11v8L88 63H52Z"/><path stroke="#a16c45" d="M59 26q-7-6 0-14m10 14q-7-6 0-14m10 14q-7-6 0-14"/><path fill="#abdbdf" d="M6 42h46l48 6-48 6H6"/></svg><span>Heat in the nozzle</span></li>
-            <li id="paso-pet-4"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#edbd87" d="M52 33h36l13 11v8L88 63H52Z"/><path stroke="#a16c45" d="M59 26q-7-6 0-14m10 14q-7-6 0-14m10 14q-7-6 0-14"/><path fill="#abdbdf" d="M6 42h46l48 6-48 6H6"/><path d="M99 48h56M140 33h14l-5-5"/><circle cx="117" cy="38" r="9"/><circle cx="117" cy="58" r="9"/></svg><span>Pull the strip through the nozzle to form filament</span></li>
-            <li id="paso-pet-5"><svg aria-hidden="true" viewBox="0 0 160 96"><g transform="translate(-23 0)"><circle fill="#cdeef9" cx="115" cy="49" r="31"/><circle cx="115" cy="49" r="24"/><circle cx="115" cy="49" r="19"/><circle fill="white" cx="115" cy="49" r="9"/><path d="M8 25h108"/></g></svg><span>Wind the filament onto a spool</span></li>
-            <li id="paso-pet-6"><svg aria-hidden="true" viewBox="222 69 96 104"><use href="#pet-bobina"/></svg><span>Filament ready for 3D printing</span></li>
-          </ol>
-          <div class="destino-proceso">
-            <img loading="lazy" src="../assets/marca/superman-logo.webp" alt="">
-            <span>Filament feeds <a href="../superman.html" hreflang="es-MX">Proyecto Superman</a></span>
-          </div>
-
-        </div>
       </div>
     </div>
     <div data-paso="cierre">
       <div class="union"><img src="../assets/human-stem-logo.svg" width="1494" height="383" alt="HUMAN STEM"></div>
       <div class="afiches">
-        <figure id="cartel-2" class="organico">
-          <img loading="lazy" src="../assets/carteles/miltli.webp" width="640" height="960" alt="Hands holding compost and a wooden bin alongside the goals of the home composting pilot.">
-          <figcaption>
-            <a class="explorar" href="../miltli.html" hreflang="es-MX">Explore Programa Miltli</a>
-            <a class="ampliar" href="../assets/carteles/miltli-grande.webp" aria-label="View up close · Programa Miltli">View up close</a>
-            <a href="../assets/pdf/miltli.pdf" download aria-label="Download PDF for Programa Miltli">Download PDF</a>
-          </figcaption>
-        </figure>
         <figure id="cartel-1" class="pet">
           <img loading="lazy" src="../assets/carteles/superman.webp" width="640" height="960" alt="Prosthetic hand, electronics and goals for access to arm prostheses.">
           <figcaption>
             <a class="explorar" href="../superman.html" hreflang="es-MX">Explore Proyecto Superman</a>
             <a class="ampliar" href="../assets/carteles/superman-grande.webp" aria-label="View up close · Proyecto Superman">View up close</a>
             <a href="../assets/pdf/superman.pdf" download aria-label="Download PDF for Proyecto Superman">Download PDF</a>
+          </figcaption>
+        </figure>
+        <figure id="cartel-2" class="organico">
+          <img loading="lazy" src="../assets/carteles/miltli.webp" width="640" height="960" alt="Hands holding compost and a wooden bin alongside the goals of the home composting pilot.">
+          <figcaption>
+            <a class="explorar" href="../miltli.html" hreflang="es-MX">Explore Programa Miltli</a>
+            <a class="ampliar" href="../assets/carteles/miltli-grande.webp" aria-label="View up close · Programa Miltli">View up close</a>
+            <a href="../assets/pdf/miltli.pdf" download aria-label="Download PDF for Programa Miltli">Download PDF</a>
           </figcaption>
         </figure>
       </div>
@@ -394,6 +365,7 @@
   </footer>
 
   <script src="../js/entrada.js" defer></script>
+  <script src="../js/escena-pet.js" defer></script>
   <script src="../js/horizonte.js" defer></script>
   <script src="../js/tour.js" defer></script>
 </body>
