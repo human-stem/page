@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160">
+ <ellipse cx="150" cy="125" rx="142" ry="6" fill="#191b36" opacity=".18"/>
+ <g stroke="#4d3434" stroke-width="3" stroke-linejoin="round">
+  <path fill="#b66730" d="M25 47L14 14L105 5L118 44ZM24 46H124L116 124H32Z"/>
+  <ellipse cx="74" cy="46" rx="50" ry="10" fill="#4d3434"/>
+  <path fill="#9ac967" d="M36 47L53 34L69 42L94 30L113 46Q75 56 36 47Z"/>
+  <path fill="none" d="M28 72H121M30 93H119M32 112H117M43 55L49 123M105 55L99 123"/>
+  <path fill="#965831" d="M135 124Q158 105 181 114Q201 100 226 114Q252 103 288 124Z"/>
+ </g>
+ <g id="planta" stroke="#41583a" stroke-width="3" stroke-linecap="round">
+  <path fill="none" d="M210 119V52"/>
+  <path fill="#648e3e" d="M210 90Q167 91 169 53Q206 53 210 90Z"/>
+  <path fill="#81bb41" d="M210 72Q210 30 250 28Q251 67 210 72Z"/>
+  <path stroke="#f8d3b6" stroke-width="2.5" fill="none" d="M210 124L207 141L212 155M208 134L192 147M208 141L228 132M200 140L201 149"/>
+ </g>
+ <use href="#planta" transform="translate(24 43.4) scale(.65)"/>
+ <use href="#planta" transform="translate(106 37.2) scale(.7)"/>
+</svg>

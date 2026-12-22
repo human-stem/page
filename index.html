@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HUMAN STEM — Ciencia y tecnología con impacto social</title>
   <meta name="description" content="HUMAN STEM es una asociación civil que incuba proyectos sociales, ambientales y culturales con perspectiva científica y tecnológica: Proyecto Superman y Programa Miltli.">
-  <meta name="theme-color" content="#edf2e7">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HUMAN STEM">
   <meta property="og:locale" content="es_MX">
@@ -45,23 +45,40 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="perfil.css">
+  <link rel="stylesheet" href="entrada.css">
 </head>
 <body data-plano="horizonte" class="portada">
   <a class="salto" href="#contenido">Saltar al contenido principal</a>
   <div class="capa-cielo" aria-hidden="true"></div>
 
   <header class="cabecera">
-    <a class="marca" href="index.html"><img src="assets/human-stem-logo.svg" alt="HUMAN STEM, inicio" width="1494" height="383"></a>
+    <a class="marca" href="index.html"><picture><source media="(max-width: 479px)" srcset="assets/human-stem-isotipo.svg"><img src="assets/human-stem-logo.svg" alt="HUMAN STEM, inicio" width="1494" height="383"></picture></a>
     <nav class="menu" aria-label="Navegación principal">
       <button class="menu__boton" type="button" aria-expanded="false" aria-controls="menu-lista">Menú</button>
       <ul class="menu__lista" id="menu-lista">
-        <li><a href="index.html#equipo">Equipo</a></li>
+        <li><a href="index.html#equipo">Fundador</a></li>
         <li><a href="superman.html">Proyecto Superman</a></li>
         <li><a href="miltli.html">Programa Miltli</a></li>
-        <li><a class="menu__cta" href="index.html#colabora">Colabora</a></li>
+        <li><a class="menu__cta" href="#colabora">Colabora</a></li>
       </ul>
     </nav>
   </header>
+  <div class="apertura" role="region" aria-label="HUMAN STEM" data-tronco="transformar-ya">
+    <div class="base">
+      <a class="omitir" href="#inicio">Ir al inicio</a>
+      <div data-paso="ensamble">
+        <div class="ensamble"><img src="assets/human-stem-logo.svg" width="1494" height="383" alt="HUMAN STEM"></div>
+        <small>Desplázate para continuar ↓</small>
+      </div>
+      <div data-paso="aniversario" hidden></div>
+      <div data-paso="valores" hidden></div>
+    </div>
+    <div class="pausa"></div>
+  </div>
+  <div data-paso="horizonte">
+  <div class="paisaje">
+
 
   <main class="escena escena--inicio" id="contenido" tabindex="-1">
     <div class="escena__sierra capa-sierra" aria-hidden="true"></div>
@@ -76,74 +93,58 @@
           </div>
 
           <section class="parada parada--inicio" id="inicio" aria-labelledby="titulo-inicio">
-            <a class="rumbo rumbo--cielo" href="superman.html">
-              <svg class="rumbo__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>
-              <span class="rumbo__texto">
-                <span class="rotulo">Cielo</span>
-                <strong>Proyecto Superman</strong>
-                <span class="rumbo__que">Prótesis mioeléctricas accesibles.</span>
-              </span>
-            </a>
 
             <h1 id="titulo-inicio"><img src="assets/human-stem-logo.svg" alt="HUMAN STEM" width="1494" height="383"></h1>
-            <p class="parada__entrada">Somos una asociación civil, laica, apartidista y sin fines de lucro. Incubamos proyectos sociales, ambientales y culturales; hoy trabajamos con <a href="superman.html">Proyecto Superman</a> y <a href="miltli.html">Programa Miltli</a>.</p>
+            <p class="parada__entrada">Somos una asociación civil, laica, apartidista y sin fines de lucro. Incubamos proyectos sociales, ambientales y culturales.</p>
             <div class="identidad" id="mision-vision">
               <p id="mision"><span class="rotulo">Misión</span>Poner el conocimiento científico y tecnológico al servicio de la comunidad, afrontando desafíos ambientales, sociales y culturales.</p>
               <p id="vision"><span class="rotulo">Visión</span>Desarrollar soluciones sostenibles a largo plazo con alto impacto en el país y sus comunidades.</p>
             </div>
+            <div class="plantas">
+              <div class="instalacion pet">
+                <button type="button" aria-controls="mundo-pet" aria-expanded="true" disabled>
+                  <span>Laboratorio</span>
+                  <img src="assets/escena/laboratorio.svg" width="300" height="160" alt="">
+                </button>
+                <div class="destino" id="mundo-pet">
+                  <strong>Proyecto Superman</strong>
+                  <p>Prótesis mioeléctricas accesibles.</p>
+                  <a href="superman.html" hreflang="es-MX">Explorar Proyecto Superman</a>
+                </div>
+              </div>
+              <div class="instalacion organico">
+                <button type="button" aria-controls="mundo-organico" aria-expanded="true" disabled>
+                  <span>Compostera y huerto</span>
+                  <img src="assets/escena/huerto.svg" width="300" height="160" alt="">
+                </button>
+                <div class="destino" id="mundo-organico">
+                  <strong>Programa Miltli</strong>
+                  <p>Composta y cultivos urbanos.</p>
+                  <a href="miltli.html" hreflang="es-MX">Explorar Programa Miltli</a>
+                </div>
+              </div>
+            </div>
             <button type="button" class="boton boton--lleno" data-tour-inicio hidden>▶ Iniciar recorrido</button>
 
-            <a class="rumbo rumbo--tierra rumbo--en-suelo" href="miltli.html">
-              <svg class="rumbo__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
-              <span class="rumbo__texto">
-                <span class="rotulo">Tierra</span>
-                <strong>Programa Miltli</strong>
-                <span class="rumbo__que">Composta y cultivos urbanos.</span>
-              </span>
-            </a>
-
-            <!-- Guarda la imagen en assets/carteles/, cambia src, width y height,
-                 escribe un alt descriptivo y reemplaza la figcaption. -->
-            <figure class="cartel" id="cartel-1">
-              <div class="cartel__marco"><img src="assets/placeholder-foto.svg" alt="" width="600" height="800"></div>
-              <figcaption>[PENDIENTE: cartel 1]</figcaption>
-            </figure>
           </section>
 
           <section class="parada" id="equipo" aria-labelledby="titulo-equipo">
-            <h2 id="titulo-equipo">Equipo</h2>
-            <article class="persona" aria-labelledby="persona-inaki">
-              <div class="persona__cabecera">
-                <span class="monograma" aria-hidden="true">IM</span>
-                <div>
-                  <h3 id="persona-inaki">Iñaki Moreno</h3>
-                  <p class="rotulo">Fundador de HUMAN STEM</p>
-                </div>
+            <h2 id="titulo-equipo">Fundador</h2>
+            <article class="perfil" aria-labelledby="perfil-inaki">
+              <span class="perfil__monograma" aria-hidden="true">IM</span>
+              <div class="perfil__texto">
+                <h3 class="perfil__nombre" id="perfil-inaki">Iñaki Moreno</h3>
+                <p class="perfil__cargo">Fundador de HUMAN STEM</p>
+                <h4>Trayectoria</h4>
+                <p>Graduado de la carrera de Física y Matemáticas. Desde hace más de siete años se formó y participó en proyectos a través de <a href="https://www.selider.net/" rel="external noopener">SELIDER</a>.</p>
+                <h4>Aprendizaje central</h4>
+                <blockquote>El asistencialismo nace de intenciones nobles y cambia vidas, pero no resuelve los problemas de una sociedad: los insumos se acaban, los apoyos puntuales son finitos, hay problemas imposibles de resolver en un día e incluso puede causar efectos negativos en la comunidad que pretende beneficiar.</blockquote>
               </div>
-              <h4>Trayectoria</h4>
-              <p>Graduado de la carrera de Física y Matemáticas. Desde hace más de siete años se formó y participó en proyectos a través de <a href="https://www.selider.net/" rel="external noopener">SELIDER</a>.</p>
-              <h4>Aprendizaje central</h4>
-              <blockquote>El asistencialismo nace de intenciones nobles y cambia vidas, pero no resuelve los problemas de una sociedad: los insumos se acaban, los apoyos puntuales son finitos, hay problemas imposibles de resolver en un día e incluso puede causar efectos negativos en la comunidad que pretende beneficiar.</blockquote>
             </article>
 
-            <figure class="cartel" id="cartel-2">
-              <div class="cartel__marco"><img src="assets/placeholder-foto.svg" alt="" width="600" height="800"></div>
-              <figcaption>[PENDIENTE: cartel 2]</figcaption>
-            </figure>
           </section>
 
-          <section class="parada" id="colabora" aria-labelledby="titulo-colabora">
-            <h2 id="titulo-colabora">Colabora</h2>
-            <div class="contacto">
-              <p>Para voluntariado, alianzas o donaciones, escríbenos.</p>
-              <a class="boton boton--lleno" href="mailto:human.stem.org@gmail.com">human.stem.org@gmail.com</a>
-            </div>
 
-            <figure class="cartel" id="cartel-3">
-              <div class="cartel__marco"><img src="assets/placeholder-foto.svg" alt="" width="600" height="800"></div>
-              <figcaption>[PENDIENTE: cartel 3]</figcaption>
-            </figure>
-          </section>
         </div>
       </div>
 
@@ -154,8 +155,208 @@
       </div>
     </div>
   </main>
+  </div>
+  </div>
 
+  <div class="relato" data-tronco="transformar-ya">
+    <div data-paso="separacion">
+      <div class="tronco">
+        <svg class="vias" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M500 0V110"/>
+          <path class="pet" d="M500 110C500 155 250 140 250 200"/>
+          <path class="organico" d="M500 110C500 155 750 140 750 200"/>
+        </svg>
+        <span class="origen">Transformar YA</span>
+      </div>
+      <h2 id="titulo-proceso">De residuo a recurso</h2>
+      <div class="bifurcacion">
+        <div class="rama pet">
+          <div class="identificador">
+            <strong>PET</strong>
+          </div>
+          <svg class="escenario" viewBox="0 0 360 200" aria-hidden="true" hidden></svg>
+          <ol>
+            <li id="paso-pet-1"><svg aria-hidden="true" viewBox="0 0 160 96"><g transform="translate(30 0)"><path fill="#d6eff1" d="M41 14h14v11q15 10 14 19v32q-6 8-13 3q-8 6-16 0q-12 4-12-5V43q0-10 13-18Z"/><path d="M40 18h16M30 45h37M30 53h37M30 69h37"/></g></svg><span>Botella de PET limpia</span></li>
+            <li id="paso-pet-2"><svg aria-hidden="true" viewBox="0 0 160 96"><g transform="translate(20 0)"><path fill="#d6eff1" d="M41 14h14v11q15 10 14 19v32q-6 8-13 3q-8 6-16 0q-12 4-12-5V43q0-10 13-18Z"/><path d="M40 18h16M30 45h37M30 53h37M30 69h37"/><path fill="#fff" d="M65 62l19-13v13Z"/><path stroke-width="5" d="M30 64h61q9 0 9-9V32h51"/></g></svg><span>Corte en una sola tira continua</span></li>
+            <li id="paso-pet-3"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#edbd87" d="M52 33h36l13 11v8L88 63H52Z"/><path stroke="#a16c45" d="M59 26q-7-6 0-14m10 14q-7-6 0-14m10 14q-7-6 0-14"/><path fill="#abdbdf" d="M6 42h46l48 6-48 6H6"/></svg><span>Calor en la boquilla</span></li>
+            <li id="paso-pet-4"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#edbd87" d="M52 33h36l13 11v8L88 63H52Z"/><path stroke="#a16c45" d="M59 26q-7-6 0-14m10 14q-7-6 0-14m10 14q-7-6 0-14"/><path fill="#abdbdf" d="M6 42h46l48 6-48 6H6"/><path d="M99 48h56M140 33h14l-5-5"/><circle cx="117" cy="38" r="9"/><circle cx="117" cy="58" r="9"/></svg><span>Jalado de la tira por la boquilla para formar filamento</span></li>
+            <li id="paso-pet-5"><svg aria-hidden="true" viewBox="0 0 160 96"><g transform="translate(-23 0)"><circle fill="#cdeef9" cx="115" cy="49" r="31"/><circle cx="115" cy="49" r="24"/><circle cx="115" cy="49" r="19"/><circle fill="white" cx="115" cy="49" r="9"/><path d="M8 25h108"/></g></svg><span>Enrollado del filamento en una bobina</span></li>
+            <li id="paso-pet-6"><svg aria-hidden="true" viewBox="0 0 160 96"><circle cx="80" cy="48" r="38" fill="#a3d2e2"/><circle cx="80" cy="48" r="32"/><circle cx="80" cy="48" r="16" fill="white"/><path d="M80 16V32M80 64V80M48 48H64M96 48H112"/></svg><span>Filamento listo para impresión 3D</span></li>
+            <li id="paso-pet-7"><svg aria-hidden="true" viewBox="0 0 160 96"><defs><g id="mini-mano" fill="#a3d2e2" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round">
+  <path d="M-17 0v-12l-7-17v-20q0-6 6-6h35q6 0 6 6v22l-7 15V0Z"/>
+  <path d="M-17-12h33M-17-6h33M-12-43l5 22h12l9-22Z" fill="#e4f2f7"/>
+  <g transform="translate(-20 -27) rotate(-39)">
+   <rect x="-5" y="-21" width="10" height="23" rx="4"/><rect x="-5" y="-36" width="10" height="16" rx="4"/>
+   <circle cy="-20" r="2" fill="white"/>
+  </g>
+  <g transform="translate(-18 -52)">
+   <rect x="-5" y="-44" width="10" height="47" rx="5"/>
+   <path d="M-5 -14h10M-5 -29h10" stroke-width="2"/>
+   <circle r="3.3" fill="#f5fbfc"/><circle r="1.2" fill="currentColor"/>
+  </g>
+  <g transform="translate(-6 -52)">
+   <rect x="-5" y="-53" width="10" height="56" rx="5"/>
+   <path d="M-5 -17h10M-5 -35h10" stroke-width="2"/>
+   <circle r="3.3" fill="#f5fbfc"/><circle r="1.2" fill="currentColor"/>
+  </g>
+  <g transform="translate(6 -52)">
+   <rect x="-5" y="-48" width="10" height="51" rx="5"/>
+   <path d="M-5 -16h10M-5 -32h10" stroke-width="2"/>
+   <circle r="3.3" fill="#f5fbfc"/><circle r="1.2" fill="currentColor"/>
+  </g>
+  <g transform="translate(18 -52)">
+   <rect x="-5" y="-37" width="10" height="40" rx="5"/>
+   <path d="M-5 -12h10M-5 -24h10" stroke-width="2"/>
+   <circle r="3.3" fill="#f5fbfc"/><circle r="1.2" fill="currentColor"/>
+  </g>
+ </g></defs><path d="M28 88V5H132V88M22 88H138M28 79.0H132"/><svg x="42" y="86.0" width="76" height="0.01" viewBox="-60 0 120 0.01" overflow="hidden"></svg><rect x="72" y="73.0" width="16" height="12" fill="#dde4e7"/></svg><span>Carga del filamento en la impresora 3D</span></li>
+            <li id="paso-pet-8"><svg aria-hidden="true" viewBox="0 0 160 96"><path d="M28 88V5H132V88M22 88H138M28 52.54H132"/><svg x="42" y="59.54" width="76" height="26.46" viewBox="-60 -42 120 42" overflow="hidden"><use href="#mini-mano"/></svg><rect x="72" y="46.54" width="16" height="12" fill="#dde4e7"/></svg><span>Impresión de la muñeca y la palma por capas</span></li>
+            <li id="paso-pet-9"><svg aria-hidden="true" viewBox="0 0 160 96"><path d="M28 88V5H132V88M22 88H138M28 23.56H132"/><svg x="42" y="30.56" width="76" height="55.44" viewBox="-60 -88 120 88" overflow="hidden"><use href="#mini-mano"/></svg><rect x="72" y="17.56" width="16" height="12" fill="#dde4e7"/></svg><span>Impresión de los dedos articulados</span></li>
+            <li id="paso-pet-10"><svg aria-hidden="true" viewBox="0 0 160 96"><path d="M28 88V5H132V88M22 88H138M28 12.85H132"/><svg x="42" y="19.85" width="76" height="66.15" viewBox="-60 -105 120 105" overflow="hidden"><use href="#mini-mano"/></svg><rect x="110" y="6.85" width="16" height="12" fill="#dde4e7"/></svg><span>Mano impresa lista para el ensamblaje</span></li>
+          </ol>
+          <div class="destino-proceso">
+            <img loading="lazy" src="assets/marca/superman-logo.webp" alt="">
+            <span>El filamento alimenta a <a href="superman.html" hreflang="es-MX">Proyecto Superman</a></span>
+          </div>
+
+        </div>
+        <div class="rama organico">
+          <div class="identificador">
+            <strong>Orgánicos</strong>
+          </div>
+          <svg class="escenario" viewBox="0 0 320 200" aria-hidden="true" hidden>
+            <defs>
+              <g id="org-hoja">
+                <path d="M0 0Q4-21 37-17Q31 9 0 0Z"/>
+                <path d="M-5 3L28-13M10-5l3-7m6 3 7 3"/>
+              </g>
+              <g id="org-secos">
+                <path d="M0 0h150v26H0Z"/>
+                <path d="M4 20L16 6m14 14L42 6m14 14L68 6m14 14L94 6m14 14 12-14m14 14 12-14"/>
+                <use href="#org-hoja" transform="translate(17 22) scale(.85)"/>
+                <use href="#org-hoja" transform="translate(120 22) scale(-.85 .85)"/>
+              </g>
+              <path id="org-gota" fill="var(--ilu-agua)" d="M0 0Q-14 20 0 20Q14 20 0 0Z"/>
+            </defs>
+            <g id="org-recipiente">
+              <ellipse class="sombra" cx="160" cy="161" rx="106" ry="9"/>
+              <rect x="76" y="44" width="168" height="116" rx="11" fill="var(--ilu-recipiente)"/>
+              <ellipse cx="160" cy="44" rx="89" ry="9" fill="var(--papel)"/>
+              <path d="M71 44v7c0 12 178 12 178 0v-7c0 12-178 12-178 0Z" fill="var(--ilu-recipiente)"/>
+              <g id="org-orificios" fill="currentColor">
+                <circle cx="100" cy="150" r="3"/><circle cx="130" cy="150" r="3"/><circle cx="160" cy="150" r="3"/><circle cx="190" cy="150" r="3"/><circle cx="220" cy="150" r="3"/>
+              </g>
+            </g>
+            <g id="org-restos">
+              <ellipse class="sombra" cx="160" cy="150" rx="137" ry="12"/>
+              <g id="org-cascara" fill="var(--ilu-arena)">
+                <path d="M108 122Q73 162 26 110Q70 129 91 94L88 85L98 81L104 94Q116 107 140 107Q134 125 108 122Z"/>
+                <path d="M100 104Q100 141 61 145Q116 161 112 115"/>
+                <path d="M94 93L101 90M39 119Q64 139 88 116"/>
+              </g>
+              <g id="org-cascaron" fill="var(--ilu-claro)">
+                <path d="M140 101L154 110L162 95L174 109L189 99L193 113L207 108C203 171 133 156 140 101Z"/>
+                <path d="M174 109l-5 10 9 4-5 10"/>
+              </g>
+              <g id="org-cafe" fill="var(--ilu-cafe)">
+                <path d="M201 144Q212 138 222 123Q234 104 248 115Q259 112 269 129L291 145Q245 154 201 144Z"/>
+                <path d="M229 131h1m8-9h1m13 8h1m10 9h1m-21-1h1m35-15h1m10 10h1"/>
+              </g>
+            </g>
+            <g id="org-capas">
+              <g id="org-hojas" fill="var(--ilu-arena)">
+                <use href="#org-secos" x="85" y="114"/><use href="#org-secos" x="85" y="62"/>
+              </g>
+              <g id="org-verdes" fill="var(--ilu-verde)">
+                <path d="M85 88h150v26H85Z"/>
+                <path d="M95 96h1m7 11h1m30-12h1m8 11h1m31-12h1m7 12h1m36-10h1m-6 11h1m11-3h1" stroke-width="4"/>
+                <path fill="var(--ilu-arena)" d="M104 95q16 11 24-2q-2 26-24 2Zm25 11 6-5 1 7Z"/>
+                <path fill="var(--ilu-claro)" d="M148 97l7 3 4-6 5 6 7-4q-10 26-23 1Z"/>
+                <path fill="var(--ilu-cafe)" d="M188 108q10-25 23 0Zm-3-12h1m18-2h1"/>
+              </g>
+            </g>
+            <g id="org-gotas">
+              <use href="#org-gota" x="119" y="17"/><use href="#org-gota" x="161" y="4"/><use href="#org-gota" x="200" y="19"/>
+            </g>
+            <g id="org-mezcla">
+              <path fill="var(--ilu-cafe)" d="M85 75Q106 61 137 71T192 68Q214 60 235 74V140H85Z"/>
+              <path fill="var(--ilu-arena)" d="M96 86l15-8 3 7-14 6Zm46 32 16-7 2 8-14 5Zm53-34 18-10-3 10-12 6Zm16 42 9-11 5 4-7 10Z"/>
+              <path fill="var(--ilu-verde)" d="M119 95q14 11 21-3-6 26-21 3Zm57 18q8-13 20-3-5 15-20 3Z"/>
+              <path stroke="var(--ilu-claro)" stroke-width="4" d="M102 108h1m13 18h1m17-46h1m-5 39h1m36-21h1m19 29h1m36-34h1m-16 10h1m-38 29h1"/>
+            </g>
+            <g id="org-pala" transform="rotate(29 161 90)">
+              <rect x="157" y="6" width="8" height="74" fill="var(--ilu-arena)"/>
+              <path d="M145 73h32v21l-16 13-16-13Z" fill="var(--ilu-recipiente)"/>
+              <path d="M161 74v16"/>
+            </g>
+            <path id="org-aire" d="M76 188q24 0 24-30m-7 9 7-9 7 9m53 24v-33m-7 9 7-9 7 9m77 21q-24 0-24-30m-7 9 7-9 7 9"/>
+            <g id="org-nuevos">
+              <use href="#org-cascara" transform="translate(95 -4) scale(.6)"/>
+              <use href="#org-secos" x="85" y="32" fill="var(--ilu-arena)"/>
+            </g>
+            <g id="org-tierra">
+              <ellipse class="sombra" cx="160" cy="154" rx="119" ry="10"/>
+              <path fill="var(--ilu-tierra)" d="M58 151Q86 145 102 123Q114 109 132 108Q162 84 200 111Q221 113 233 134L264 151Q162 163 58 151Z"/>
+              <g id="org-brote" fill="var(--ilu-verde)">
+                <path fill="none" d="M160 112Q154 69 187 50M162 87L133 63"/>
+                <path d="M166 73Q161 29 226 25Q219 76 166 73ZM154 80Q104 92 91 43Q145 39 154 80Z"/>
+                <path d="M166 73l39-33M154 80l-41-25"/>
+              </g>
+            </g>
+          </svg>
+          <ol>
+            <li id="paso-organico-1"><svg aria-hidden="true" viewBox="0 0 160 96"><path d="M7 45l29-26 29 26m-50-6v35h42V39M30 74V53h12v21M93 34h59l-6-15H99ZM97 35v39h51V35M110 46h21q0 17-10 17t-11-17Zm21 2q13 0 0 9"/><g transform="translate(37 54) scale(.55)"><path fill="#85a16c" d="M80 33Q55 34 54 11Q78 10 80 33Q84 7 110 8Q106 31 80 33Z"/><path d="M80 33v17"/></g></svg><span>Residuos separados en casa y en cafeterías</span></li>
+            <li id="paso-organico-2"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#e9efdc" d="M33 27l8 54h78l8-54"/><ellipse cx="80" cy="27" rx="47" ry="8" fill="#fff"/><path stroke-dasharray="1 10" stroke-width="4" d="M51 78h60"/></svg><span>Recipiente de plástico sin tapa con la base perforada</span></li>
+            <li id="paso-organico-3"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#e9efdc" d="M33 27l8 54h78l8-54"/><ellipse cx="80" cy="27" rx="47" ry="8" fill="#fff"/><path stroke-dasharray="1 10" stroke-width="4" d="M51 78h60"/><path fill="#edbd87" d="M42 42l4 30h68l4-30Z"/><path fill="#85a16c" d="M44 52h72l-1 10H45Z"/></svg><span>Secos → verdes → secos</span></li>
+            <li id="paso-organico-4"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#e9efdc" d="M33 27l8 54h78l8-54"/><ellipse cx="80" cy="27" rx="47" ry="8" fill="#fff"/><path stroke-dasharray="1 10" stroke-width="4" d="M51 78h60"/><path fill="#edbd87" d="M42 42l4 30h68l4-30Z"/><path fill="#85a16c" d="M44 52h72l-1 10H45Z"/><path fill="#abdbdf" d="M80 3q-17 20 0 22Q97 23 80 3Z"/></svg><span>Húmeda como esponja exprimida, sin encharcar</span></li>
+            <li id="paso-organico-5"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#e9efdc" d="M33 27l8 54h78l8-54"/><ellipse cx="80" cy="27" rx="47" ry="8" fill="#fff"/><path stroke-dasharray="1 10" stroke-width="4" d="M51 78h60"/><path fill="#edbd87" d="M42 42l4 30h68l4-30Z"/><path fill="#85a16c" d="M44 52h72l-1 10H45Z"/><path stroke="#1f5f86" d="M9 16h50q14-2 7-10q-6-5-9 2M14 24h23q10 0 5 8M103 11h40q12 0 6 8"/><path d="M66 21q-12 6 27 8l-7-5m7 5-8 4"/></svg><span>Mezcla al menos una vez cada 10 días para que entre aire</span></li>
+            <li id="paso-organico-6"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#e9efdc" d="M33 27l8 54h78l8-54"/><ellipse cx="80" cy="27" rx="47" ry="8" fill="#fff"/><path stroke-dasharray="1 10" stroke-width="4" d="M51 78h60"/><path fill="#edbd87" d="M42 42l4 30h68l4-30Z"/><path fill="#85a16c" d="M44 52h72l-1 10H45Z"/><path stroke="#1f5f86" d="M9 16h50q14-2 7-10q-6-5-9 2M14 24h23q10 0 5 8M103 11h40q12 0 6 8"/><path d="M66 21q-12 6 27 8l-7-5m7 5-8 4"/><path stroke-width="5" d="M119 6L87 61"/></svg><span>Agrega, mezcla y cubre los restos de cocina con secos</span></li>
+            <li id="paso-organico-7"><svg aria-hidden="true" viewBox="0 0 160 96"><path fill="#85a16c" d="M80 33Q55 34 54 11Q78 10 80 33Q84 7 110 8Q106 31 80 33Z"/><path d="M80 33v17"/><path fill="#edbd87" d="M8 48Q82 41 152 48v35H8Z"/><path d="M80 45l-3 18 6 14m-5-20-13 9-9-1m21-3 16-7 10 5m-36 4-4 10M18 58l11 4m94 8 12-6"/></svg><span>La composta vuelve al suelo</span></li>
+          </ol>
+          <div class="destino-proceso">
+            <img loading="lazy" src="assets/marca/miltli-logo.webp" alt="">
+            <span>La composta alimenta a <a href="miltli.html" hreflang="es-MX">Programa Miltli</a></span>
+          </div>
+          <p class="huertos">Otros proyectos de Miltli: huertos urbanos y escolares</p>
+        </div>
+      </div>
+    </div>
+    <div data-paso="cierre">
+      <div class="union"><img src="assets/human-stem-logo.svg" width="1494" height="383" alt="HUMAN STEM"></div>
+      <div class="afiches">
+        <figure id="cartel-1" class="pet">
+          <img loading="lazy" src="assets/carteles/superman.webp" width="640" height="960" alt="Mano protésica, componentes electrónicos y objetivos de acceso a prótesis de brazo.">
+          <figcaption>
+            <a class="explorar" href="superman.html" hreflang="es-MX">Explorar Proyecto Superman</a>
+            <a class="ampliar" href="assets/carteles/superman-grande.webp" aria-label="Ver de cerca · Proyecto Superman">Ver de cerca</a>
+            <a href="assets/pdf/superman.pdf" download aria-label="Descargar PDF de Proyecto Superman">Descargar PDF</a>
+          </figcaption>
+        </figure>
+        <figure id="cartel-2" class="organico">
+          <img loading="lazy" src="assets/carteles/miltli.webp" width="640" height="960" alt="Manos con composta y compostera de madera junto a los objetivos del piloto doméstico.">
+          <figcaption>
+            <a class="explorar" href="miltli.html" hreflang="es-MX">Explorar Programa Miltli</a>
+            <a class="ampliar" href="assets/carteles/miltli-grande.webp" aria-label="Ver de cerca · Programa Miltli">Ver de cerca</a>
+            <a href="assets/pdf/miltli.pdf" download aria-label="Descargar PDF de Programa Miltli">Descargar PDF</a>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <dialog class="visor" aria-label="Cartel">
+    <form method="dialog">
+      <button type="button" data-zoom="-1" aria-label="Reducir">−</button>
+      <output>100%</output>
+      <button type="button" data-zoom="1" aria-label="Acercar">+</button>
+      <button autofocus>Cerrar ×</button>
+    </form>
+    <div tabindex="0" class="lupa"><img alt=""></div>
+  </dialog>
   <footer class="pie">
+  <aside class="colabora" id="colabora" aria-label="Colabora">
+    <p>Para voluntariado, alianzas o donaciones, escríbenos.</p>
+    <a href="mailto:human.stem.org@gmail.com">human.stem.org@gmail.com</a>
+  </aside>
     <div class="pie__fila">
       <form class="buscador" action="mapa-del-sitio.html" method="get" role="search">
         <label for="buscar">Buscar en el sitio</label>
@@ -172,11 +373,13 @@
         </ul>
       </nav>
     </div>
-    <p>© 2026 HUMAN STEM. Sitio web administrado por: HUMAN STEM. <a href="mailto:human.stem.org@gmail.com">human.stem.org@gmail.com</a>. Última actualización: <time datetime="2026-12-14">14 de diciembre de 2026</time>.</p>
+    <p>© 2026 HUMAN STEM. Sitio web administrado por: HUMAN STEM. <a href="mailto:human.stem.org@gmail.com">human.stem.org@gmail.com</a>. Última actualización: <time datetime="2026-12-21">21 de diciembre de 2026</time>.</p>
     <p>En la creación de este sitio web se utilizaron herramientas generativas (Codex y Claude Code). <a href="uso-responsable-ia.html">Política de uso responsable de IA</a>.</p>
     <p class="pie__feria">Presentado en la Feria de la Red de Responsabilidad Social, <a href="https://www.acatlan.unam.mx/" rel="external noopener">FES Acatlán</a>, <a href="https://www.unam.mx/" rel="external noopener">UNAM</a>.</p>
   </footer>
 
+  <script src="js/entrada.js" defer></script>
+  <script src="js/escena-pet.js" defer></script>
   <script src="js/horizonte.js" defer></script>
   <script src="js/tour.js" defer></script>
 </body>

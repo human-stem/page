@@ -4,18 +4,14 @@ Las líneas corresponden a esta rama. Responsables indicados por función; el eq
 
 | Archivo | Línea | Dato faltante | Quién debe suministrarlo |
 |---|---:|---|---|
-| `index.html` / `en/index.html` | 109 / 95 | cartel 1, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
-| `index.html` / `en/index.html` | 131 / 117 | cartel 2, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
-| `index.html` / `en/index.html` | 144 / 130 | cartel 3, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
-| `miltli.html` | 108 | descripción del Programa Miltli validada por su equipo | Equipo del Programa Miltli |
-| `miltli.html` | 110 | lugares donde se realiza el Programa Miltli | Equipo del Programa Miltli |
-| `miltli.html` | 112 | fase actual del Programa Miltli | Equipo del Programa Miltli |
-| `miltli.html` | 114 | actividades y compromiso de participación en el Programa Miltli | Equipo del Programa Miltli |
-| `miltli.html` | 116 | significado y origen verificados del nombre Miltli | Equipo del Programa Miltli |
-| `miltli.html` | 136 | estado actual de Programa Miltli | Equipo del Programa Miltli |
-| `miltli.html` | 137 | fechas de las actividades documentadas de Programa Miltli | Equipo del Programa Miltli |
-| `superman.html` | 547 | estado actual de Proyecto Superman | Dirección del Proyecto Superman |
-| `superman.html` | 548 | fechas de las actividades documentadas de Proyecto Superman | Dirección del Proyecto Superman |
+| `index.html` / `en/index.html` | #titulo-proceso | Validar «De residuo a recurso» / «From waste to resource» | Coordinación de HUMAN STEM |
+| `js/entrada.js` | etiquetas | Validar en español e inglés las etiquetas cortas de los botones (`organicoCorto` y `petCorto`) | Equipos de Miltli y Superman |
+| `index.html` / `en/index.html` | sin publicar | `#cartel-3`, texto alternativo y leyenda en ambos idiomas | Coordinación de HUMAN STEM |
+| `miltli.html` | 109 | descripción del Programa Miltli validada por su equipo | Equipo del Programa Miltli |
+| `miltli.html` | 117 | significado y origen verificados del nombre Miltli | Equipo del Programa Miltli |
+| `miltli.html` | 138 | fechas de las actividades documentadas de Programa Miltli | Equipo del Programa Miltli |
+| `superman.html` | #evidencia-superman | estado actual de Proyecto Superman | Dirección del Proyecto Superman |
+| `superman.html` | #evidencia-superman | fechas de las actividades documentadas de Proyecto Superman | Dirección del Proyecto Superman |
 
 ## Fotografías
 
@@ -39,5 +35,39 @@ Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/fe
 
 ## Perfiles
 
-- Programa Miltli: perfil de Areli Barajas Sánchez, líder del programa, en `miltli.html` y en la parada Equipo de ambas portadas. Si el programa tiene más integrantes, añadir sus perfiles en la misma tarjeta `.perfil`.
-- Proyecto Superman: falta la biografía de Jair Álvarez (ver tabla).
+- Programa Miltli: perfil de Areli Barajas Sánchez, líder del programa, en `miltli.html`.
+- Proyecto Superman: [PENDIENTE: descripción y aprendizaje de Jair Álvarez].
+
+## Programa Miltli
+
+- Confirmar con quien tenga el archivo original que está aprobado el uso del isotipo de Miltli sin fondo negro.
+- Preparar una imagen propia de Miltli para compartir (`og:image`).
+- Preparar la versión en inglés de `miltli.html`.
+- Solicitar el texto oficial al equipo del programa para sustituir los marcadores `[PENDIENTE: …]` de la ficha y las evidencias.
+
+- [PENDIENTE: investigar si «Miltli» está registrado en náhuatl o es una adaptación]. Verificar la posible relación con *milli* («tierra cultivada»). Si es una adaptación, identificarla explícitamente y validarla con hablantes o con una institución como el INALI antes de publicarla.
+
+## Identidad
+
+- Confirmar con la autoría del manual los valores RGB elegidos en `LEEME.md` y cuál es el archivo oficial del logotipo: los colores de `assets/human-stem-logo.svg` (`#03123A`, `#3F6C98`…) no coinciden con ninguno de los del manual.
+
+## Portada
+
+- [PENDIENTE: fecha y texto del primer aniversario en los dos idiomas].
+- [PENDIENTE: animación de valores y símbolos para «laica» y «apartidista»]. Evitar forzar iconos de los ODS.
+- [PENDIENTE: botón para saltar, reproducción una vez por visita y versión más corta de la entrada].
+- Validar con el equipo de Miltli «Otros proyectos de Miltli: huertos urbanos y escolares» y «Other Miltli projects: urban and school gardens».
+- Ilustraciones pendientes de casas, cafeterías e invernadero.
+- Opción futura para cada cartel: adaptar su contenido a HTML legible, accesible y traducible tras validarlo con el equipo correspondiente.
+- Validar los textos de destino de Transformar YA con ambos programas.
+  - «La composta alimenta a Programa Miltli» / «Compost feeds Programa Miltli».
+  - «El filamento alimenta a Proyecto Superman» / «Filament feeds Proyecto Superman».
+
+## Miltli
+Validar descripción, origen del nombre y fechas de las evidencias antes de publicarlos.
+
+## Aniversario
+Confirmar el día inicial y los textos en español e inglés. El aviso permanece desactivado.
+
+## Versión 1.1
+Talleres y videos, línea del tiempo del equipo, animación de valores, revisión de Orgánicos y PET, versiones en inglés de Miltli y Superman, separación de textos por idioma, tipografías del manual, control de bots, conexión con la app de Miltli y dominio propio. Mantener fuera de publicación las fotos sin consentimiento.

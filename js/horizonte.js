@@ -61,7 +61,7 @@
 
     /* La dirección refleja la sección sin llenar el historial. La primera
        vez no se toca: el navegador aún puede estar yendo al ancla pedida. */
-    if (!iniciado) { iniciado = true; return; }
+    if (!iniciado || location.hash === (ingles ? '#collaborate' : '#colabora')) { iniciado = true; return; }
     var hash = indice === 0 ? location.pathname + location.search : '#' + id;
     try { history.replaceState(null, '', hash); } catch (error) { /* file:// en algunos navegadores */ }
   }
@@ -90,7 +90,7 @@
 
   function medir() {
     var borde = escena.querySelector('.capa-suelo').getBoundingClientRect();
-    document.body.style.setProperty('--cota-suelo', Math.round(borde.top + window.scrollY) + 'px');
+    document.body.style.setProperty('--cota-suelo', Math.round(borde.top - document.querySelector('.paisaje').getBoundingClientRect().top) + 'px');
     diametroRueda = (ruedas[0] && ruedas[0].getBoundingClientRect().width) || 30;
     pedirCuadro();
   }
@@ -107,7 +107,7 @@
   document.addEventListener('keydown', function (evento) {
     if (evento.defaultPrevented || evento.altKey || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
     if (evento.key !== 'ArrowLeft' && evento.key !== 'ArrowRight') return;
-    if (evento.target.closest && evento.target.closest('input, textarea, select, summary, [contenteditable]')) return;
+    if (evento.target.closest && evento.target.closest('dialog, input, textarea, select, summary, [contenteditable]')) return;
     var meta = actual + (evento.key === 'ArrowRight' ? 1 : -1);
     if (meta < 0 || meta >= paradas.length) return;
     evento.preventDefault();

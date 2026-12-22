@@ -48,8 +48,8 @@ body:has(.documento) { background: var(--cielo-medio); }
 .documento {
   color-scheme: light;
   --texto: var(--tinta);
-  --texto-suave: #45604f;
-  --texto-mudo: #45604f;
+  --texto-suave: #47495e;
+  --texto-mudo: #47495e;
   --acento: var(--acento-horizonte);
   --visitado: #6b3f86;
   --foco: #1f4d8f;

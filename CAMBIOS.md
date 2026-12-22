@@ -1,5 +1,31 @@
 # HUMAN STEM · Cambios para la feria
 
+## Versión 1.0 · 21 de diciembre de 2026
+
+- Reordena las portadas, limita el ensamble a una vez por sesión y adapta la cabecera.
+- Sitúa PET a la izquierda y muestra la transformación de la botella en filamento y la impresión de una mano en diez pasos. Iniciar recorrido reproduce la secuencia en la primera de las doce paradas.
+- Integra Colabora en el pie y retira los textos provisionales de Miltli.
+
+## 21 de diciembre de 2026 · Horizonte con colores institucionales
+
+- Cielo, sierra, pasto, tierra, instalaciones, botones y pie se derivan de los seis colores del manual de identidad. `LEEME.md` explica qué valor se usa cuando el manual se contradice.
+- La portada, su versión en inglés y la superficie de Miltli comparten la paleta. Los logotipos no cambian.
+
+## 17 de diciembre de 2026 · Transformar YA
+
+- Ensamble simplificado: las piezas del logotipo aparecen en su lugar con un fundido, sin escala, movimiento ni desenfoque, para apegarse al manual de identidad.
+- La portada en español e inglés muestra el ensamble, el origen común de los programas, los procesos de PET y composta y dos carteles descargables.
+- El horizonte se abre con el desplazamiento. La planta de PET y la compostera dan acceso a sus respectivos proyectos.
+- Fundador conserva las anclas anteriores. Iñaki Moreno, Areli Barajas Sánchez y Jair Álvarez usan el mismo componente de perfil.
+- La ficha de Miltli indica las modalidades, el piloto interno y tres meses de participación acompañada.
+
+## 15 de diciembre de 2026 · Programa Miltli y guía doméstica
+
+- La portada presenta el programa y enlaza a su ficha y a la guía de tres paradas. «Participa» se identifica con el programa.
+- El encabezado oscuro y la firma final muestran los logotipos originales sobre placas claras donde se necesita contraste.
+- La guía para imprimir ocupa tres páginas carta con Spectral, ilustraciones y datos de contacto. Se añadió un generador con Playwright.
+- Se actualizaron los metadatos, el mapa del sitio y los pendientes editoriales.
+
 ## 14 de diciembre de 2026 · Portada simplificada
 
 | Archivo | Cambio |
