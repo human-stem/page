@@ -1,5 +1,11 @@
 # HUMAN STEM · Cambios para la feria
 
+## Versión 1.0 · 21 de diciembre de 2026
+
+- Reordena las portadas, limita el ensamble a una vez por sesión y adapta la cabecera.
+- Sitúa PET a la izquierda y muestra la transformación de la botella en filamento y la impresión de una mano en diez pasos. Iniciar recorrido reproduce la secuencia en la primera de las doce paradas.
+- Integra Colabora en el pie y retira los textos provisionales de Miltli.
+
 ## 21 de diciembre de 2026 · Horizonte con colores institucionales
 
 - Cielo, sierra, pasto, tierra, instalaciones, botones y pie se derivan de los seis colores del manual de identidad. `LEEME.md` explica qué valor se usa cuando el manual se contradice.

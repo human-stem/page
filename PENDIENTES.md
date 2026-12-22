@@ -65,3 +65,9 @@ Se descartaron las fotos donde aparecen personas, incluida `proyecto-superman/fe
 
 ## Miltli
 Validar descripción, origen del nombre y fechas de las evidencias antes de publicarlos.
+
+## Aniversario
+Confirmar el día inicial y los textos en español e inglés. El aviso permanece desactivado.
+
+## Versión 1.1
+Talleres y videos, línea del tiempo del equipo, animación de valores, revisión de Orgánicos y PET, versiones en inglés de Miltli y Superman, separación de textos por idioma, tipografías del manual, control de bots, conexión con la app de Miltli y dominio propio. Mantener fuera de publicación las fotos sin consentimiento.

@@ -46,22 +46,14 @@ Edita `PALETA` en `herramientas/generar_escena.py` junto con sus equivalentes en
 
 ## Editar la portada
 
-El paso `semilla` controla el lema. El único ajuste de origen es `const tronco` en `js/entrada.js`. Con `'transformar-ya'` la separación empieza fuera de las dos regiones. Con `'miltli'` empieza dentro de Programa Miltli y el PET cruza hacia Proyecto Superman.
-
-Después de cambiar ese valor ejecuta `node herramientas/sincronizar-tronco.js` e incluye los dos HTML generados en el commit. Este comando copia el ajuste y el rótulo de cada idioma al sitio estático para navegadores sin JavaScript. Con movimiento reducido el esquema se muestra completo. El servidor no necesita Node.
-
-En `js/entrada.js`, cambia `activo` a `true` o `false` en el elemento de `pasos` que corresponda. El orden de lectura está en ambas portadas. El ensamble se reproduce automáticamente y el desplazamiento controla el resto. Desactivar `horizonte` omite el efecto de apertura y conserva Inicio.
-
-Para el primer aniversario configura `fecha` en formato `AAAA-MM-DD`, completa `es` y `en` y activa el paso. Se verá a partir de esa fecha local. Para valores, añade primero el contenido de `[data-paso="valores"]` en cada HTML. Los pasos sin contenido se omiten.
-
-Edita las etapas en `etiquetas.es` y `etiquetas.en`. Cada lista sigue el orden descendente del proceso. Conserva el SVG de cada etapa y actualiza su texto en los elementos `li span` de ambas portadas para la lectura sin JavaScript.
+El ensamble del logotipo se reproduce una vez por sesión. Después aparecen el horizonte, Transformar YA, la separación, los carteles y el pie. Mantén el orden de las dos portadas sincronizado. El aniversario requiere `fecha`, `hasta`, `es` y `en` en `js/entrada.js`. Actívalo cuando estén confirmados los textos y el intervalo local inclusivo en formato AAAA-MM-DD.
 
 ### Escenarios de separación
 
-En ambas portadas, cada rama tiene un SVG decorativo antes de la lista. Conserva los mismos identificadores y el orden de pintado en ambos idiomas. `iniciarProceso()` habilita los escenarios y `mostrar()` asigna `data-estado` según el número local del paso. Los cambios de dibujo se definen en `entrada.css`, sin transiciones. La lista con sus miniaturas funciona sin JavaScript, en el resumen y al imprimir. El destino enlazado está fuera del SVG.
+Los textos y miniaturas se encuentran en las listas HTML. Los nombres breves de los botones están en `etiquetas` de `js/entrada.js`. Sin JavaScript y al imprimir aparecen ambas listas completas.
 
+- PET (1–10). `js/escena-pet.js` monta la escena SVG. Los pasos 1 a 6 siguen el material desde la botella hasta la bobina. Los pasos 7 a 10 muestran la carga, la impresión de la palma, los dedos y la mano impresa. Añade `?balance=1` para comprobar las cantidades del modelo ilustrativo.
 - Orgánicos (1–7). `org-restos` reúne `org-cascara`, `org-cascaron` y `org-cafe`. `org-recipiente` incluye `org-orificios`. Sobre él se alternan `org-capas` (con `org-hojas` y `org-verdes`), `org-mezcla` y `org-tierra` con `org-brote`. Los elementos de cada intervención son `org-gotas`, `org-pala`, `org-aire` y `org-nuevos`. Se reutilizan `org-hoja`, `org-secos` y `org-gota`.
-- PET (1–6). `pet-linea` agrupa `pet-botella`, `pet-cortador`, `pet-boquilla` con `pet-calor`, `pet-rodillos` y el material. `pet-banda` y `pet-hilo` usan la curva única `pet-tira` de longitud normalizada 1. El trazo fino `pet-filamento` empieza en 0.54, dentro de la boquilla. Al editar la curva, comprueba ese punto y las longitudes de los trazos. `pet-carrete` coloca `pet-bobina` con `pet-espiras` y permite reutilizar la bobina en la sexta miniatura. Se repiten `pet-rodillo` y `pet-vuelta`.
 
 Los carteles 1 y 2 aparecen en el cierre. Usa WebP de 640 × 960 en `assets/carteles/` para una presentación máxima de 320 × 480 y enlaza cada PDF desde `assets/pdf/`. Revisa el texto alternativo y la leyenda en cada idioma. Las imágenes `*-grande.webp` tienen 1600 px de ancho y se solicitan al abrir el visor. Admite rueda, arrastre, pellizco, teclas +, −, 0 y flechas. Esc devuelve el foco al enlace.
 
@@ -85,7 +77,7 @@ Incluye `perfil.css` después de los estilos de la página. Cambia el identifica
 
 ## Recorrido de la feria
 
-`PASOS` al inicio de `js/tour.js` define el orden, la página, el ancla y la duración en segundos. Para la portada inglesa, `en` contiene el ancla traducida y `title` identifica cada paso en inglés. Los tres pasos demostrativos llaman a `window.humanStemDemo` desde el guion de su página. El botón **Iniciar recorrido**, el menú **Recorrido** y el marcador `?tour=1` activan el mismo recorrido. Inicio y Fundador preceden a las cuatro paradas de Miltli y las cinco de Superman. El recorrido termina en el banner local de Superman. Las páginas de los proyectos siguen en español.
+`PASOS` al inicio de `js/tour.js` define el orden, la página, el ancla y la duración en segundos. Para la portada inglesa, `en` contiene el ancla traducida y `title` identifica cada paso en inglés. Los tres pasos demostrativos llaman a `window.humanStemDemo` desde el guion de su página. El botón **Iniciar recorrido**, el menú **Recorrido** y el marcador `?tour=1` activan el mismo recorrido. La demostración de PET (36 segundos) y Fundador preceden a las cuatro paradas de Miltli y las cinco de Superman. El recorrido termina en Colabora en el pie de Superman. Las páginas de los proyectos siguen en español.
 
 ## Verificación y mantenimiento
 
